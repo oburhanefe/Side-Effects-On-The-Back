@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dfbev25ksq8g5"]
+
+[node name="DoctorScreen" type="Node2D" unique_id=1484669652]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=324080165]
+offset_right = 1217.0
+offset_bottom = 678.0
+color = Color(0, 0, 1, 1)

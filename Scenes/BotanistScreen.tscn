@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dyiy16usjnw8f"]
+
+[node name="BotanistScreen" type="Node2D" unique_id=671762252]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=250637242]
+offset_right = 1152.0
+offset_bottom = 641.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+color = Color(0, 1, 0, 1)

@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://b1rxox2ihq67n"]
+
+[ext_resource type="Script" uid="uid://da2ule5cyekxb" path="res://Scripts/main.gd" id="1_jjgbg"]
+
+[node name="Main" type="Node2D" unique_id=867811831]
+script = ExtResource("1_jjgbg")
+
+[node name="LobbyUI" type="CanvasLayer" parent="." unique_id=813285618]
+
+[node name="Menu" type="PanelContainer" parent="LobbyUI" unique_id=2069566977]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -208.0
+offset_top = -130.0
+offset_right = 208.0
+offset_bottom = 130.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Box" type="VBoxContainer" parent="LobbyUI/Menu" unique_id=807580848]
+layout_mode = 2
+
+[node name="Host" type="Button" parent="LobbyUI/Menu/Box" unique_id=1277248450]
+layout_mode = 2
+size_flags_vertical = 4
+text = "HOST"
+
+[node name="Adress" type="LineEdit" parent="LobbyUI/Menu/Box" unique_id=1088864658]
+layout_mode = 2
+size_flags_vertical = 6
+text = "127.0.0.1"
+placeholder_text = "Enter Adress"
+alignment = 1
+
+[node name="Join" type="Button" parent="LobbyUI/Menu/Box" unique_id=1296331617]
+layout_mode = 2
+size_flags_vertical = 4
+text = "JOIN
+"
+
+[node name="Status" type="Label" parent="LobbyUI" unique_id=280900465]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -577.0
+offset_top = -4.0
+offset_right = 573.0
+offset_bottom = 74.0
+grow_horizontal = 2
+horizontal_alignment = 1
