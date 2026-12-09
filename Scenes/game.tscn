@@ -1,8 +1,12 @@
 [gd_scene format=3 uid="uid://be1pxtbqpu1ap"]
 
 [ext_resource type="Script" uid="uid://c4uxwtlbghxay" path="res://Scripts/game_creation.gd" id="1_ebmjs"]
+[ext_resource type="PackedScene" uid="uid://dfbev25ksq8g5" path="res://Scenes/DoctorScreen.tscn" id="2_wrm1d"]
+[ext_resource type="PackedScene" uid="uid://dyiy16usjnw8f" path="res://Scenes/BotanistScreen.tscn" id="3_3dryh"]
 
 [node name="Game" type="Node2D" unique_id=418001510]
 script = ExtResource("1_ebmjs")
+hospital = ExtResource("2_wrm1d")
+garden = ExtResource("3_3dryh")
 
 [node name="Screen" type="Node2D" parent="." unique_id=1493448336]
