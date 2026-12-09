@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://cdmj1a6jikeq2"]
+
+[ext_resource type="Script" uid="uid://b54s5bk8tramw" path="res://Scripts/bitki_6.gd" id="1_n838b"]
+[ext_resource type="Texture2D" uid="uid://bbkbxujks7pgu" path="res://Death,.png" id="2_q67nv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1phy3"]
+atlas = ExtResource("2_q67nv")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vcajn"]
+atlas = ExtResource("2_q67nv")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_djpa4"]
+atlas = ExtResource("2_q67nv")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mti6b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1phy3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vcajn")
+}],
+"loop": 1,
+"name": &"hover",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_djpa4")
+}],
+"loop": 1,
+"name": &"no_plant",
+"speed": 5.0
+}]
+
+[node name="Bitki6" type="Node2D" unique_id=215457052 node_paths=PackedStringArray("sprite", "area")]
+script = ExtResource("1_n838b")
+sprite = NodePath("AnimatedSprite2D")
+area = NodePath("Area2D")
+plant_grow_time = 45.0
+
+[node name="Area2D" type="Area2D" parent="." unique_id=460587939]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=995332089]
+shape = SubResource("RectangleShape2D_4kxuq")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1249155187]
+sprite_frames = SubResource("SpriteFrames_mti6b")
+animation = &"no_plant"
+autoplay = "no_plant"
