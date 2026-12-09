@@ -3,9 +3,9 @@ extends Node
 const PORT: int = 7777
 const MAX_PLAYERS: int = 2
 
-@onready var status: Label = get_tree().current_scene.get_node("LobbyUI/Status")
-@onready var menu: Control = get_tree().current_scene.get_node("LobbyUI/Menu")
-@onready var adress: LineEdit = get_tree().current_scene.get_node("LobbyUI/Menu/Box/Adress")
+@onready var status: Label = get_tree().current_scene.get_node_or_null("LobbyUI/Status")
+@onready var menu: Control = get_tree().current_scene.get_node_or_null("LobbyUI/Menu")
+@onready var adress: LineEdit = get_tree().current_scene.get_node_or_null("LobbyUI/Menu/Box/Adress")
 
 func _ready() -> void:
 	multiplayer.peer_connected.connect(_on_peer_connected)
@@ -22,7 +22,8 @@ func host() -> void:
 		status.text = "Could not host: %s" % error_string(error)
 		return
 	multiplayer.multiplayer_peer = peer
-	menu.hide()
+	if menu:
+		menu.hide()
 	show_status()
 
 func join() -> void:
@@ -32,13 +33,15 @@ func join() -> void:
 		status.text = "Could not join to: %s" % error_string(error)
 		return
 	multiplayer.multiplayer_peer = peer
-	menu.hide()
+	if menu:
+		menu.hide()
 	status.text = "Joining %s ..." % adress.text
 
 func show_status() -> void:
 	var role := "Host" if multiplayer.is_server() else "Client"
 	var peer_id := multiplayer.get_unique_id()
-	status.text = "%s, peer %d in the room" % [role, peer_id]
+	if status:
+		status.text = "%s, peer %d in the room" % [role, peer_id]
 
 
 func _on_peer_connected(_id: int) -> void:
@@ -49,5 +52,7 @@ func _on_peer_disconnected(_id: int) -> void:
 
 func _on_connection_failed() -> void:
 	multiplayer.multiplayer_peer = null
-	menu.show()
-	status.text = "Could not connect to %s" % adress.text
+	if menu:
+		menu.show()
+	if status:
+		status.text = "Could not connect to %s" % adress.text

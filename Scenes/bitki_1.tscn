@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cmg5bim80ejs5"]
 
 [ext_resource type="Script" uid="uid://bpp4a0c1ic26i" path="res://Scripts/bitki_1.gd" id="1_llcx7"]
-[ext_resource type="Texture2D" uid="uid://bbkbxujks7pgu" path="res://Death,.png" id="2_a1ggr"]
+[ext_resource type="Texture2D" uid="uid://bbkbxujks7pgu" path="res://Assets/Death,.png" id="2_a1ggr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
 size = Vector2(35, 33.5)
