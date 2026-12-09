@@ -10,11 +10,11 @@ func _ready() -> void:
 	join.pressed.connect(_on_join_pressed)
 
 
+
+
 func _on_host_pressed() -> void:
 	print("Kuruldu")
 	NetworkHandler.host()
-
-
 
 
 func _on_join_pressed() -> void:
