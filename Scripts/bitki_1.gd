@@ -2,9 +2,10 @@ class_name Bitki
 
 extends Node2D
 
-@export var sprite : AnimatedSprite2D
+@export var saksi : AnimatedSprite2D
+@export var cicek : AnimatedSprite2D
 @export var area : Area2D
-@export var plant_grow_time = 15.0
+@export var plant_grow_time : float
 
 var mouse_ustunde_mi = false
 var plant = false
@@ -15,24 +16,30 @@ func _ready():
 
 func _process(delta):
 	if !plant:
-		sprite.play("no_plant")
+		cicek.play("no_plant")
 		if plant_grow_time > 0.0:
 			plant_grow_time -= delta
 			if plant_grow_time <= 0:
 				plant = true
-				sprite.play("default")
+				cicek.play("default")
 				
 	
 	if mouse_ustunde_mi and plant and Input.is_action_pressed("click"):
 		plant = false
 		plant_grow_time = 15.0
 	
-	print(plant_grow_time)
-	print(mouse_ustunde_mi)
-	
+
 	if mouse_ustunde_mi and plant:
-		sprite.play("hover")
+		scale(cicek,1.75)
+		scale(saksi, 1.10)
 	if !mouse_ustunde_mi and plant:
-		sprite.play("default")
+		scale(cicek,1.6)
+		scale(saksi, 1.0)
 		
+	
+func scale(sprite : Node2D, oran : float):
+	var tween = create_tween()
+	
+	tween.tween_property(sprite, "scale", Vector2(oran,oran), 0.25)
+	
 	
