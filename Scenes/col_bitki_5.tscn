@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://08a15hwg2c5b"]
+
+[ext_resource type="Script" uid="uid://cpi5lmci8w0my" path="res://Scripts/col_bitki_5.gd" id="1_mndcg"]
+[ext_resource type="Texture2D" uid="uid://33ngiedhm2f6" path="res://Assets/plants/sucuk2.png" id="2_mndcg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d6b8c"]
+atlas = ExtResource("2_mndcg")
+region = Rect2(0, 0, 1200, 1200)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4kxuq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d6b8c")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="colBitki5" type="Node2D" unique_id=323224713]
+script = ExtResource("1_mndcg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1867710955]
+scale = Vector2(1.6, 1.6)
+sprite_frames = SubResource("SpriteFrames_4kxuq")

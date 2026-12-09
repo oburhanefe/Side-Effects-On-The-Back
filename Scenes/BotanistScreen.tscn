@@ -1,31 +1,43 @@
 [gd_scene format=3 uid="uid://dyiy16usjnw8f"]
 
 [ext_resource type="PackedScene" uid="uid://cmg5bim80ejs5" path="res://Scenes/bitki_1.tscn" id="1_yxskq"]
+[ext_resource type="PackedScene" uid="uid://bsohf1y40a3wf" path="res://Scenes/col_bitki_1.tscn" id="2_mbj46"]
 [ext_resource type="PackedScene" uid="uid://3sonkff8gv0k" path="res://Scenes/bitki_2.tscn" id="2_mxexg"]
 [ext_resource type="PackedScene" uid="uid://cvgmvh3a172bv" path="res://Scenes/bitki_3.tscn" id="3_mbj46"]
+[ext_resource type="PackedScene" uid="uid://btvvuj03m18dn" path="res://Scenes/col_bitki_2.tscn" id="4_f50ea"]
 [ext_resource type="PackedScene" uid="uid://bjbpkyxg1cvyl" path="res://Scenes/bitki_4.tscn" id="4_o10wg"]
 [ext_resource type="PackedScene" uid="uid://cbyl18o568ako" path="res://Scenes/bitki_5.tscn" id="5_iaeok"]
 [ext_resource type="PackedScene" uid="uid://cdmj1a6jikeq2" path="res://Scenes/bitki_6.tscn" id="6_cet04"]
+[ext_resource type="PackedScene" uid="uid://lsnl2x4sn2nd" path="res://Scenes/col_bitki_3.tscn" id="6_rcllq"]
+[ext_resource type="PackedScene" uid="uid://em0wqlhpkskm" path="res://Scenes/col_bitki_4.tscn" id="8_mnerb"]
+[ext_resource type="PackedScene" uid="uid://08a15hwg2c5b" path="res://Scenes/col_bitki_5.tscn" id="10_rh3vp"]
+[ext_resource type="PackedScene" uid="uid://jrvk4fmyrvpy" path="res://Scenes/col_bitki_6.tscn" id="12_mm7ve"]
 
 [node name="BotanistScreen" type="Node2D" unique_id=671762252]
 
 [node name="Bitki1" parent="." unique_id=846379780 instance=ExtResource("1_yxskq")]
 position = Vector2(2623, 1084)
+toplanan_bitki_scene = ExtResource("2_mbj46")
 
 [node name="Bitki2" parent="." unique_id=385820124 instance=ExtResource("2_mxexg")]
 position = Vector2(-1415, 1424)
+toplanan_bitki_scene = ExtResource("4_f50ea")
 
 [node name="Bitki3" parent="." unique_id=706366118 instance=ExtResource("3_mbj46")]
 position = Vector2(260, -1845)
+toplanan_bitki_scene = ExtResource("6_rcllq")
 
 [node name="Bitki4" parent="." unique_id=1716136759 instance=ExtResource("4_o10wg")]
 position = Vector2(-1695, -1076)
+toplanan_bitki_scene = ExtResource("8_mnerb")
 
 [node name="Bitki5" parent="." unique_id=1720634049 instance=ExtResource("5_iaeok")]
 position = Vector2(-3774, -323)
+toplanan_bitki_scene = ExtResource("10_rh3vp")
 
 [node name="Bitki6" parent="." unique_id=215457052 instance=ExtResource("6_cet04")]
 position = Vector2(2460, -1026)
+toplanan_bitki_scene = ExtResource("12_mm7ve")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=250637242]
 offset_top = -9.0

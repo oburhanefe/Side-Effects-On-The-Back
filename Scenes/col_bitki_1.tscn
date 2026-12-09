@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bsohf1y40a3wf"]
+
+[ext_resource type="Script" uid="uid://bcqoganc4yt1a" path="res://Scripts/col_bitki_1.gd" id="1_nqxgu"]
+[ext_resource type="Texture2D" uid="uid://cuf1juh0cwic8" path="res://Assets/plants/haha2.png" id="2_u2e78"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dbuy6"]
+atlas = ExtResource("2_u2e78")
+region = Rect2(0, 0, 1200, 1200)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4kxuq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dbuy6")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="colBitki1" type="Node2D" unique_id=323224713]
+script = ExtResource("1_nqxgu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1867710955]
+scale = Vector2(1.6, 1.6)
+sprite_frames = SubResource("SpriteFrames_4kxuq")

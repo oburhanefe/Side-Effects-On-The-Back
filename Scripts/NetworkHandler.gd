@@ -9,7 +9,8 @@ const MAX_PLAYERS: int = 2
 @onready var play_button: Button = get_tree().current_scene.get_node_or_null("LobbyUI/Play")
 
 func _ready() -> void:
-	play_button.hide()
+	if play_button:
+		play_button.hide()
 	multiplayer.peer_connected.connect(_on_peer_connected)
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
 	multiplayer.connected_to_server.connect(show_status)

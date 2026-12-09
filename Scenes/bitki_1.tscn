@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://cuf1juh0cwic8" path="res://Assets/plants/haha2.png" id="3_y4xr7"]
 [ext_resource type="Texture2D" uid="uid://dgic08j1ik7ve" path="res://Assets/plants/haha.png" id="4_an3q5"]
 
+[sub_resource type="PackedScene" id="PackedScene_xun1e"]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_pi5hi"]
 atlas = ExtResource("2_xun1e")
 region = Rect2(0, 0, 1200, 1200)
@@ -57,6 +59,7 @@ saksi = NodePath("saksi")
 cicek = NodePath("cicek")
 area = NodePath("Area2D")
 plant_grow_time = 5.0
+toplanan_bitki_scene = SubResource("PackedScene_xun1e")
 
 [node name="saksi" type="AnimatedSprite2D" parent="." unique_id=1816172965]
 sprite_frames = SubResource("SpriteFrames_4kxuq")
