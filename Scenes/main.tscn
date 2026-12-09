@@ -1,9 +1,13 @@
 [gd_scene format=3 uid="uid://b1rxox2ihq67n"]
 
 [ext_resource type="Script" uid="uid://da2ule5cyekxb" path="res://Scripts/main.gd" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://dyiy16usjnw8f" path="res://Scenes/BotanistScreen.tscn" id="2_8gbba"]
+[ext_resource type="PackedScene" uid="uid://dfbev25ksq8g5" path="res://Scenes/DoctorScreen.tscn" id="3_jjvhh"]
 
 [node name="Main" type="Node2D" unique_id=867811831]
 script = ExtResource("1_jjgbg")
+hospital = ExtResource("2_8gbba")
+garden = ExtResource("3_jjvhh")
 
 [node name="LobbyUI" type="CanvasLayer" parent="." unique_id=813285618]
 
@@ -51,3 +55,19 @@ offset_right = 573.0
 offset_bottom = 74.0
 grow_horizontal = 2
 horizontal_alignment = 1
+
+[node name="Play" type="Button" parent="LobbyUI" unique_id=1482391599]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -142.0
+offset_top = -42.0
+offset_right = 142.0
+offset_bottom = 42.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "PLAY"
+
+[node name="Screen" type="Node2D" parent="." unique_id=749311513]

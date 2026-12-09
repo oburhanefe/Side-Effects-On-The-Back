@@ -6,8 +6,10 @@ const MAX_PLAYERS: int = 2
 @onready var status: Label = get_tree().current_scene.get_node_or_null("LobbyUI/Status")
 @onready var menu: Control = get_tree().current_scene.get_node_or_null("LobbyUI/Menu")
 @onready var adress: LineEdit = get_tree().current_scene.get_node_or_null("LobbyUI/Menu/Box/Adress")
+@onready var play_button: Button = get_tree().current_scene.get_node_or_null("LobbyUI/Play")
 
 func _ready() -> void:
+	play_button.hide()
 	multiplayer.peer_connected.connect(_on_peer_connected)
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
 	multiplayer.connected_to_server.connect(show_status)
@@ -24,6 +26,7 @@ func host() -> void:
 	multiplayer.multiplayer_peer = peer
 	if menu:
 		menu.hide()
+		play_button.show()
 	show_status()
 
 func join() -> void:
