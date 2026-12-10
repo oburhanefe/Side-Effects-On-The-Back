@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cferbrv4oor4y"]
+
+[ext_resource type="Script" uid="uid://qvqgnciy0cbv" path="res://Scripts/bitki_toz.gd" id="1_f8qug"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(156, 111)
+
+[node name="bitki_toz" type="Node2D" unique_id=118145355]
+script = ExtResource("1_f8qug")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1508684234]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=434388852]
+position = Vector2(68, 45.5)
+shape = SubResource("RectangleShape2D_4kxuq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=841616315]

@@ -1,6 +1,10 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cde2dencd42o8"]
 
+[ext_resource type="Texture2D" uid="uid://cuf1juh0cwic8" path="res://Assets/plants/haha2.png" id="1_5rioa"]
 [ext_resource type="Script" uid="uid://dvhebmahxefdg" path="res://Scripts/item_data.gd" id="1_owa0u"]
+[ext_resource type="Texture2D" uid="uid://ctljb6qbu1h0j" path="res://Assets/plants/vezireli2.png" id="3_r0hqf"]
 
 [resource]
 script = ExtResource("1_owa0u")
+plant_sprite = ExtResource("1_5rioa")
+toz_sprite = ExtResource("3_r0hqf")

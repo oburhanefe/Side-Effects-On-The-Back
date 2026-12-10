@@ -55,7 +55,7 @@ script = ExtResource("1_wva6f")
 saksi = NodePath("saksi")
 cicek = NodePath("cicek")
 area = NodePath("Area2D")
-plant_grow_time = 10.0
+plant_grow_time = 5.0
 
 [node name="saksi" type="AnimatedSprite2D" parent="." unique_id=1807924136]
 position = Vector2(-31, -21)

@@ -5,3 +5,5 @@ extends Resource
 @export var icon = Texture2D
 @export var stackable := false
 @export var max_stack : int = 1
+@export var plant_sprite : Texture2D
+@export var toz_sprite : Texture2D

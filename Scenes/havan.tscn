@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dgrgmyqawkj2c"]
+
+[ext_resource type="Script" uid="uid://ca0tmhgt4pijp" path="res://Scripts/havan.gd" id="1_irgm4"]
+[ext_resource type="Texture2D" uid="uid://bbkbxujks7pgu" path="res://Assets/Death,.png" id="2_ik01t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(298, 350)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pk38c"]
+atlas = ExtResource("2_ik01t")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4kxuq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pk38c")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Havan" type="Node2D" unique_id=822275379 node_paths=PackedStringArray("area", "sprite")]
+script = ExtResource("1_irgm4")
+area = NodePath("Area2D")
+sprite = NodePath("AnimatedSprite2D")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1991858838]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1491904643]
+position = Vector2(139, 165)
+shape = SubResource("RectangleShape2D_4kxuq")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2004559640]
+position = Vector2(143.00002, 147.00002)
+scale = Vector2(19.125002, 19.625002)
+sprite_frames = SubResource("SpriteFrames_4kxuq")

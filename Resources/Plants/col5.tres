@@ -1,6 +1,8 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bpnftoicahchh"]
 
+[ext_resource type="Texture2D" uid="uid://33ngiedhm2f6" path="res://Assets/plants/sucuk2.png" id="1_5dlwn"]
 [ext_resource type="Script" uid="uid://dvhebmahxefdg" path="res://Scripts/item_data.gd" id="1_6fu42"]
 
 [resource]
 script = ExtResource("1_6fu42")
+plant_sprite = ExtResource("1_5dlwn")
