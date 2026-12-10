@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://ciis30pcmn0ib"]
+
+[ext_resource type="Texture2D" uid="uid://rrt3y7648m33" path="res://Assets/main_menu/Illustration 20261208 3.png" id="1_4li1v"]
+
+[node name="ShopScene" type="Control" unique_id=1107568130]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 770.0
+offset_bottom = 434.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1919859044]
+layout_mode = 0
+offset_left = -6.0
+offset_top = -3.0
+offset_right = 1914.0
+offset_bottom = 1077.0
+texture = ExtResource("1_4li1v")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=19403465]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.102000006
+anchor_bottom = 0.21400002
+offset_left = 9.0
+offset_top = 3.0
+offset_right = 1413.956
+offset_bottom = 838.45197

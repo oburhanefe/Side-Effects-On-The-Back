@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://brmujtkm5w47c"]
+
+[ext_resource type="Texture2D" uid="uid://dsnlf3nocqcuv" path="res://Assets/main_menu/exit.png" id="1_47it6"]
+
+[node name="Upgrade" type="Control" unique_id=1950897343]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 565.0
+offset_bottom = 465.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1039536756]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("1_47it6")
+
+[node name="Label" type="Label" parent="TextureRect" unique_id=1300084761]
+layout_mode = 0
+offset_left = 172.0
+offset_top = 298.0
+offset_right = 1361.0
+offset_bottom = 629.0
+text = "100"
+horizontal_alignment = 1
+vertical_alignment = 1

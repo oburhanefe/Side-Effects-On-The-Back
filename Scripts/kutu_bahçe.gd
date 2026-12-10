@@ -7,7 +7,7 @@ extends Node2D
 
 var is_on := false
 var count := 0
-var stor_plants = []
+var stor_plants : Array[Resource] = []
 var current_plant : Area2D
 
 
@@ -47,20 +47,10 @@ func _process(_delta: float) -> void:
 
 func _item_count():
 	if count < size:
-		var temp = get_group_name(current_plant)
-		if temp != "":
-			stor_plants.append(temp)
+		var plant_root = current_plant.get_parent()
+		if "item_data" in plant_root and plant_root.item_data != null:
+			stor_plants.append(plant_root.item_data)
 			count += 1
-			print("Sayı: ", count, " | Eklenen: ", temp)
+			print("Sayı: ", count, " | Eklenen Kaynak: ", plant_root.item_data)
 			
-
-
-
-
-func get_group_name(area : Area2D) -> String:
-	for group in area.get_groups():
-		var g_name = str(group)
-		if g_name.begins_with("col"):
-			return g_name
-	return ""
-	
+			current_plant = null

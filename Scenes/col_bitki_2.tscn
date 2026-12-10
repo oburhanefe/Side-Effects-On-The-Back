@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b8dwsgob1puhe" path="res://Scripts/col_bitki_2.gd" id="1_70fwj"]
 [ext_resource type="Texture2D" uid="uid://bsnsautdl0y0g" path="res://Assets/plants/hosmerim2.png" id="2_70fwj"]
+[ext_resource type="Resource" uid="uid://ocfaabs7jt0y" path="res://Resources/Plants/col2.tres" id="2_pbae1"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pbae1"]
 atlas = ExtResource("2_70fwj")
@@ -23,6 +24,7 @@ size = Vector2(583, 819)
 
 [node name="colBitki2" type="Node2D" unique_id=323224713]
 script = ExtResource("1_70fwj")
+item_data = ExtResource("2_pbae1")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1867710955]
 scale = Vector2(1.6, 1.6)

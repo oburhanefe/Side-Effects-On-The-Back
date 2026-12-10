@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cuwqpbjvylpaa" path="res://Scripts/col_bitki_4.gd" id="1_6egl4"]
 [ext_resource type="Texture2D" uid="uid://bh4do7hcp0gad" path="res://Assets/plants/sauronungozu2.png" id="2_6egl4"]
+[ext_resource type="Resource" uid="uid://bf5mejiq11kt6" path="res://Resources/Plants/col4.tres" id="2_mqcfk"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mqcfk"]
 atlas = ExtResource("2_6egl4")
@@ -23,6 +24,7 @@ size = Vector2(584, 916.5)
 
 [node name="colBitki4" type="Node2D" unique_id=323224713]
 script = ExtResource("1_6egl4")
+item_data = ExtResource("2_mqcfk")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1867710955]
 scale = Vector2(1.6, 1.6)
