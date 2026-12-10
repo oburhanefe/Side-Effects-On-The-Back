@@ -26,18 +26,22 @@ toplanan_bitki_scene = ExtResource("4_f50ea")
 
 [node name="Bitki3" parent="." unique_id=706366118 instance=ExtResource("3_mbj46")]
 position = Vector2(260, -1845)
+plant_grow_time = 5.0
 toplanan_bitki_scene = ExtResource("6_rcllq")
 
 [node name="Bitki4" parent="." unique_id=1716136759 instance=ExtResource("4_o10wg")]
 position = Vector2(-1695, -1076)
+plant_grow_time = 5.0
 toplanan_bitki_scene = ExtResource("8_mnerb")
 
 [node name="Bitki5" parent="." unique_id=1720634049 instance=ExtResource("5_iaeok")]
 position = Vector2(-3774, -323)
+plant_grow_time = 5.0
 toplanan_bitki_scene = ExtResource("10_rh3vp")
 
 [node name="Bitki6" parent="." unique_id=215457052 instance=ExtResource("6_cet04")]
 position = Vector2(2460, -1026)
+plant_grow_time = 5.0
 toplanan_bitki_scene = ExtResource("12_mm7ve")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=250637242]
@@ -54,3 +58,4 @@ zoom = Vector2(0.1, 0.1)
 
 [node name="kutuGarden" parent="." unique_id=619715136 instance=ExtResource("13_rcllq")]
 position = Vector2(219, 1164)
+size = 3

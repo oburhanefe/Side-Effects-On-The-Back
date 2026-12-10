@@ -1,3 +1,5 @@
+class_name col6
+
 extends Node2D
 
 
@@ -12,8 +14,10 @@ func _process(delta: float) -> void:
 		global_position = get_global_mouse_position()
 		Bitki6.holding_plant = true
 	else:
+		set_process(false)
+		await get_tree().process_frame
 		queue_free()
-		Bitki6.holding_plant = false
+		Bitki.holding_plant = false
 
 func _exit_tree() -> void:
 	Bitki6.holding_plant = false

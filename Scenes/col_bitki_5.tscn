@@ -28,7 +28,7 @@ script = ExtResource("1_mndcg")
 scale = Vector2(1.6, 1.6)
 sprite_frames = SubResource("SpriteFrames_4kxuq")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1273913465 groups=["plant"]]
+[node name="Area2D" type="Area2D" parent="." unique_id=1273913465 groups=["col5", "plant"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2100028831]
 position = Vector2(-68, -466.25)
