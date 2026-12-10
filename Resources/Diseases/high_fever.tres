@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="DiseaseResource" format=3 uid="uid://cl6mxs0und3sn"]
+
+[ext_resource type="Script" uid="uid://b140820qxemsf" path="res://Scripts/disease_resource.gd" id="1_yilvp"]
+
+[resource]
+script = ExtResource("1_yilvp")
+metadata/_custom_type_script = "uid://b140820qxemsf"

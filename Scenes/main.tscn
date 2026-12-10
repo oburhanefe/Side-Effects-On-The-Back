@@ -3,11 +3,13 @@
 [ext_resource type="Script" uid="uid://da2ule5cyekxb" path="res://Scripts/main.gd" id="1_jjgbg"]
 [ext_resource type="PackedScene" uid="uid://dyiy16usjnw8f" path="res://Scenes/BotanistScreen.tscn" id="2_8gbba"]
 [ext_resource type="PackedScene" uid="uid://dfbev25ksq8g5" path="res://Scenes/DoctorScreen.tscn" id="3_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://csakgyauua872" path="res://Scenes/patient.tscn" id="4_jjvhh"]
 
 [node name="Main" type="Node2D" unique_id=867811831]
 script = ExtResource("1_jjgbg")
 hospital = ExtResource("2_8gbba")
 garden = ExtResource("3_jjvhh")
+patient_scene = ExtResource("4_jjvhh")
 
 [node name="LobbyUI" type="CanvasLayer" parent="." unique_id=813285618]
 

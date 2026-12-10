@@ -1,8 +1,28 @@
 [gd_scene format=3 uid="uid://dfbev25ksq8g5"]
 
+[ext_resource type="Script" uid="uid://bbbrg1cuag3fh" path="res://Scripts/doctor_screen.gd" id="1_y3wuf"]
+
 [node name="DoctorScreen" type="Node2D" unique_id=1484669652]
+script = ExtResource("1_y3wuf")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=324080165]
 offset_right = 1217.0
 offset_bottom = 678.0
 color = Color(0, 0, 1, 1)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1119235845]
+
+[node name="GetPatients" type="Button" parent="CanvasLayer" unique_id=1340032115]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -321.0
+offset_top = -107.0
+offset_right = 321.0
+offset_bottom = 107.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 64
+text = "Patient"
