@@ -1,1 +1,30 @@
 extends Node2D
+
+@export var slot_scene: PackedScene
+
+@onready var patients_screen_button: Button = $CanvasLayer/Patients
+@onready var get_patients_button: Button = $CanvasLayer/GetPatients
+@onready var hf_container: HFlowContainer = $CanvasLayer/HFLowContainer
+
+var patients_screen_open: bool
+func _ready() -> void:
+	hf_container.visible = false
+	patients_screen_button.pressed.connect(_on_patients_screen_opned)
+	GameState.PatientAdded.connect(_on_new_patient)
+
+
+
+func _on_patients_screen_opned() -> void:
+	if patients_screen_open:
+		get_patients_button.show()
+		hf_container.hide()
+		patients_screen_open = !patients_screen_open
+	else:
+		get_patients_button.hide()
+		hf_container.show()
+		patients_screen_open = !patients_screen_open
+
+func _on_new_patient(patient: Patient) -> void:
+	var inst_slot := slot_scene.instantiate()
+	inst_slot.patient = patient
+	hf_container.add_child(inst_slot)

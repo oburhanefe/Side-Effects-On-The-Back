@@ -47,7 +47,6 @@ func _on_play_pressed() -> void:
 
 func _on_patient_send() -> void:
 	request_new_patient()
-	print("Hasta oluşturuldu")
 
 func start_game() -> void:
 	if !multiplayer.is_server():
@@ -70,6 +69,7 @@ func _spawn_scene(scene: PackedScene) -> void:
 	var instance = scene.instantiate()
 	screen.add_child(instance)
 	
+	#Hasta getirme buttonı burda oluşturuluyor
 	var send_btn := screen.get_node_or_null("GetPatients") as Button
 	if send_btn == null:
 		send_btn = instance.find_child("GetPatients", true, false) as Button
@@ -78,6 +78,9 @@ func _spawn_scene(scene: PackedScene) -> void:
 		send_btn.pressed.connect(_on_patient_send)
 
 func request_new_patient() -> void:
+	if GameState.patients_array.size() == GameState.max_patients:
+		print("Max Hasta")
+		return
 	var keys: Array = diseases_to_meds.keys()
 	if keys.is_empty():
 		return
@@ -89,10 +92,12 @@ func request_new_patient() -> void:
 
 	previous_disease = chosen_disease
 	var needed_med = diseases_to_meds.get(chosen_disease, null)
-	_apply_patient.rpc(chosen_disease, needed_med)
+	_apply_patient(chosen_disease, needed_med)
+	GameState.patients_array.append(curr_patient)
+	GameState.PatientAdded.emit(curr_patient)
+	GameState.patient_counter += 1
 	print("Hasta oluşturuldu")
 
-@rpc("any_peer", "call_local", "reliable")
 func _apply_patient(disease, needed_med) -> void:
 	if curr_patient == null and patient_scene != null:
 		curr_patient = patient_scene.instantiate() as Patient

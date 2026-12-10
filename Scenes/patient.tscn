@@ -18,26 +18,4 @@ script = ExtResource("1_gfvut")
 disease_r = SubResource("Resource_gfvut")
 med_r = SubResource("Resource_o6sjc")
 
-[node name="Disease" type="Label" parent="." unique_id=475533901]
-offset_left = 451.0
-offset_top = 139.0
-offset_right = 709.0
-offset_bottom = 212.0
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 32
-text = "Disease"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Med" type="Label" parent="." unique_id=272933252]
-offset_left = 451.0
-offset_top = 214.0
-offset_right = 709.0
-offset_bottom = 287.0
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 32
-text = "Med"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="CureTimer" type="Timer" parent="." unique_id=63830922]

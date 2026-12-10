@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://o0k0dgua4bev"]
+
+[ext_resource type="Script" uid="uid://c2fip0rf30ymo" path="res://Scripts/patient_slot.gd" id="1_d8cgn"]
+
+[node name="PatientSlot" type="Panel" unique_id=1613902734]
+offset_right = 100.0
+offset_bottom = 100.0
+script = ExtResource("1_d8cgn")
+
+[node name="PatientName" type="Label" parent="." unique_id=739429938]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 27.0
+
+[node name="PatientDisease" type="Label" parent="." unique_id=1695616794]
+layout_mode = 0
+offset_top = 30.0
+offset_right = 99.0
+offset_bottom = 56.0

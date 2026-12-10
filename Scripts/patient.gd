@@ -3,8 +3,6 @@ class_name Patient extends Node2D
 @export var disease_r: DiseaseResource
 @export var med_r: Medicines
 
-@onready var disease_text: Label = $Disease
-@onready var med_text: Label = $Med
 
 var disease
 var med
@@ -30,10 +28,7 @@ var patient_med: Dictionary = {
 @onready var cure_timer: Timer = $CureTimer
 
 func _ready() -> void:
+	add_to_group("Patient")
 	cure_timer.autostart = false
 	cure_timer.one_shot = true
 	cure_timer.wait_time = med_r.cure_time
-
-func _process(_delta: float) -> void:
-	disease_text.text = patient_info[disease]
-	med_text.text = patient_med[patient_info[disease]]
