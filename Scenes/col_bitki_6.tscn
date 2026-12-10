@@ -18,9 +18,18 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_edjxi"]
+size = Vector2(419, 870.5)
+
 [node name="colBitki6" type="Node2D" unique_id=323224713]
 script = ExtResource("1_wbr1e")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1867710955]
 scale = Vector2(1.6, 1.6)
 sprite_frames = SubResource("SpriteFrames_4kxuq")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1665485136 groups=["plant"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1301897494]
+position = Vector2(-58.5, -412.25)
+shape = SubResource("RectangleShape2D_edjxi")

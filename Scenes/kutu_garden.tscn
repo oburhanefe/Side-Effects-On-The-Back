@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://b863oeuro261i"]
+
+[ext_resource type="Script" uid="uid://d10kc26d18kw6" path="res://Scripts/kutu_bahçe.gd" id="1_jo61e"]
+[ext_resource type="Texture2D" uid="uid://bbkbxujks7pgu" path="res://Assets/Death,.png" id="2_b6hc7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_edjxi"]
+size = Vector2(448, 448)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_txvoa"]
+atlas = ExtResource("2_b6hc7")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3826k"]
+atlas = ExtResource("2_b6hc7")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_edjxi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_txvoa")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3826k")
+}],
+"loop": 1,
+"name": &"hover",
+"speed": 5.0
+}]
+
+[node name="kutuGarden" type="Node2D" unique_id=619715136 node_paths=PackedStringArray("area", "sprite")]
+script = ExtResource("1_jo61e")
+area = NodePath("Area2D")
+sprite = NodePath("AnimatedSprite2D")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=165416428]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1536276852]
+position = Vector2(243, 236)
+shape = SubResource("RectangleShape2D_edjxi")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=469292429]
+position = Vector2(242, 235)
+scale = Vector2(29.625, 27.75)
+sprite_frames = SubResource("SpriteFrames_edjxi")
+autoplay = "default"

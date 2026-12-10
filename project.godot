@@ -24,6 +24,10 @@ NetworkHandler="*uid://8jb70wy224j0"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[global_group]
+
+plant=""
+
 [input]
 
 click={

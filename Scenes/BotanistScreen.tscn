@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://em0wqlhpkskm" path="res://Scenes/col_bitki_4.tscn" id="8_mnerb"]
 [ext_resource type="PackedScene" uid="uid://08a15hwg2c5b" path="res://Scenes/col_bitki_5.tscn" id="10_rh3vp"]
 [ext_resource type="PackedScene" uid="uid://jrvk4fmyrvpy" path="res://Scenes/col_bitki_6.tscn" id="12_mm7ve"]
+[ext_resource type="PackedScene" uid="uid://b863oeuro261i" path="res://Scenes/kutu_garden.tscn" id="13_rcllq"]
 
 [node name="BotanistScreen" type="Node2D" unique_id=671762252]
 
@@ -50,3 +51,6 @@ color = Color(0, 1, 0, 1)
 [node name="Camera2D" type="Camera2D" parent="." unique_id=635866178]
 position = Vector2(-54, 21)
 zoom = Vector2(0.1, 0.1)
+
+[node name="kutuGarden" parent="." unique_id=619715136 instance=ExtResource("13_rcllq")]
+position = Vector2(219, 1164)
