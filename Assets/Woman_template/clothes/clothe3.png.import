@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bjb8jhshgm5et"
-path="res://.godot/imported/hair4_back.png-642de443ab6bfbbcaabdeb61abff8fc7.ctex"
+uid="uid://bg6fegts36vrx"
+path="res://.godot/imported/clothe3.png-cfbcd299523837cec5bbd60807fd8546.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Woman_template/hair/hair4_back.png"
-dest_files=["res://.godot/imported/hair4_back.png-642de443ab6bfbbcaabdeb61abff8fc7.ctex"]
+source_file="res://Assets/Woman_template/clothes/clothe3.png"
+dest_files=["res://.godot/imported/clothe3.png-cfbcd299523837cec5bbd60807fd8546.ctex"]
 
 [params]
 

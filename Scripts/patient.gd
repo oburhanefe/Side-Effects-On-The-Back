@@ -3,12 +3,14 @@ class_name Patient extends Node2D
 @export var disease_r: DiseaseResource
 @export var med_r: Medicines
 
+#@onready var man: Node2D = $Man
+#@onready var woman: Node2D = $Woman
 
+var previous_sprites: Array[Sprite2D]
 
 var disease
 var med
-var owned_slot: PatientSlot
-
+var man_woman_node: Node2D
 var curing: bool
 #Debug için bura
 var patient_info: Dictionary = {
@@ -35,7 +37,17 @@ func _ready() -> void:
 	cure_timer.autostart = false
 	cure_timer.one_shot = true
 	cure_timer.timeout.connect(_on_cured)
+	_random_patient()
 
+
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("ui_accept"):
+		for i in man_woman_node.get_children():
+			for j in i.get_children():
+				if j.visible:
+					j.visible = false
+		_random_patient()
+		print("new")
 
 
 func _on_cure_start() -> void:
@@ -44,3 +56,14 @@ func _on_cure_start() -> void:
 func _on_cured() -> void:
 	curing = false
 	queue_free()
+
+func _random_patient() -> void:
+	man_woman_node = get_child((randi() % 2) + 1)
+	for i in man_woman_node.get_children():
+		var selected_sprite := i.get_child(randi() % 4)
+		while selected_sprite in previous_sprites:
+			selected_sprite = i.get_child(randi() % 4)
+		selected_sprite.visible = true
+		previous_sprites.append(selected_sprite)
+		if previous_sprites.size() >= 5:
+			previous_sprites.clear()

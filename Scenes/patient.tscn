@@ -1,9 +1,238 @@
 [gd_scene format=3 uid="uid://csakgyauua872"]
 
 [ext_resource type="Script" uid="uid://d2dqv0gsvdu0d" path="res://Scripts/patient.gd" id="1_gfvut"]
+[ext_resource type="Texture2D" uid="uid://bkyde3vu22pls" path="res://Assets/Man_template/HEAD/head1.png" id="2_uwqfo"]
+[ext_resource type="Texture2D" uid="uid://cpy7ptepnnoem" path="res://Assets/Man_template/HEAD/head4.png" id="3_bk7ed"]
+[ext_resource type="Texture2D" uid="uid://ogakxtpmgkmy" path="res://Assets/Man_template/HEAD/head3.png" id="4_s5ssx"]
+[ext_resource type="Texture2D" uid="uid://cxcrj5my62sl4" path="res://Assets/Man_template/HAIR/hair1.png" id="5_hhh87"]
+[ext_resource type="Texture2D" uid="uid://c4fs4042v8iml" path="res://Assets/Man_template/HAIR/hair2.png" id="6_yir74"]
+[ext_resource type="Texture2D" uid="uid://0ovlb114v68o" path="res://Assets/Man_template/HAIR/hair3.png" id="7_qmnd5"]
+[ext_resource type="Texture2D" uid="uid://dhpd7e12875a" path="res://Assets/Man_template/HAIR/hair4.png" id="8_72tuj"]
+[ext_resource type="Texture2D" uid="uid://cij1n3lgff2ha" path="res://Assets/Man_template/EYE/eye1.png" id="9_eu8re"]
+[ext_resource type="Texture2D" uid="uid://crmywdxq28utq" path="res://Assets/Man_template/EYE/eye2.png" id="10_leaum"]
+[ext_resource type="Texture2D" uid="uid://bcvaddfv7gtan" path="res://Assets/Man_template/EYE/eye3.png" id="11_hbnpv"]
+[ext_resource type="Texture2D" uid="uid://beebdk4bi5agn" path="res://Assets/Man_template/EYE/eye4.png" id="12_mjw47"]
+[ext_resource type="Texture2D" uid="uid://t5f0ycl52qlv" path="res://Assets/Man_template/MOUTH/mouth1.png" id="13_atprg"]
+[ext_resource type="Texture2D" uid="uid://dcbaumwmjk6s4" path="res://Assets/Man_template/MOUTH/mouth2.png" id="14_m5lut"]
+[ext_resource type="Texture2D" uid="uid://vppwjaoicu47" path="res://Assets/Man_template/MOUTH/mouth3.png" id="15_4fplu"]
+[ext_resource type="Texture2D" uid="uid://tksnbrwxx0vx" path="res://Assets/Man_template/MOUTH/mouth4.png" id="16_mvdqa"]
+[ext_resource type="Texture2D" uid="uid://bpvepjpimxup6" path="res://Assets/Man_template/CLOTHES/clothes1.png" id="17_ovbam"]
+[ext_resource type="Texture2D" uid="uid://rx8axkw3dicu" path="res://Assets/Man_template/CLOTHES/clothes2.png" id="18_p86wi"]
+[ext_resource type="Texture2D" uid="uid://d0syursg06lvd" path="res://Assets/Man_template/CLOTHES/clothes3.png" id="19_fnt05"]
+[ext_resource type="Texture2D" uid="uid://cxi8y23k1asug" path="res://Assets/Man_template/CLOTHES/clothes4.png" id="20_awoii"]
+[ext_resource type="Texture2D" uid="uid://ci88mkm0s77ss" path="res://Assets/Man_template/CLOTHES/clothes5.png" id="21_75jrt"]
+[ext_resource type="Texture2D" uid="uid://comm2bg5qw6pe" path="res://Assets/Woman_template/clothes/clothe1.png" id="22_634ot"]
+[ext_resource type="Texture2D" uid="uid://cwigxnla1xvr5" path="res://Assets/Woman_template/head/head1.png" id="22_p86wi"]
+[ext_resource type="Texture2D" uid="uid://dva83j48lmsko" path="res://Assets/Woman_template/head/head2.png" id="23_fnt05"]
+[ext_resource type="Texture2D" uid="uid://bjoe543ruk6sx" path="res://Assets/Woman_template/clothes/clothe2.png" id="23_lqbrq"]
+[ext_resource type="Texture2D" uid="uid://bg6fegts36vrx" path="res://Assets/Woman_template/clothes/clothe3.png" id="24_26qug"]
+[ext_resource type="Texture2D" uid="uid://s6tcn62oofo5" path="res://Assets/Woman_template/head/head3.png" id="24_awoii"]
+[ext_resource type="Texture2D" uid="uid://domwk3ce3e2q5" path="res://Assets/Woman_template/head/head4.png" id="25_75jrt"]
+[ext_resource type="Texture2D" uid="uid://dtn4ve2ecr1ay" path="res://Assets/Woman_template/clothes/clothe4.png" id="25_arsji"]
+[ext_resource type="Texture2D" uid="uid://w4gebfrr4kr0" path="res://Assets/Woman_template/hair/hair1.png" id="26_634ot"]
+[ext_resource type="Texture2D" uid="uid://dbeqcwygu05ma" path="res://Assets/Woman_template/hair/hair2.png" id="27_lqbrq"]
+[ext_resource type="Texture2D" uid="uid://bwh2t60wyvnnk" path="res://Assets/Woman_template/hair/hair3.png" id="28_26qug"]
+[ext_resource type="Texture2D" uid="uid://c3kh2nnweirdq" path="res://Assets/Woman_template/hair/hair4.png" id="29_arsji"]
+[ext_resource type="Texture2D" uid="uid://bre6dtjo34tq6" path="res://Assets/Woman_template/Eyes/eyes1.png" id="30_ldokt"]
+[ext_resource type="Texture2D" uid="uid://dpehd0a8wjymb" path="res://Assets/Woman_template/Eyes/eyes2.png" id="31_fvvao"]
+[ext_resource type="Texture2D" uid="uid://bs0ijoqyaufsh" path="res://Assets/Woman_template/Eyes/eyes3.png" id="32_drugp"]
+[ext_resource type="Texture2D" uid="uid://c6p3ofwl3cn0s" path="res://Assets/Woman_template/Eyes/eyes4.png" id="33_gjg8m"]
+[ext_resource type="Texture2D" uid="uid://c3j03dev2h71h" path="res://Assets/Woman_template/mouth/mouth1.png" id="34_u656s"]
+[ext_resource type="Texture2D" uid="uid://u6u18v5pu5au" path="res://Assets/Woman_template/mouth/mouth2.png" id="35_dg3gl"]
+[ext_resource type="Texture2D" uid="uid://du0vbjctsnp0i" path="res://Assets/Woman_template/mouth/mouth3.png" id="36_myf7y"]
+[ext_resource type="Texture2D" uid="uid://bjpdte4sgp5l4" path="res://Assets/Woman_template/mouth/mouth4.png" id="37_io3ln"]
 
 [node name="Patient" type="Node2D" unique_id=1113269429]
 z_index = 1000
+position = Vector2(576, 324)
 script = ExtResource("1_gfvut")
 
 [node name="CureTimer" type="Timer" parent="." unique_id=63830922]
+
+[node name="Man" type="Node2D" parent="." unique_id=1292866007]
+
+[node name="Head" type="Node2D" parent="Man" unique_id=241291184]
+
+[node name="head1" type="Sprite2D" parent="Man/Head" unique_id=2017696492]
+visible = false
+texture = ExtResource("2_uwqfo")
+
+[node name="head2" type="Sprite2D" parent="Man/Head" unique_id=1636879902]
+visible = false
+texture = ExtResource("3_bk7ed")
+
+[node name="head3" type="Sprite2D" parent="Man/Head" unique_id=1686591186]
+visible = false
+texture = ExtResource("4_s5ssx")
+
+[node name="head4" type="Sprite2D" parent="Man/Head" unique_id=1704728427]
+visible = false
+texture = ExtResource("3_bk7ed")
+
+[node name="Hair" type="Node2D" parent="Man" unique_id=36956335]
+
+[node name="hair1" type="Sprite2D" parent="Man/Hair" unique_id=1509732934]
+visible = false
+texture = ExtResource("5_hhh87")
+
+[node name="hair2" type="Sprite2D" parent="Man/Hair" unique_id=1786523267]
+visible = false
+texture = ExtResource("6_yir74")
+
+[node name="hair3" type="Sprite2D" parent="Man/Hair" unique_id=1072666585]
+visible = false
+texture = ExtResource("7_qmnd5")
+
+[node name="hair4" type="Sprite2D" parent="Man/Hair" unique_id=602677029]
+visible = false
+texture = ExtResource("8_72tuj")
+
+[node name="Eye" type="Node2D" parent="Man" unique_id=1389342936]
+
+[node name="eye1" type="Sprite2D" parent="Man/Eye" unique_id=2130897139]
+visible = false
+texture = ExtResource("9_eu8re")
+
+[node name="eye2" type="Sprite2D" parent="Man/Eye" unique_id=1780304506]
+visible = false
+texture = ExtResource("10_leaum")
+
+[node name="eye3" type="Sprite2D" parent="Man/Eye" unique_id=922615510]
+visible = false
+texture = ExtResource("11_hbnpv")
+
+[node name="eye4" type="Sprite2D" parent="Man/Eye" unique_id=1887660340]
+visible = false
+texture = ExtResource("12_mjw47")
+
+[node name="Mouth" type="Node2D" parent="Man" unique_id=906256392]
+
+[node name="mouth1" type="Sprite2D" parent="Man/Mouth" unique_id=1131456283]
+visible = false
+texture = ExtResource("13_atprg")
+
+[node name="mouth2" type="Sprite2D" parent="Man/Mouth" unique_id=2121724987]
+visible = false
+texture = ExtResource("14_m5lut")
+
+[node name="mouth3" type="Sprite2D" parent="Man/Mouth" unique_id=1248932087]
+visible = false
+texture = ExtResource("15_4fplu")
+
+[node name="mouth4" type="Sprite2D" parent="Man/Mouth" unique_id=534816147]
+visible = false
+texture = ExtResource("16_mvdqa")
+
+[node name="Clothes" type="Node2D" parent="Man" unique_id=1228273030]
+
+[node name="clothes1" type="Sprite2D" parent="Man/Clothes" unique_id=2124452040]
+visible = false
+texture = ExtResource("17_ovbam")
+
+[node name="clothes2" type="Sprite2D" parent="Man/Clothes" unique_id=2023303277]
+visible = false
+texture = ExtResource("18_p86wi")
+
+[node name="clothes3" type="Sprite2D" parent="Man/Clothes" unique_id=1117673808]
+visible = false
+texture = ExtResource("19_fnt05")
+
+[node name="clothes4" type="Sprite2D" parent="Man/Clothes" unique_id=1464647643]
+visible = false
+texture = ExtResource("20_awoii")
+
+[node name="clothes5" type="Sprite2D" parent="Man/Clothes" unique_id=789036870]
+visible = false
+texture = ExtResource("21_75jrt")
+
+[node name="Woman" type="Node2D" parent="." unique_id=1867236992]
+
+[node name="Head" type="Node2D" parent="Woman" unique_id=1302590975]
+
+[node name="head1" type="Sprite2D" parent="Woman/Head" unique_id=1791713800]
+visible = false
+texture = ExtResource("22_p86wi")
+
+[node name="head2" type="Sprite2D" parent="Woman/Head" unique_id=131679124]
+visible = false
+texture = ExtResource("23_fnt05")
+
+[node name="head3" type="Sprite2D" parent="Woman/Head" unique_id=1527443992]
+visible = false
+texture = ExtResource("24_awoii")
+
+[node name="head4" type="Sprite2D" parent="Woman/Head" unique_id=1690151050]
+visible = false
+texture = ExtResource("25_75jrt")
+
+[node name="Hair" type="Node2D" parent="Woman" unique_id=891181149]
+
+[node name="hair1" type="Sprite2D" parent="Woman/Hair" unique_id=1982111866]
+visible = false
+texture = ExtResource("26_634ot")
+
+[node name="hair2" type="Sprite2D" parent="Woman/Hair" unique_id=1031426376]
+visible = false
+texture = ExtResource("27_lqbrq")
+
+[node name="hair3" type="Sprite2D" parent="Woman/Hair" unique_id=699271578]
+visible = false
+texture = ExtResource("28_26qug")
+
+[node name="hair4" type="Sprite2D" parent="Woman/Hair" unique_id=747278077]
+visible = false
+texture = ExtResource("29_arsji")
+
+[node name="Eye" type="Node2D" parent="Woman" unique_id=71678731]
+
+[node name="eye1" type="Sprite2D" parent="Woman/Eye" unique_id=395635685]
+visible = false
+texture = ExtResource("30_ldokt")
+
+[node name="eye2" type="Sprite2D" parent="Woman/Eye" unique_id=1368948598]
+visible = false
+texture = ExtResource("31_fvvao")
+
+[node name="eye3" type="Sprite2D" parent="Woman/Eye" unique_id=289028357]
+visible = false
+texture = ExtResource("32_drugp")
+
+[node name="eye4" type="Sprite2D" parent="Woman/Eye" unique_id=1494161691]
+visible = false
+texture = ExtResource("33_gjg8m")
+
+[node name="Mouth" type="Node2D" parent="Woman" unique_id=1605482927]
+
+[node name="mouth1" type="Sprite2D" parent="Woman/Mouth" unique_id=794507705]
+visible = false
+texture = ExtResource("34_u656s")
+
+[node name="mouth2" type="Sprite2D" parent="Woman/Mouth" unique_id=2132519222]
+visible = false
+texture = ExtResource("35_dg3gl")
+
+[node name="mouth3" type="Sprite2D" parent="Woman/Mouth" unique_id=799539046]
+visible = false
+texture = ExtResource("36_myf7y")
+
+[node name="mouth4" type="Sprite2D" parent="Woman/Mouth" unique_id=638514854]
+visible = false
+texture = ExtResource("37_io3ln")
+
+[node name="Clothes" type="Node2D" parent="Woman" unique_id=1162532997]
+
+[node name="clothes1" type="Sprite2D" parent="Woman/Clothes" unique_id=374385346]
+visible = false
+texture = ExtResource("22_634ot")
+
+[node name="clothes2" type="Sprite2D" parent="Woman/Clothes" unique_id=984224282]
+visible = false
+texture = ExtResource("23_lqbrq")
+
+[node name="clothes3" type="Sprite2D" parent="Woman/Clothes" unique_id=816470922]
+visible = false
+texture = ExtResource("24_26qug")
+
+[node name="clothes4" type="Sprite2D" parent="Woman/Clothes" unique_id=1746394861]
+visible = false
+texture = ExtResource("25_arsji")

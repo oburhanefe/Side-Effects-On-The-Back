@@ -34,4 +34,7 @@ func _on_cure_start() -> void:
 
 func _on_cured() -> void:
 	curing = false
+	for i in GameState.patients_array:
+		if i == patient:
+			GameState.patients_array.erase(i)
 	queue_free()
