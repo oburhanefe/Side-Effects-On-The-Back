@@ -15,16 +15,21 @@ func _ready():
 	hide()
 	
 func open(target_chest : Node2D) -> void:
+	if chest and chest.storage_changed.is_connected(_refresh):
+		chest.storage_changed.disconnect(_refresh)
+
 	chest = target_chest
-	chest.storage_changed.connect(_refresh)
-	chest = null
+	if not chest.storage_changed.is_connected(_refresh):
+		chest.storage_changed.connect(_refresh)
+
+	_refresh()
 	show()
 	
 func close():
 	if chest and chest.storage_changed.is_connected(_refresh):
 		chest.storage_changed.disconnect(_refresh)
 	chest = null
-	
+	hide()
 	
 func _refresh():
 	for child in grid.get_children():
@@ -35,7 +40,7 @@ func _refresh():
 		return
 		
 	
-	for i in chest.stor_plants.size:
+	for i in chest.stor_plants.size():
 		var slot := _make_slot()
 		var icon := TextureRect.new()
 		icon.texture = chest.stor_plants[i]["data"].icon
@@ -59,8 +64,4 @@ func _make_slot() -> TextureButton:
 	slot.custom_minimum_size = slot_size
 	return slot
 	
-	
-	
-
-
 	
