@@ -67,3 +67,12 @@ func _random_patient() -> void:
 		previous_sprites.append(selected_sprite)
 		if previous_sprites.size() >= 5:
 			previous_sprites.clear()
+
+func _apply_side_effect(chosen_med: Medicines.Meds) -> void:
+	match chosen_med:
+		Medicines.Meds.CHILLY_PILLS:
+			cure_timer.wait_time += cure_timer.wait_time * GameState.chilly_pills_debuff
+		Medicines.Meds.BARFING_SYRUP:
+			GameState.barfed = true
+		Medicines.Meds.PAINMAKERS:
+			GameState.screaming = true
