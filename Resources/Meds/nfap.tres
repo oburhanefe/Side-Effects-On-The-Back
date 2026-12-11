@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Medicines" format=3 uid="uid://bgq272q6uj7nn"]
+
+[ext_resource type="Script" uid="uid://bp1ouciie1rg1" path="res://Scripts/medicine_resource.gd" id="1_sbqw4"]
+
+[resource]
+script = ExtResource("1_sbqw4")
+given_med = 4
+cure_time = 30.0
+metadata/_custom_type_script = "uid://bp1ouciie1rg1"

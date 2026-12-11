@@ -6,6 +6,7 @@ extends Node2D
 @onready var get_patients_button: Button = $CanvasLayer/GetPatients
 @onready var hf_container: HFlowContainer = $CanvasLayer/HFLowContainer
 
+var inst_slot
 var patients_screen_open: bool
 func _ready() -> void:
 	hf_container.visible = false
@@ -25,6 +26,6 @@ func _on_patients_screen_opned() -> void:
 		patients_screen_open = !patients_screen_open
 
 func _on_new_patient(patient: Patient) -> void:
-	var inst_slot := slot_scene.instantiate()
+	inst_slot = slot_scene.instantiate()
 	inst_slot.patient = patient
 	hf_container.add_child(inst_slot)

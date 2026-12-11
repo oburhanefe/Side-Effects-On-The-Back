@@ -1,5 +1,20 @@
 extends Node2D
 
+const CHILLY_PILLS = preload("uid://b800lb0qs633i")
+const BARFING_SYRUP = preload("uid://c5usvl83kku4s")
+const PAINMAKERS = preload("uid://dlmkpqdw5v01u")
+const SNEEZE_TABLET = preload("uid://cblqnqujhekd")
+const NFAP = preload("uid://bgq272q6uj7nn")
+const ENERGY_DRINK = preload("uid://d0ay8u1ft17ks")
+
+const FATIGUE = preload("uid://ba0nwind4aqo2")
+const HEADACHE = preload("uid://dbob6ebqdw41s")
+const HIGH_FEVER = preload("uid://cl6mxs0und3sn")
+const INTERNAL_BLEEDING = preload("uid://c20bii0xkascp")
+const NAUSEA = preload("uid://3qusm2mbmbqe")
+const RUNNY_NOSE = preload("uid://dxmunxa0i0m2i")
+
+
 @onready var host: Button = $LobbyUI/Menu/Box/Host
 
 @onready var join: Button = $LobbyUI/Menu/Box/Join
@@ -14,12 +29,12 @@ extends Node2D
 
 
 var diseases_to_meds: Dictionary = {
-	DiseaseResource.Diseases.HIGH_FEVER : Medicines.Meds.CHILLY_PILLS,
-	DiseaseResource.Diseases.NAUSEA : Medicines.Meds.BARFING_SYRUP,
-	DiseaseResource.Diseases.HEADACHE : Medicines.Meds.PAINMAKERS,
-	DiseaseResource.Diseases.RUNNY_NOSE : Medicines.Meds.SNEEZE_TABLET,
-	DiseaseResource.Diseases.INTERNAL_BLEEDING : Medicines.Meds.NFAP,
-	DiseaseResource.Diseases.FATIGUE : Medicines.Meds.ENERGY_DRINK,
+	DiseaseResource.Diseases.HIGH_FEVER : CHILLY_PILLS,
+	DiseaseResource.Diseases.NAUSEA : BARFING_SYRUP,
+	DiseaseResource.Diseases.HEADACHE : PAINMAKERS,
+	DiseaseResource.Diseases.RUNNY_NOSE : SNEEZE_TABLET,
+	DiseaseResource.Diseases.INTERNAL_BLEEDING : NFAP,
+	DiseaseResource.Diseases.FATIGUE : ENERGY_DRINK,
 }
 var previous_disease = null
 var curr_patient: Patient = null
@@ -91,22 +106,35 @@ func request_new_patient() -> void:
 			chosen_disease = keys.pick_random()
 
 	previous_disease = chosen_disease
-	var needed_med = diseases_to_meds.get(chosen_disease, null)
-	_apply_patient(chosen_disease, needed_med)
-	GameState.patients_array.append(curr_patient)
-	GameState.PatientAdded.emit(curr_patient)
+	var needed_med: Medicines = diseases_to_meds[chosen_disease]
+	var patient := patient_scene.instantiate() as Patient
+	patient.disease = chosen_disease
+	add_child(patient)
+	patient.med = needed_med
+	_set_disease(patient, chosen_disease)
+	patient.cure_timer.wait_time = needed_med.cure_time
+	
+	GameState.patients_array.append(patient)
+	GameState.current_patient = patient
+	GameState.PatientAdded.emit(patient)
 	GameState.patient_counter += 1
 	print("Hasta oluşturuldu")
 
-func _apply_patient(disease, needed_med) -> void:
-	if curr_patient == null and patient_scene != null:
-		curr_patient = patient_scene.instantiate() as Patient
-		add_child(curr_patient)
-		print("Hasta maine eklendi")
-	
-	if curr_patient == null:
-		push_warning("curr_patient null")
-		return
-	
-	curr_patient.disease = disease
-	curr_patient.med = needed_med
+
+
+func _set_disease(patient: Patient, disease: DiseaseResource.Diseases) -> void:
+	var disease_t: DiseaseResource
+	match disease:
+		DiseaseResource.Diseases.HIGH_FEVER:
+			disease_t = HIGH_FEVER
+		DiseaseResource.Diseases.NAUSEA:
+			disease_t = NAUSEA
+		DiseaseResource.Diseases.HEADACHE:
+			disease_t = HEADACHE
+		DiseaseResource.Diseases.RUNNY_NOSE:
+			disease_t = RUNNY_NOSE
+		DiseaseResource.Diseases.INTERNAL_BLEEDING:
+			disease_t = INTERNAL_BLEEDING
+		DiseaseResource.Diseases.FATIGUE:
+			disease_t = FATIGUE
+	patient.disease_r = disease_t

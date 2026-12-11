@@ -1,21 +1,9 @@
 [gd_scene format=3 uid="uid://csakgyauua872"]
 
 [ext_resource type="Script" uid="uid://d2dqv0gsvdu0d" path="res://Scripts/patient.gd" id="1_gfvut"]
-[ext_resource type="Script" uid="uid://b140820qxemsf" path="res://Scripts/disease_resource.gd" id="2_dq1sl"]
-[ext_resource type="Script" uid="uid://bp1ouciie1rg1" path="res://Scripts/medicine_resource.gd" id="3_4bbc1"]
-
-[sub_resource type="Resource" id="Resource_gfvut"]
-script = ExtResource("2_dq1sl")
-metadata/_custom_type_script = "uid://b140820qxemsf"
-
-[sub_resource type="Resource" id="Resource_o6sjc"]
-script = ExtResource("3_4bbc1")
-metadata/_custom_type_script = "uid://bp1ouciie1rg1"
 
 [node name="Patient" type="Node2D" unique_id=1113269429]
 z_index = 1000
 script = ExtResource("1_gfvut")
-disease_r = SubResource("Resource_gfvut")
-med_r = SubResource("Resource_o6sjc")
 
 [node name="CureTimer" type="Timer" parent="." unique_id=63830922]

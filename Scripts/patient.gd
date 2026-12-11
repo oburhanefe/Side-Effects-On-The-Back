@@ -4,9 +4,12 @@ class_name Patient extends Node2D
 @export var med_r: Medicines
 
 
+
 var disease
 var med
+var owned_slot: PatientSlot
 
+var curing: bool
 #Debug için bura
 var patient_info: Dictionary = {
 	0 : "High Fever",
@@ -31,4 +34,13 @@ func _ready() -> void:
 	add_to_group("Patient")
 	cure_timer.autostart = false
 	cure_timer.one_shot = true
-	cure_timer.wait_time = med_r.cure_time
+	cure_timer.timeout.connect(_on_cured)
+
+
+
+func _on_cure_start() -> void:
+	curing = true
+
+func _on_cured() -> void:
+	curing = false
+	queue_free()

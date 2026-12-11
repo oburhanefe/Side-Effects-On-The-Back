@@ -52,8 +52,6 @@ func _process(_delta: float) -> void:
 			can_pickable = true
 			toz.deployed_empty = false
 			
-	
-	print(last_toz)
 	if Input.is_action_just_pressed("test"):
 		print(toz.deployed_empty)
 	
