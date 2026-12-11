@@ -14,7 +14,6 @@
 [ext_resource type="PackedScene" uid="uid://jrvk4fmyrvpy" path="res://Scenes/col_bitki_6.tscn" id="12_mm7ve"]
 [ext_resource type="PackedScene" uid="uid://b863oeuro261i" path="res://Scenes/kutu_garden.tscn" id="13_rcllq"]
 [ext_resource type="PackedScene" uid="uid://dgrgmyqawkj2c" path="res://Scenes/havan.tscn" id="14_mnerb"]
-[ext_resource type="PackedScene" uid="uid://b82bxeylq8n3a" path="res://Scenes/control.tscn" id="15_rh3vp"]
 
 [node name="BotanistScreen" type="Node2D" unique_id=671762252]
 
@@ -58,14 +57,9 @@ color = Color(0, 1, 0, 1)
 position = Vector2(-54, 21)
 zoom = Vector2(0.1, 0.1)
 
-[node name="kutuGarden" parent="." unique_id=619715136 node_paths=PackedStringArray("panel") instance=ExtResource("13_rcllq")]
+[node name="kutuGarden" parent="." unique_id=619715136 instance=ExtResource("13_rcllq")]
 position = Vector2(136, 1414)
-panel = NodePath("../CanvasLayer/ChestPanel")
 size = 3
 
 [node name="Havan" parent="." unique_id=822275379 instance=ExtResource("14_mnerb")]
 position = Vector2(3651, 1308)
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1266309855]
-
-[node name="ChestPanel" parent="CanvasLayer" unique_id=1081983844 instance=ExtResource("15_rh3vp")]
