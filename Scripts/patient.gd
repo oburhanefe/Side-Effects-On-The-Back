@@ -38,6 +38,7 @@ func _ready() -> void:
 	cure_timer.one_shot = true
 	cure_timer.timeout.connect(_on_cured)
 	_random_patient()
+	_apply_side_effect(GameState.current_patient.med_r.given_med)
 
 
 func _process(_delta: float) -> void:
@@ -48,8 +49,12 @@ func _process(_delta: float) -> void:
 					j.visible = false
 		_random_patient()
 		print("new")
-
-
+	
+	if GameState.screaming:
+		for i in GameState.patients_array:
+			await get_tree().create_timer(GameState.scream_cd).timeout
+			if i != self:
+				i.cure_timer.start(i.cure_timer.time_left + GameState.scream_debuff_added_time.wait_time)
 func _on_cure_start() -> void:
 	curing = true
 
@@ -76,3 +81,9 @@ func _apply_side_effect(chosen_med: Medicines.Meds) -> void:
 			GameState.barfed = true
 		Medicines.Meds.PAINMAKERS:
 			GameState.screaming = true
+		Medicines.Meds.SNEEZE_TABLET:
+			pass
+		Medicines.Meds.NFAP:
+			pass
+		Medicines.Meds.ENERGY_DRINK:
+			pass
