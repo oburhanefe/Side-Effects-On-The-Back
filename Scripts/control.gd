@@ -2,40 +2,45 @@ class_name ChestPanel
 extends TextureRect
 
 @export var slot_texture : Texture2D
-@export var slot_size := Vector2(32,32)
+@export var slot_size := Vector2(32, 32)
 @export var icon_margin := 4
 
-@onready var grid: GridContainer = $Grid
+@onready var grid : GridContainer = $Grid
+
+var chest : Chest
 
 
-var chest : Node2D
-
-func _ready():
+func _ready() -> void:
 	$CloseButton.pressed.connect(close)
 	hide()
-	
-func open(target_chest : Node2D) -> void:
+
+
+func open(target_chest : Chest) -> void:
+	if chest and chest.storage_changed.is_connected(_refresh):
+		chest.storage_changed.disconnect(_refresh)
+
 	chest = target_chest
 	chest.storage_changed.connect(_refresh)
-	chest = null
+	_refresh()
 	show()
-	
-func close():
+
+
+func close() -> void:
 	if chest and chest.storage_changed.is_connected(_refresh):
 		chest.storage_changed.disconnect(_refresh)
 	chest = null
-	
-	
-func _refresh():
+	hide()
+
+
+func _refresh() -> void:
 	for child in grid.get_children():
 		grid.remove_child(child)
 		child.queue_free()
-	
+
 	if chest == null:
 		return
-		
-	
-	for i in chest.stor_plants.size:
+
+	for i in chest.stor_plants.size():
 		var slot := _make_slot()
 		var icon := TextureRect.new()
 		icon.texture = chest.stor_plants[i]["data"].icon
@@ -46,11 +51,12 @@ func _refresh():
 		icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, icon_margin)
 		slot.pressed.connect(chest.take_out_plant.bind(i))
 		grid.add_child(slot)
-		
-	for i in chest.size - chest.stor_plants.size():
+
+	var empty_count : int = chest.size - chest.stor_plants.size()
+	for i in empty_count:
 		grid.add_child(_make_slot())
-		
-		
+
+
 func _make_slot() -> TextureButton:
 	var slot := TextureButton.new()
 	slot.texture_normal = slot_texture
@@ -58,9 +64,3 @@ func _make_slot() -> TextureButton:
 	slot.stretch_mode = TextureButton.STRETCH_SCALE
 	slot.custom_minimum_size = slot_size
 	return slot
-	
-	
-	
-
-
-	

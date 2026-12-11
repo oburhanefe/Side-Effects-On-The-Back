@@ -3,7 +3,7 @@ extends Node2D
 const TOZ_SAHNESI = preload("res://Scenes/bitki_toz.tscn")
 
 @export var area : Area2D
-@export var sprite : AnimatedSprite2D
+@export var sprite : Sprite2D
 @export var time : float = 1.0 
 
 var is_plant_on := false
