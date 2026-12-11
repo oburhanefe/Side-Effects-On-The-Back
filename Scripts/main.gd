@@ -109,7 +109,7 @@ func request_new_patient() -> void:
 	var needed_med: Medicines = diseases_to_meds[chosen_disease]
 	var patient := patient_scene.instantiate() as Patient
 	patient.disease = chosen_disease
-	patient.med = needed_med
+	patient.med = needed_med.given_med
 	add_child(patient)
 	_set_disease(patient, chosen_disease)
 	patient.cure_timer.wait_time = needed_med.cure_time

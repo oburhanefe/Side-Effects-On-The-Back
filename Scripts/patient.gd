@@ -38,7 +38,7 @@ func _ready() -> void:
 	cure_timer.one_shot = true
 	cure_timer.timeout.connect(_on_cured)
 	_random_patient()
-	_apply_side_effect(med)
+	_apply_side_effect(GameState.current_patient.med_r.given_med)
 
 
 func _process(_delta: float) -> void:
