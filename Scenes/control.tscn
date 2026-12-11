@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b82bxeylq8n3a"]
+
+[ext_resource type="Texture2D" uid="uid://w5bw7lhb3yvx" path="res://Assets/Sprites/envanter.png" id="1_vh8u0"]
+[ext_resource type="Script" uid="uid://btit32wlwgxlm" path="res://Scripts/control.gd" id="2_wpaqk"]
+[ext_resource type="Texture2D" uid="uid://c8dmki0cj86ps" path="res://Assets/Sprites/slot.png" id="3_btyrf"]
+
+[node name="ChestPanel" type="TextureRect" unique_id=1081983844]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_vh8u0")
+script = ExtResource("2_wpaqk")
+slot_texture = ExtResource("3_btyrf")
+
+[node name="Grid" type="GridContainer" parent="." unique_id=1197994281]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CloseButton" type="Button" parent="." unique_id=855677344]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0

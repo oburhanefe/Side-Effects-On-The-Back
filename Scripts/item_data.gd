@@ -7,3 +7,11 @@ extends Resource
 @export var max_stack : int = 1
 @export var plant_sprite : Texture2D
 @export var toz_sprite : Texture2D
+
+var node = null
+
+func activating():
+	pass
+	
+func de_activating():
+	pass
