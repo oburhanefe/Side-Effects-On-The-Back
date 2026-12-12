@@ -3,7 +3,6 @@ extends Node2D
 @export var slot_scene: PackedScene
 
 @onready var patients_screen_button: Button = $CanvasLayer/Patients
-@onready var get_patients_button: Button = $CanvasLayer/GetPatients
 @onready var hf_container: HFlowContainer = $CanvasLayer/HFLowContainer
 @onready var cash_text: Label = $CanvasLayer/Cash
 
@@ -19,11 +18,9 @@ func _ready() -> void:
 
 func _on_patients_screen_opned() -> void:
 	if patients_screen_open:
-		get_patients_button.show()
 		hf_container.hide()
 		patients_screen_open = !patients_screen_open
 	else:
-		get_patients_button.hide()
 		hf_container.show()
 		patients_screen_open = !patients_screen_open
 

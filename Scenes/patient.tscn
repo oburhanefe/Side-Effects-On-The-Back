@@ -49,6 +49,7 @@ script = ExtResource("1_gfvut")
 [node name="CureTimer" type="Timer" parent="." unique_id=63830922]
 
 [node name="Man" type="Node2D" parent="." unique_id=1292866007]
+scale = Vector2(0.4, 0.4)
 
 [node name="Head" type="Node2D" parent="Man" unique_id=241291184]
 
@@ -145,6 +146,7 @@ visible = false
 texture = ExtResource("21_75jrt")
 
 [node name="Woman" type="Node2D" parent="." unique_id=1867236992]
+scale = Vector2(0.4, 0.4)
 
 [node name="Head" type="Node2D" parent="Woman" unique_id=1302590975]
 

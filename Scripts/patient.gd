@@ -3,8 +3,6 @@ class_name Patient extends Node2D
 @export var disease_r: DiseaseResource
 @export var med_r: Medicines
 
-#@onready var man: Node2D = $Man
-#@onready var woman: Node2D = $Woman
 
 var previous_sprites: Array[Sprite2D]
 
@@ -57,6 +55,7 @@ func _on_cured() -> void:
 	GameState.cash += round(med_r.cost * GameState.cash_mult)
 	GameState.CashUpdated.emit(GameState.cash)
 	queue_free()
+	GameState.patient_send_timer.start()
 
 func _random_patient() -> void:
 	man_woman_node = get_child((randi() % 2) + 1)

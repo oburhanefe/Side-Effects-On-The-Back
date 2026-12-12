@@ -6,6 +6,8 @@ signal CashUpdated(new_amount)
 var cash: int = 0
 var cash_mult: float = 1.0
 var time_mult: float = 1.0
+var patient_time_in_between: float = 1.0
+var patient_send_timer: Timer = Timer.new()
 
 var patients_array: Array[Patient]
 var max_patients: int = 10
@@ -27,11 +29,17 @@ func _ready():
 	scream_cd_timer.one_shot = true
 	scream_cd_timer.wait_time = scream_cd
 	add_child(scream_cd_timer)
+	
 	scream_cd_timer.timeout.connect(_on_scream_cd_ended)
 	scream_debuff_added_time.autostart = false
 	scream_debuff_added_time.one_shot = true
 	scream_debuff_added_time.wait_time = 5.0
 	add_child(scream_debuff_added_time)
+	
+	patient_send_timer.autostart = false
+	patient_send_timer.one_shot = true
+	patient_send_timer.wait_time = patient_time_in_between
+	add_child(patient_send_timer)
 
 func _process(_delta: float) -> void:
 	if screaming and not scream_on_cd:

@@ -16,11 +16,8 @@ const RUNNY_NOSE = preload("uid://dxmunxa0i0m2i")
 
 
 @onready var host: Button = $LobbyUI/Menu/Box/Host
-
 @onready var join: Button = $LobbyUI/Menu/Box/Join
-
 @onready var play: Button = $LobbyUI/Play
-
 @onready var screen = $Screen
 
 @export var hospital: PackedScene
@@ -39,11 +36,13 @@ var diseases_to_meds: Dictionary = {
 var previous_disease = null
 var curr_patient: Patient = null
 
-
 func _ready() -> void:
 	host.pressed.connect(_on_host_pressed)
 	join.pressed.connect(_on_join_pressed)
 	play.pressed.connect(_on_play_pressed)
+	GameState.patient_send_timer.timeout.connect(_on_send_new_patient)
+
+
 
 
 func _on_host_pressed() -> void:
@@ -56,22 +55,21 @@ func _on_join_pressed() -> void:
 	NetworkHandler.join()
 
 func _on_play_pressed() -> void:
+	if not multiplayer.is_server():
+		return
 	if multiplayer.get_peers().size() >= 1:
 		start_game()
 
-func _on_patient_send() -> void:
-	request_new_patient()
 
 func start_game() -> void:
-	if !multiplayer.is_server():
-		return
 	play.hide()
-	_load_garden.rpc()
-	_spawn_scene(hospital)
+	_load_hospital.rpc()
+	_spawn_scene(garden)
+	GameState.patient_send_timer.start()
 
 @rpc("authority", "call_remote", "reliable")
-func _load_garden() -> void:
-	_spawn_scene(garden)
+func _load_hospital() -> void:
+	_spawn_scene(hospital)
 
 func _spawn_scene(scene: PackedScene) -> void:
 	if scene == null:
@@ -82,14 +80,11 @@ func _spawn_scene(scene: PackedScene) -> void:
 		child.queue_free()
 	var instance = scene.instantiate()
 	screen.add_child(instance)
-	
-	#Hasta getirme buttonı burda oluşturuluyor
-	var send_btn := screen.get_node_or_null("GetPatients") as Button
-	if send_btn == null:
-		send_btn = instance.find_child("GetPatients", true, false) as Button
-	if send_btn != null and not send_btn.pressed.is_connected(_on_patient_send):
-		print("Button")
-		send_btn.pressed.connect(_on_patient_send)
+
+
+func _on_send_new_patient() -> void:
+	request_new_patient()
+	print("Hasta gönderildi")
 
 func request_new_patient() -> void:
 	if GameState.patients_array.size() >= GameState.max_patients:
@@ -111,6 +106,8 @@ func request_new_patient() -> void:
 	patient.med_r = needed_med
 	patient.med = needed_med.given_med
 	add_child(patient)
+	patient.position = Vector2(-140, 225)
+	_tween_patient(patient, Vector2(576, 225))
 	_set_disease(patient, chosen_disease)
 	patient.cure_timer.wait_time = needed_med.cure_time * GameState.time_mult
 	GameState.patients_array.append(patient)
@@ -137,3 +134,9 @@ func _set_disease(patient: Patient, disease: DiseaseResource.Diseases) -> void:
 		DiseaseResource.Diseases.FATIGUE:
 			disease_t = FATIGUE
 	patient.disease_r = disease_t
+
+func _tween_patient(patient: Patient, pos: Vector2) -> void:
+	var tween: Tween = create_tween()
+	tween.tween_property(patient, "position", pos, 1.0)
+	await  tween.finished
+	tween.kill()
