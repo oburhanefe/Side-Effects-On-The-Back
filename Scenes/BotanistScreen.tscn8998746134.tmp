@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://dyiy16usjnw8f"]
+
+[ext_resource type="Texture2D" uid="uid://dysy1ht8aqook" path="res://Assets/Garden/arka.png" id="1_mm7ve"]
+[ext_resource type="PackedScene" uid="uid://cmg5bim80ejs5" path="res://Scenes/bitki_1.tscn" id="1_yxskq"]
+[ext_resource type="PackedScene" uid="uid://bsohf1y40a3wf" path="res://Scenes/col_bitki_1.tscn" id="2_mbj46"]
+[ext_resource type="PackedScene" uid="uid://3sonkff8gv0k" path="res://Scenes/bitki_2.tscn" id="2_mxexg"]
+[ext_resource type="PackedScene" uid="uid://cvgmvh3a172bv" path="res://Scenes/bitki_3.tscn" id="3_mbj46"]
+[ext_resource type="Shader" uid="uid://l451dy7d75ku" path="res://Scenes/outline_sahed.gdshader" id="3_xolgv"]
+[ext_resource type="PackedScene" uid="uid://btvvuj03m18dn" path="res://Scenes/col_bitki_2.tscn" id="4_f50ea"]
+[ext_resource type="PackedScene" uid="uid://bjbpkyxg1cvyl" path="res://Scenes/bitki_4.tscn" id="4_o10wg"]
+[ext_resource type="PackedScene" uid="uid://cbyl18o568ako" path="res://Scenes/bitki_5.tscn" id="5_iaeok"]
+[ext_resource type="PackedScene" uid="uid://cdmj1a6jikeq2" path="res://Scenes/bitki_6.tscn" id="6_cet04"]
+[ext_resource type="PackedScene" uid="uid://lsnl2x4sn2nd" path="res://Scenes/col_bitki_3.tscn" id="6_rcllq"]
+[ext_resource type="PackedScene" uid="uid://em0wqlhpkskm" path="res://Scenes/col_bitki_4.tscn" id="8_mnerb"]
+[ext_resource type="PackedScene" uid="uid://08a15hwg2c5b" path="res://Scenes/col_bitki_5.tscn" id="10_rh3vp"]
+[ext_resource type="PackedScene" uid="uid://jrvk4fmyrvpy" path="res://Scenes/col_bitki_6.tscn" id="12_mm7ve"]
+[ext_resource type="PackedScene" uid="uid://b863oeuro261i" path="res://Scenes/kutu_garden.tscn" id="13_rcllq"]
+[ext_resource type="PackedScene" uid="uid://dgrgmyqawkj2c" path="res://Scenes/havan.tscn" id="14_mnerb"]
+[ext_resource type="PackedScene" uid="uid://bltkkrmjwwktu" path="res://Scenes/mat_1.tscn" id="15_c6n1w"]
+[ext_resource type="PackedScene" uid="uid://b82bxeylq8n3a" path="res://Scenes/control.tscn" id="15_rh3vp"]
+[ext_resource type="PackedScene" uid="uid://dvpo6i4mdlay1" path="res://Scenes/mat_2.tscn" id="16_0frhd"]
+[ext_resource type="PackedScene" uid="uid://bqujtvxx4a7jm" path="res://Scenes/damıtma.tscn" id="16_0yth5"]
+[ext_resource type="Script" uid="uid://dvhebmahxefdg" path="res://Scripts/item_data.gd" id="16_g8n70"]
+[ext_resource type="PackedScene" uid="uid://dde6po88r51u1" path="res://Scenes/mat_3.tscn" id="17_gnfbw"]
+[ext_resource type="PackedScene" uid="uid://j6p8f3acgq83" path="res://Scenes/isitici.tscn" id="17_xolgv"]
+[ext_resource type="PackedScene" uid="uid://wn6o2w0q6nfq" path="res://Scenes/mat_4.tscn" id="18_w1ji0"]
+[ext_resource type="PackedScene" uid="uid://cgd11md4p0ah4" path="res://Scenes/mat_5.tscn" id="19_huakc"]
+[ext_resource type="PackedScene" uid="uid://d4lbbrygueuib" path="res://Scenes/mat_6.tscn" id="20_wle1h"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0yth5"]
+shader = ExtResource("3_xolgv")
+shader_parameter/allow_out_of_bounds = true
+shader_parameter/outline_thickness = 1.0
+shader_parameter/outline_gap = 3.0
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Resource" id="Resource_xolgv"]
+script = ExtResource("16_g8n70")
+metadata/_custom_type_script = "uid://dvhebmahxefdg"
+
+[node name="BotanistScreen" type="Node2D" unique_id=671762252]
+position = Vector2(-9833, -773)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1736043807]
+position = Vector2(9826, 661)
+scale = Vector2(5.9885416, 6.038889)
+texture = ExtResource("1_mm7ve")
+
+[node name="Bitki1" parent="." unique_id=846379780 instance=ExtResource("1_yxskq")]
+material = SubResource("ShaderMaterial_0yth5")
+position = Vector2(12903, 549)
+toplanan_bitki_scene = ExtResource("2_mbj46")
+
+[node name="Bitki2" parent="." unique_id=385820124 instance=ExtResource("2_mxexg")]
+position = Vector2(13185, -1023)
+toplanan_bitki_scene = ExtResource("4_f50ea")
+
+[node name="Bitki3" parent="." unique_id=706366118 instance=ExtResource("3_mbj46")]
+position = Vector2(13790, 1025)
+plant_grow_time = 5.0
+toplanan_bitki_scene = ExtResource("6_rcllq")
+
+[node name="Bitki4" parent="." unique_id=1716136759 instance=ExtResource("4_o10wg")]
+position = Vector2(14798, 1652)
+plant_grow_time = 5.0
+toplanan_bitki_scene = ExtResource("8_mnerb")
+
+[node name="Bitki5" parent="." unique_id=1720634049 instance=ExtResource("5_iaeok")]
+position = Vector2(14995, -254)
+plant_grow_time = 5.0
+toplanan_bitki_scene = ExtResource("10_rh3vp")
+
+[node name="Bitki6" parent="." unique_id=215457052 instance=ExtResource("6_cet04")]
+position = Vector2(13974, -704)
+plant_grow_time = 5.0
+toplanan_bitki_scene = ExtResource("12_mm7ve")
+
+[node name="mat1" parent="." unique_id=857837493 instance=ExtResource("15_c6n1w")]
+position = Vector2(5818, -1090)
+
+[node name="mat2" parent="." unique_id=1838277837 instance=ExtResource("16_0frhd")]
+position = Vector2(5283, -668)
+
+[node name="mat3" parent="." unique_id=1166377107 instance=ExtResource("17_gnfbw")]
+position = Vector2(4479, 1571)
+
+[node name="mat_4" parent="." unique_id=2022093906 instance=ExtResource("18_w1ji0")]
+position = Vector2(5765, 562)
+
+[node name="mat5" parent="." unique_id=535452753 instance=ExtResource("19_huakc")]
+position = Vector2(5315, 1135)
+
+[node name="mat_6" parent="." unique_id=1832069289 instance=ExtResource("20_wle1h")]
+position = Vector2(4391, -205)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=635866178]
+position = Vector2(9869, 693)
+zoom = Vector2(0.1, 0.1)
+
+[node name="kutuGarden" parent="." unique_id=619715136 node_paths=PackedStringArray("panel") instance=ExtResource("13_rcllq")]
+position = Vector2(12038, 1184)
+panel = NodePath("../CanvasLayer/ChestPanel")
+size = 3
+spawn_offset = Vector2(0, 600)
+item = SubResource("Resource_xolgv")
+
+[node name="Havan" parent="." unique_id=822275379 instance=ExtResource("14_mnerb")]
+position = Vector2(9041, 1001)
+
+[node name="damıtma" parent="." unique_id=1651929549 instance=ExtResource("16_0yth5")]
+position = Vector2(10619, 1166)
+
+[node name="isitici" parent="." unique_id=353042272 instance=ExtResource("17_xolgv")]
+position = Vector2(9399, 1503)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1128771498]
+
+[node name="ChestPanel" parent="CanvasLayer" unique_id=1081983844 instance=ExtResource("15_rh3vp")]
+anchor_left = -0.6380208
+anchor_top = -1.4012346
+anchor_right = -0.6380208
+anchor_bottom = -1.4012346
+offset_left = 32065.0
+offset_top = 12536.0
+offset_right = 35079.0
+offset_bottom = 15248.0

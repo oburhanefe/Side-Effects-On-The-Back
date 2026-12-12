@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dvhebmahxefdg" path="res://Scripts/item_data.gd" id="1_b5k1b"]
 [ext_resource type="Texture2D" uid="uid://ctljb6qbu1h0j" path="res://Assets/plants/vezireli2.png" id="1_i0lu6"]
+[ext_resource type="Texture2D" uid="uid://ifma5fjtna0b" path="res://Assets/PlantDusts/SucukS Copy 4.png" id="2_ou17c"]
 
 [resource]
 script = ExtResource("1_b5k1b")
 icon = ExtResource("1_i0lu6")
-plant_sprite = ExtResource("1_i0lu6")
+plant_sprite = ExtResource("2_ou17c")

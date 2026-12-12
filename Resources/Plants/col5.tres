@@ -2,8 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://33ngiedhm2f6" path="res://Assets/plants/sucuk2.png" id="1_5dlwn"]
 [ext_resource type="Script" uid="uid://dvhebmahxefdg" path="res://Scripts/item_data.gd" id="1_6fu42"]
+[ext_resource type="Texture2D" uid="uid://c1xsyncghngc7" path="res://Assets/PlantDusts/SucukS.png" id="3_vndef"]
 
 [resource]
 script = ExtResource("1_6fu42")
 icon = ExtResource("1_5dlwn")
 plant_sprite = ExtResource("1_5dlwn")
+toz_sprite = ExtResource("3_vndef")

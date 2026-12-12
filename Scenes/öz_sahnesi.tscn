@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://r1ha4u737dja"]
+
+[ext_resource type="Script" uid="uid://2tbvgv4n7744" path="res://Scripts/öz_sahnesi.gd" id="1_p0s4p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_edjxi"]
+size = Vector2(163, 164)
+
+[node name="ÖzSahnesi" type="Node2D" unique_id=402863846 node_paths=PackedStringArray("area")]
+script = ExtResource("1_p0s4p")
+area = NodePath("Area2D")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1824160655]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1280503645]
+position = Vector2(71.5, 72)
+shape = SubResource("RectangleShape2D_edjxi")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=133247578]

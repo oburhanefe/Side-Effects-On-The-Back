@@ -12,6 +12,8 @@ var elde_tutuluyor := true
 
 func _ready():
 	area.area_entered.connect(_on_area_entered)
+	sprite.scale = Vector2(6,6)
+	sprite.position = Vector2(100, -300)
 
 func _process(_delta):
 	global_position = get_global_mouse_position()
