@@ -11,9 +11,35 @@ var chilly_pills_debuff = 1.75
 var barfed = false
 var screaming = false
 var scream_debuff_added_time: Timer = Timer.new()
+var scream_cd_timer: Timer = Timer.new()
 var scream_cd = 6.0
+var scream_on_cd: bool = false
 
 func _ready():
+	scream_cd_timer.autostart = false
+	scream_cd_timer.one_shot = true
+	scream_cd_timer.wait_time = scream_cd
+	add_child(scream_cd_timer)
+	scream_cd_timer.timeout.connect(_on_scream_cd_ended)
 	scream_debuff_added_time.autostart = false
 	scream_debuff_added_time.one_shot = true
 	scream_debuff_added_time.wait_time = 5.0
+	add_child(scream_debuff_added_time)
+
+func _process(_delta: float) -> void:
+	if screaming and not scream_on_cd:
+		_apply_scream()
+
+func _on_scream_cd_ended() -> void:
+	scream_on_cd = false
+
+
+func _apply_scream() -> void:
+	var applied := false
+	for p in patients_array:
+		if p.curing and not p.cure_timer.is_stopped() and not p.disease_r.curr_disease == DiseaseResource.Diseases.HEADACHE:
+			p.cure_timer.start(p.cure_timer.time_left + scream_debuff_added_time.wait_time)
+			applied = true
+	if applied:
+		scream_on_cd = true
+		scream_cd_timer.start()

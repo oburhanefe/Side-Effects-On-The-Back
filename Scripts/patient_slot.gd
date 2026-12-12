@@ -11,11 +11,11 @@ var slot_set: bool = false
 var curing: bool = false
 
 func _ready() -> void:
-	cure_button.pressed.connect(_on_cure_start)
-	patient.cure_timer.timeout.connect(_on_cured)
 	if not patient:
 		print("Hasta yok aw")
 		return
+	cure_button.pressed.connect(_on_cure_start)
+	patient.cure_timer.timeout.connect(_on_cured)
 	patient_name.text = "Patient" + str(GameState.patient_counter)
 	patient_disease.text = patient.patient_med[patient.patient_info[patient.disease]]
 
@@ -30,9 +30,11 @@ func _process(_delta: float) -> void:
 
 func _on_cure_start() -> void:
 	patient.cure_timer.start()
+	patient.curing = true
 	curing = true
 
 func _on_cured() -> void:
+	patient.curing = false
 	curing = false
 	for i in GameState.patients_array:
 		if i == patient:

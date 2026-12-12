@@ -29,3 +29,4 @@ func _on_new_patient(patient: Patient) -> void:
 	inst_slot = slot_scene.instantiate()
 	inst_slot.patient = patient
 	hf_container.add_child(inst_slot)
+	patient._apply_side_effect(GameState.current_patient.med_r.given_med)
