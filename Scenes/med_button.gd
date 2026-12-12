@@ -12,14 +12,13 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	mouse_pos = get_viewport().get_mouse_position()
 	if is_instance_valid(inst_med):
-		if inst_med.draging and inst_med.can_drag:
-			disabled = true
-		else:
-			disabled = false
+		disabled = inst_med.draging != null and !inst_med.can_drag
+	else:
+		disabled = false
 
 
 func _on_med() -> void:
 	inst_med = MED.instantiate() as Medicine
 	inst_med.med_type = med_shown
 	add_child(inst_med)
-	inst_med.position = mouse_pos + Vector2(50.0, 50.0)
+	inst_med.global_position = get_global_mouse_position() + Vector2(100.0, 100.0)

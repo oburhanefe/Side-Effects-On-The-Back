@@ -38,11 +38,9 @@ func _ready() -> void:
 			med_sprite.texture = ENERGY
 
 func _process(_delta: float) -> void:
-	mouse_pos = get_viewport().get_mouse_position()
 	if can_drag and Input.is_action_pressed("click"):
-		var pos_tween: Tween = create_tween()
-		pos_tween.tween_property(self, "position", mouse_pos, 0.1)
-	
+		var pos_tween := create_tween()
+		pos_tween.tween_property(self, "global_position", get_global_mouse_position(), 0.1)
 	if Input.is_action_just_released("click"):
 		draging = null
 		can_drag = false

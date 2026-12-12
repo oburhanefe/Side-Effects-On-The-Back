@@ -81,3 +81,16 @@ icon_alignment = 1
 vertical_icon_alignment = 0
 expand_icon = true
 script = ExtResource("8_5gt4v")
+
+[node name="MedButton2" type="Button" parent="." unique_id=950478630]
+offset_left = 3.0
+offset_top = 87.0
+offset_right = 129.0
+offset_bottom = 190.0
+icon = ExtResource("7_ugbrf")
+flat = true
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+script = ExtResource("8_5gt4v")
+med_shown = 1

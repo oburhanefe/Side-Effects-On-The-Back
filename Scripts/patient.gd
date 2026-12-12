@@ -87,7 +87,7 @@ func _apply_side_effect(chosen_med: Medicines.Meds) -> void:
 func _on_med_given(area: Area2D) -> void:
 	if area.owner.is_in_group("Medicine"):
 		var dropped_med: Medicine = area.owner
-		if med_r.given_med == dropped_med.med_type:
+		if dropped_med.med_type == med_r.given_med:
 			StartCure.emit()
-			print("CUre Started")
+			print("Cure Started")
 			dropped_med.queue_free()
