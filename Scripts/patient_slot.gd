@@ -3,7 +3,7 @@ class_name PatientSlot extends Panel
 
 @onready var patient_name: Label = $PatientName
 @onready var patient_disease: Label = $PatientDisease
-@onready var cure_button: Button = $CureButton
+
 
 var patient: Patient
 
@@ -14,18 +14,10 @@ func _ready() -> void:
 	if not patient:
 		print("Hasta yok aw")
 		return
-	cure_button.pressed.connect(_on_cure_start)
 	patient.cure_timer.timeout.connect(_on_cured)
 	patient_name.text = "Patient" + str(GameState.patient_counter)
 	patient_disease.text = patient.patient_med[patient.patient_info[patient.disease]]
 
-func _process(_delta: float) -> void:
-	if curing:
-		cure_button.disabled = true
-		cure_button.text = str(round(patient.cure_timer.time_left))
-	else:
-		cure_button.disabled = false
-		cure_button.text = "CURE"
 
 
 func _on_cure_start() -> void:
