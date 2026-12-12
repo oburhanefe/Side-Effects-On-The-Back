@@ -1,6 +1,9 @@
 extends Node
 
 signal PatientAdded(patient)
+signal CashUpdated(new_amount)
+
+var cash: int = 0
 
 var patients_array: Array[Patient]
 var max_patients: int = 10

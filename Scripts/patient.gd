@@ -54,6 +54,8 @@ func _on_cured() -> void:
 	curing = false
 	if disease_r.curr_disease == DiseaseResource.Diseases.HEADACHE:
 		GameState.screaming = false
+	GameState.cash += med_r.cost
+	GameState.CashUpdated.emit(GameState.cash)
 	queue_free()
 
 func _random_patient() -> void:

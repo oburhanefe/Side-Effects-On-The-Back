@@ -51,3 +51,13 @@ offset_bottom = 2.8880005
 grow_horizontal = 0
 grow_vertical = 0
 text = "Patients"
+
+[node name="Cash" type="Label" parent="CanvasLayer" unique_id=908974205]
+offset_left = 468.0
+offset_top = 565.0
+offset_right = 707.0
+offset_bottom = 678.0
+theme_override_font_sizes/font_size = 64
+text = "Cash:"
+horizontal_alignment = 1
+vertical_alignment = 1

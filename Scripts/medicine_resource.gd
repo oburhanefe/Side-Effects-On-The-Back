@@ -11,3 +11,4 @@ enum Meds {
 }
 @export var given_med: Meds
 @export var cure_time: float = 0.1
+@export var cost: int

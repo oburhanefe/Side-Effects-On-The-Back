@@ -6,4 +6,5 @@
 script = ExtResource("1_84b4n")
 given_med = 1
 cure_time = 15.0
+cost = 50
 metadata/_custom_type_script = "uid://bp1ouciie1rg1"

@@ -5,4 +5,5 @@
 [resource]
 script = ExtResource("1_ylqis")
 cure_time = 10.0
+cost = 30
 metadata/_custom_type_script = "uid://bp1ouciie1rg1"
