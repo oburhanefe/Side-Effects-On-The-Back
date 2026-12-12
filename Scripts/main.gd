@@ -43,7 +43,7 @@ var curr_patient: Patient = null
 func _ready() -> void:
 	host.pressed.connect(_on_host_pressed)
 	join.pressed.connect(_on_join_pressed)
-	play.pressed.connect(start_game)
+	play.pressed.connect(_on_play_pressed)
 
 
 func _on_host_pressed() -> void:
@@ -56,9 +56,8 @@ func _on_join_pressed() -> void:
 	NetworkHandler.join()
 
 func _on_play_pressed() -> void:
-	if !multiplayer.is_server():
-		return
-	start_game()
+	if multiplayer.get_peers().size() >= 1:
+		start_game()
 
 func _on_patient_send() -> void:
 	request_new_patient()
@@ -93,7 +92,7 @@ func _spawn_scene(scene: PackedScene) -> void:
 		send_btn.pressed.connect(_on_patient_send)
 
 func request_new_patient() -> void:
-	if GameState.patients_array.size() == GameState.max_patients:
+	if GameState.patients_array.size() >= GameState.max_patients:
 		print("Max Hasta")
 		return
 	var keys: Array = diseases_to_meds.keys()
@@ -113,7 +112,7 @@ func request_new_patient() -> void:
 	patient.med = needed_med.given_med
 	add_child(patient)
 	_set_disease(patient, chosen_disease)
-	patient.cure_timer.wait_time = needed_med.cure_time
+	patient.cure_timer.wait_time = needed_med.cure_time * GameState.time_mult
 	GameState.patients_array.append(patient)
 	GameState.current_patient = patient
 	GameState.PatientAdded.emit(patient)

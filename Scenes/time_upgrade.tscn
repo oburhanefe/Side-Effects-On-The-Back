@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dkiotlo8nfp3e"]
+
+[ext_resource type="Script" uid="uid://bqh336byiymk5" path="res://Scripts/Upgrades/time_upgrade.gd" id="1_rhlaw"]
+
+[node name="TimeUpgrade" type="Node2D" unique_id=846322273]
+script = ExtResource("1_rhlaw")
+
+[node name="BuyButton" type="Button" parent="." unique_id=1983342853]
+offset_left = 269.0
+offset_top = 163.0
+offset_right = 620.0
+offset_bottom = 328.0
+theme_override_font_sizes/font_size = 64
+text = "BUY: 400 "

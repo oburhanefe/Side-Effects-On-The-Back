@@ -2,19 +2,23 @@
 
 [ext_resource type="Script" uid="uid://bbbrg1cuag3fh" path="res://Scripts/doctor_screen.gd" id="1_y3wuf"]
 [ext_resource type="PackedScene" uid="uid://o0k0dgua4bev" path="res://Scenes/patient_slot.tscn" id="2_vudx5"]
+[ext_resource type="PackedScene" uid="uid://o16u12twr4eg" path="res://Scenes/cash_upgrade.tscn" id="3_wkxcy"]
+[ext_resource type="PackedScene" uid="uid://df43abft0jdmy" path="res://Scenes/patient_capacity_upgrade.tscn" id="4_1pr2f"]
+[ext_resource type="PackedScene" uid="uid://dkiotlo8nfp3e" path="res://Scenes/time_upgrade.tscn" id="5_qhhke"]
 
 [node name="DoctorScreen" type="Node2D" unique_id=1484669652]
 script = ExtResource("1_y3wuf")
 slot_scene = ExtResource("2_vudx5")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=324080165]
-offset_right = 1217.0
-offset_bottom = 678.0
-color = Color(0, 0, 1, 1)
+offset_right = 1160.0
+offset_bottom = 653.0
+color = Color(9.62615e-08, 0, 0.1367408, 1)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1119235845]
 
 [node name="HFLowContainer" type="HFlowContainer" parent="CanvasLayer" unique_id=1048091690]
+z_index = 1
 offset_left = 10.0
 offset_top = 7.0
 offset_right = 1149.0
@@ -24,40 +28,58 @@ theme_override_constants/h_separation = 120
 theme_override_constants/v_separation = 54
 
 [node name="GetPatients" type="Button" parent="CanvasLayer" unique_id=1340032115]
+z_index = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -321.0
-offset_top = -107.0
-offset_right = 321.0
-offset_bottom = 107.0
+offset_left = -124.0
+offset_top = 224.0
+offset_right = 136.0
+offset_bottom = 320.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 64
 text = "Patient"
 
 [node name="Patients" type="Button" parent="CanvasLayer" unique_id=29438133]
+z_index = 1
 anchors_preset = -1
 anchor_left = 0.99700004
 anchor_top = 0.994
 anchor_right = 0.99700004
 anchor_bottom = 0.994
-offset_left = -148.54407
-offset_top = -61.112
-offset_right = 1.4559326
-offset_bottom = 2.8880005
+offset_left = -170.54407
+offset_top = -81.112
+offset_right = -20.544067
+offset_bottom = -17.112
 grow_horizontal = 0
 grow_vertical = 0
 text = "Patients"
 
 [node name="Cash" type="Label" parent="CanvasLayer" unique_id=908974205]
-offset_left = 468.0
-offset_top = 565.0
-offset_right = 707.0
-offset_bottom = 678.0
-theme_override_font_sizes/font_size = 64
+z_index = 1
+offset_left = 522.0
+offset_top = 493.0
+offset_right = 650.0
+offset_bottom = 560.0
+theme_override_font_sizes/font_size = 48
 text = "Cash:"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="PatientCapacityUpgrade" parent="." unique_id=1663823904 instance=ExtResource("4_1pr2f")]
+position = Vector2(-255, 317)
+
+[node name="CashUpgrade" parent="." unique_id=704270514 instance=ExtResource("3_wkxcy")]
+position = Vector2(-259, 152)
+
+[node name="TimeUpgrade" parent="." unique_id=846322273 instance=ExtResource("5_qhhke")]
+z_index = 1
+position = Vector2(-264, 0)
+cost = 400
+max_bought = 10
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1579352201]
+anchor_mode = 0

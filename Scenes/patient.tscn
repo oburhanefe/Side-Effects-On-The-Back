@@ -43,7 +43,6 @@
 [ext_resource type="Texture2D" uid="uid://bjpdte4sgp5l4" path="res://Assets/Woman_template/mouth/mouth4.png" id="37_io3ln"]
 
 [node name="Patient" type="Node2D" unique_id=1113269429]
-z_index = 1000
 position = Vector2(576, 324)
 script = ExtResource("1_gfvut")
 
