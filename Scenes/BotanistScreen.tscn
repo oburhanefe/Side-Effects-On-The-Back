@@ -100,6 +100,8 @@ zoom = Vector2(0.1, 0.1)
 [node name="kutuGarden" parent="." unique_id=619715136 node_paths=PackedStringArray("panel") instance=ExtResource("13_rcllq")]
 position = Vector2(12038, 1184)
 panel = NodePath("../CanvasLayer/ChestPanel")
+size = 3
+spawn_offset = Vector2(0, 600)
 item = SubResource("Resource_xolgv")
 
 [node name="Havan" parent="." unique_id=822275379 instance=ExtResource("14_mnerb")]
@@ -114,12 +116,11 @@ position = Vector2(9399, 1503)
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1128771498]
 
 [node name="ChestPanel" parent="CanvasLayer" unique_id=1081983844 instance=ExtResource("15_rh3vp")]
-anchors_preset = -1
 anchor_left = -0.6380208
 anchor_top = -1.4012346
 anchor_right = -0.6380208
 anchor_bottom = -1.4012346
-offset_left = 3379.0
-offset_top = 871.00006
-offset_right = 6393.0
-offset_bottom = 3583.0
+offset_left = 9636.0
+offset_top = -182.99994
+offset_right = 12650.0
+offset_bottom = 2529.0

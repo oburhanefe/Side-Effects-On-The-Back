@@ -7,15 +7,12 @@ signal storage_changed
 @export var area : Area2D
 @export var sprite : AnimatedSprite2D
 @export var size : int = 10
-@export var spawn_offset := Vector2(0, 60)
+@export var spawn_offset := Vector2(0, 600)   
 @export var item : ItemData:
 	set(value):
 		item = value
 		if item:
 			item.node = self
-		if is_node_ready():
-			pass
-			#_update_icon()
 
 var is_on := false
 var count := 0
@@ -26,24 +23,11 @@ var current_plant : Area2D
 func _ready() -> void:
 	area.area_entered.connect(_on_area_entered)
 	area.area_exited.connect(_on_area_exited)
-	area.mouse_entered.connect(on_mouse_enter)
-	area.mouse_exited.connect(on_mouse_exit)
+	area.mouse_entered.connect(func(): sprite.play("hover"))
+	area.mouse_exited.connect(func(): sprite.play("default"))
 	area.input_pickable = true
 	area.input_event.connect(_on_area_input)
-	#_update_icon()
 
-#
-#func _update_icon() -> void:
-	#if item:
-		#$Sprite2D.texture = item.icon
-
-
-
-func on_mouse_enter():
-	sprite.play("hover")
-	
-func on_mouse_exit():
-	sprite.play("default")
 
 func _on_area_entered(other : Area2D) -> void:
 	if other.is_in_group("plant"):
@@ -57,25 +41,22 @@ func _on_area_exited(other : Area2D) -> void:
 		current_plant = null
 
 
-
-
 func _on_area_input(_viewport : Node, event : InputEvent, _shape_idx : int) -> void:
 	if is_on:
-		return   
+		return  
 	if panel and panel.visible:
-		return   
+		return
 	if event is InputEventMouseButton \
 			and event.button_index == MOUSE_BUTTON_LEFT \
 			and event.pressed:
 		if panel:
 			panel.open(self)
-	#print("tıklandı | is_on: ", is_on, " | panel: ", panel, " | panel.visible: ", panel.visible if panel else "-")
 
 
 func _process(_delta: float) -> void:
-
 	if is_on and Input.is_action_just_released("click") and current_plant != null:
 		_item_count()
+
 
 
 
@@ -99,13 +80,13 @@ func _item_count() -> void:
 	is_on = false
 	plant_root.queue_free()
 	storage_changed.emit()
-	print("Sayı: ", count, " / ", size)
 
 
 
-func take_out_plant(index : int = -1) -> void:
+
+func _spawn_plant(index : int) -> Node:
 	if stor_plants.is_empty():
-		return
+		return null
 	if index < 0 or index >= stor_plants.size():
 		index = stor_plants.size() - 1
 
@@ -113,14 +94,30 @@ func take_out_plant(index : int = -1) -> void:
 	var scene := load(entry["scene_path"]) as PackedScene
 	if scene == null:
 		push_warning("Sahne yüklenemedi: " + entry["scene_path"])
-		return
+		return null
 
 	stor_plants.remove_at(index)
 	var plant := scene.instantiate()
 	plant.item_data = entry["data"]
 	get_parent().add_child(plant)
-	plant.global_position = global_position + spawn_offset
 	count -= 1
 	storage_changed.emit()
-	
+	return plant
+
+
+
+func take_out_plant(index : int = -1) -> void:
+	var plant := _spawn_plant(index)
+	if plant:
+		plant.global_position = global_position + spawn_offset
+
+
+
+func take_out_plant_to_hand(index : int) -> void:
+	var plant := _spawn_plant(index)
+	if plant == null:
+		return
+	plant.global_position = get_global_mouse_position()
+	if plant.has_method("start_drag"):
+		plant.start_drag()
 	

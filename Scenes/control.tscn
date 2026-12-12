@@ -1,16 +1,16 @@
 [gd_scene format=3 uid="uid://b82bxeylq8n3a"]
 
-[ext_resource type="Texture2D" uid="uid://c2swdmrbf45q4" path="res://Assets/Sprites/envanteryeni.png" id="1_wpaqk"]
+[ext_resource type="Texture2D" uid="uid://dldf0frr26vyl" path="res://Assets/Garden/envanter.png" id="1_wpaqk"]
 [ext_resource type="Script" uid="uid://btit32wlwgxlm" path="res://Scripts/control.gd" id="2_wpaqk"]
-[ext_resource type="Texture2D" uid="uid://kup04sep53fb" path="res://Assets/Sprites/envanter slot yeni.png" id="3_btyrf"]
-[ext_resource type="Texture2D" uid="uid://b2j0vmwj1ivi6" path="res://Assets/Sprites/carpi.png" id="4_dqysy"]
+[ext_resource type="Texture2D" uid="uid://dsb7ocby75yjl" path="res://Assets/Garden/slot2.png" id="3_wpaqk"]
+[ext_resource type="Texture2D" uid="uid://bv4q217j10gwu" path="res://Assets/Garden/carpi2.png" id="4_wpaqk"]
 
 [node name="ChestPanel" type="TextureRect" unique_id=1081983844]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
+anchors_preset = -1
+anchor_left = -0.33854166
+anchor_top = -0.60339504
+anchor_right = -0.33854166
+anchor_bottom = -0.60339504
 offset_left = -1507.0
 offset_top = -1356.0
 offset_right = 1507.0
@@ -19,8 +19,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_wpaqk")
 script = ExtResource("2_wpaqk")
-slot_texture = ExtResource("3_btyrf")
-columns = 3
+slot_texture = ExtResource("3_wpaqk")
 metadata/_edit_use_anchors_ = true
 
 [node name="Grid" type="GridContainer" parent="." unique_id=1197994281]
@@ -33,8 +32,6 @@ columns = 3
 
 [node name="CloseButton" type="Button" parent="." unique_id=855677344]
 layout_mode = 1
-offset_left = -340.0
-offset_top = 672.0
-offset_right = 868.0
-offset_bottom = 1880.0
-icon = ExtResource("4_dqysy")
+offset_right = 72.0
+offset_bottom = 72.0
+icon = ExtResource("4_wpaqk")

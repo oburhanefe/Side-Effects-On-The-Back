@@ -5,4 +5,5 @@
 
 [resource]
 script = ExtResource("1_5n7gq")
+icon = ExtResource("1_puf1k")
 plant_sprite = ExtResource("1_puf1k")

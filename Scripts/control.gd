@@ -2,37 +2,37 @@ class_name ChestPanel
 extends TextureRect
 
 @export var slot_texture : Texture2D
-@export var panel_size := Vector2(444, 400)   # ekranda kaç piksel olsun
-@export var grid_origin := Vector2(40, 70)    # Grid'in panel içindeki sol üst konumu
-@export var columns := 5
-@export var slot_size := Vector2(48, 48)
-@export var slot_gap := 6
-@export var icon_margin := 6
+
+const PANEL_SIZE := Vector2(444, 400)
+const GRID_ORIGIN := Vector2(50, 90)
+const COLUMNS := 3
+const SLOT_SIZE := Vector2(64, 64)
+const SLOT_GAP := 6
+const ICON_MARGIN := 4
+const CLOSE_SIZE := Vector2(64, 64)
 
 @onready var grid : GridContainer = $Grid
+@onready var close_button : Button = $CloseButton
 
 var chest : Chest
+var drag_index := -1
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_TOP_LEFT)
 	scale = Vector2.ONE
 	expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	stretch_mode = TextureRect.STRETCH_SCALE
-	size = panel_size
+	size = PANEL_SIZE
 
-	grid.position = grid_origin
-	grid.columns = columns
-	grid.add_theme_constant_override("h_separation", slot_gap)
-	grid.add_theme_constant_override("v_separation", slot_gap)
+	grid.position = GRID_ORIGIN
+	grid.columns = COLUMNS
+	grid.add_theme_constant_override("h_separation", SLOT_GAP)
+	grid.add_theme_constant_override("v_separation", SLOT_GAP)
 
-	$CloseButton.position = Vector2(panel_size.x - 40, 8)
-	$CloseButton.pressed.connect(close)
+	close_button.position = Vector2(PANEL_SIZE.x - CLOSE_SIZE.x - 24, 24)
+	close_button.pressed.connect(close)
 	hide()
-	
-	print("panel size: ", size, " | scale: ", scale, " | texture: ", texture)
-	print("grid pos: ", grid.position, " | columns: ", grid.columns, " | grid size: ", grid.size)
-	print("chest.size: ", chest.size if chest else "chest yok")
+
 
 func open(target_chest : Chest) -> void:
 	position = (get_viewport_rect().size - size) / 2.0
@@ -47,10 +47,37 @@ func open(target_chest : Chest) -> void:
 
 
 func close() -> void:
+	drag_index = -1
 	if chest and chest.storage_changed.is_connected(_refresh):
 		chest.storage_changed.disconnect(_refresh)
 	chest = null
 	hide()
+
+
+
+
+func _on_slot_down(index : int) -> void:
+	drag_index = index
+
+
+func _process(_delta : float) -> void:
+	if drag_index == -1:
+		return
+
+	
+	if not Input.is_action_pressed("click"):
+		drag_index = -1
+		return
+
+	
+	if not get_global_rect().has_point(get_global_mouse_position()):
+		var index := drag_index
+		var target := chest
+		close()
+		if target:
+			target.take_out_plant_to_hand(index)
+
+
 
 
 func _refresh() -> void:
@@ -68,10 +95,10 @@ func _refresh() -> void:
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		icon.position = Vector2.ONE * icon_margin
-		icon.size = slot_size - Vector2.ONE * icon_margin * 2
+		icon.position = Vector2.ONE * ICON_MARGIN
+		icon.size = SLOT_SIZE - Vector2.ONE * ICON_MARGIN * 2
 		slot.add_child(icon)
-		slot.pressed.connect(chest.take_out_plant.bind(i))
+		slot.button_down.connect(_on_slot_down.bind(i))
 		grid.add_child(slot)
 
 	var empty_count : int = chest.size - chest.stor_plants.size()
@@ -81,8 +108,8 @@ func _refresh() -> void:
 
 func _make_slot() -> TextureButton:
 	var slot := TextureButton.new()
-	slot.texture_normal = slot_texture
 	slot.ignore_texture_size = true
 	slot.stretch_mode = TextureButton.STRETCH_SCALE
-	slot.custom_minimum_size = slot_size
+	slot.texture_normal = slot_texture
+	slot.custom_minimum_size = SLOT_SIZE
 	return slot
