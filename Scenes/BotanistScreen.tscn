@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bsohf1y40a3wf" path="res://Scenes/col_bitki_1.tscn" id="2_mbj46"]
 [ext_resource type="PackedScene" uid="uid://3sonkff8gv0k" path="res://Scenes/bitki_2.tscn" id="2_mxexg"]
 [ext_resource type="PackedScene" uid="uid://cvgmvh3a172bv" path="res://Scenes/bitki_3.tscn" id="3_mbj46"]
+[ext_resource type="Shader" uid="uid://l451dy7d75ku" path="res://Scenes/outline_sahed.gdshader" id="3_xolgv"]
 [ext_resource type="PackedScene" uid="uid://btvvuj03m18dn" path="res://Scenes/col_bitki_2.tscn" id="4_f50ea"]
 [ext_resource type="PackedScene" uid="uid://bjbpkyxg1cvyl" path="res://Scenes/bitki_4.tscn" id="4_o10wg"]
 [ext_resource type="PackedScene" uid="uid://cbyl18o568ako" path="res://Scenes/bitki_5.tscn" id="5_iaeok"]
@@ -16,6 +17,15 @@
 [ext_resource type="PackedScene" uid="uid://b863oeuro261i" path="res://Scenes/kutu_garden.tscn" id="13_rcllq"]
 [ext_resource type="PackedScene" uid="uid://dgrgmyqawkj2c" path="res://Scenes/havan.tscn" id="14_mnerb"]
 [ext_resource type="PackedScene" uid="uid://b82bxeylq8n3a" path="res://Scenes/control.tscn" id="15_rh3vp"]
+[ext_resource type="PackedScene" uid="uid://bqujtvxx4a7jm" path="res://Scenes/damıtma.tscn" id="16_0yth5"]
+[ext_resource type="PackedScene" uid="uid://j6p8f3acgq83" path="res://Scenes/isitici.tscn" id="17_xolgv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0yth5"]
+shader = ExtResource("3_xolgv")
+shader_parameter/allow_out_of_bounds = true
+shader_parameter/outline_thickness = 1.0
+shader_parameter/outline_gap = 3.0
+shader_parameter/outline_color = Color(1, 1, 1, 1)
 
 [node name="BotanistScreen" type="Node2D" unique_id=671762252]
 position = Vector2(-9833, -773)
@@ -26,7 +36,8 @@ scale = Vector2(5.9885416, 6.038889)
 texture = ExtResource("1_mm7ve")
 
 [node name="Bitki1" parent="." unique_id=846379780 instance=ExtResource("1_yxskq")]
-position = Vector2(14921, 1741)
+material = SubResource("ShaderMaterial_0yth5")
+position = Vector2(12903, 549)
 toplanan_bitki_scene = ExtResource("2_mbj46")
 
 [node name="Bitki2" parent="." unique_id=385820124 instance=ExtResource("2_mxexg")]
@@ -34,12 +45,12 @@ position = Vector2(13185, -1023)
 toplanan_bitki_scene = ExtResource("4_f50ea")
 
 [node name="Bitki3" parent="." unique_id=706366118 instance=ExtResource("3_mbj46")]
-position = Vector2(13777, 1043)
+position = Vector2(13790, 1025)
 plant_grow_time = 5.0
 toplanan_bitki_scene = ExtResource("6_rcllq")
 
 [node name="Bitki4" parent="." unique_id=1716136759 instance=ExtResource("4_o10wg")]
-position = Vector2(12890, 533)
+position = Vector2(14798, 1652)
 plant_grow_time = 5.0
 toplanan_bitki_scene = ExtResource("8_mnerb")
 
@@ -72,7 +83,13 @@ panel = NodePath("../CanvasLayer/ChestPanel")
 size = 3
 
 [node name="Havan" parent="." unique_id=822275379 instance=ExtResource("14_mnerb")]
-position = Vector2(9225, 687)
+position = Vector2(9041, 1001)
+
+[node name="damıtma" parent="." unique_id=1651929549 instance=ExtResource("16_0yth5")]
+position = Vector2(10619, 1166)
+
+[node name="isitici" parent="." unique_id=353042272 instance=ExtResource("17_xolgv")]
+position = Vector2(9399, 1503)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1128771498]
 

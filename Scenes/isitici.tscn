@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://j6p8f3acgq83"]
+
+[ext_resource type="Shader" uid="uid://l451dy7d75ku" path="res://Scenes/outline_sahed.gdshader" id="1_iqn50"]
+[ext_resource type="Script" uid="uid://ddndy6q1pwae6" path="res://Scripts/isitici.gd" id="1_qo6j1"]
+[ext_resource type="Texture2D" uid="uid://c0678re08ahde" path="res://Assets/Garden/isiitici.png" id="2_iqn50"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g8n70"]
+shader = ExtResource("1_iqn50")
+shader_parameter/allow_out_of_bounds = true
+shader_parameter/outline_thickness = 1.0
+shader_parameter/outline_gap = 3.0
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_edjxi"]
+size = Vector2(1191, 1082)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jge7k"]
+shader = ExtResource("1_iqn50")
+shader_parameter/allow_out_of_bounds = true
+shader_parameter/outline_thickness = 2.0
+shader_parameter/outline_gap = 3.0
+shader_parameter/outline_color = Color(0.42365062, 0.42365065, 0.42365062, 1)
+
+[node name="isitici" type="Node2D" unique_id=353042272 node_paths=PackedStringArray("sprite", "area")]
+material = SubResource("ShaderMaterial_g8n70")
+script = ExtResource("1_qo6j1")
+sprite = NodePath("Sprite2D")
+area = NodePath("Area2D")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=247847456]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1278213644]
+visible = false
+position = Vector2(122, -47)
+shape = SubResource("RectangleShape2D_edjxi")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1113761485]
+material = SubResource("ShaderMaterial_jge7k")
+position = Vector2(415.5, -556)
+scale = Vector2(3.8911457, 4.9666667)
+texture = ExtResource("2_iqn50")

@@ -9,6 +9,7 @@ const TOZ_SAHNESI = preload("res://Scenes/bitki_toz.tscn")
 var is_plant_on := false
 var is_grinding := false 
 static var can_pickable := false
+var mouse_ustunde_mi := false
 
 
 
@@ -19,7 +20,9 @@ var last_toz : ItemData = null
 
 func _ready() -> void:
 	area.area_entered.connect(_on_area_entered) 
-	area.area_exited.connect(_on_area_exited) 
+	area.area_exited.connect(_on_area_exited)
+	area.mouse_entered.connect(func(): mouse_ustunde_mi = true)
+	area.mouse_exited.connect(func(): mouse_ustunde_mi = false)
 
 func _process(_delta: float) -> void:
 
@@ -55,6 +58,11 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("test"):
 		print(toz.deployed_empty)
 	
+	if mouse_ustunde_mi:
+		hover(sprite)
+	else:
+		def(sprite)
+	
 func ogutmeyi_baslat() -> void:
 	is_grinding = true
 	await get_tree().create_timer(time).timeout
@@ -72,6 +80,14 @@ func _on_area_exited(cikan_alan : Area2D):
 	if cikan_alan.is_in_group("plant") and cikan_alan == aktif_bitki:
 		is_plant_on = false
 		aktif_bitki = null
+
+func hover(sprite : Node2D):
+	var tween = create_tween()
+	tween.tween_property(sprite, "scale", Vector2(4.1,5.05), 0.25)
+
+func def(sprite : Node2D):
+	var tween = create_tween()
+	tween.tween_property(sprite, "scale", Vector2(3.857,4.709), 0.25)
 
 func toz_uret(bitki_verisi : ItemData):
 	var yeni_toz = TOZ_SAHNESI.instantiate()

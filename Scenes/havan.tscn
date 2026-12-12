@@ -1,10 +1,25 @@
 [gd_scene format=3 uid="uid://dgrgmyqawkj2c"]
 
 [ext_resource type="Script" uid="uid://ca0tmhgt4pijp" path="res://Scripts/havan.gd" id="1_irgm4"]
+[ext_resource type="Shader" uid="uid://l451dy7d75ku" path="res://Scenes/outline_sahed.gdshader" id="2_ik01t"]
 [ext_resource type="Texture2D" uid="uid://dam777pugd3th" path="res://Assets/Garden/havan.png" id="2_irgm4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iqn50"]
+shader = ExtResource("2_ik01t")
+shader_parameter/allow_out_of_bounds = true
+shader_parameter/outline_thickness = 1.0
+shader_parameter/outline_gap = 3.0
+shader_parameter/outline_color = Color(1, 1, 1, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
 size = Vector2(1020, 1106)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dgb13"]
+shader = ExtResource("2_ik01t")
+shader_parameter/allow_out_of_bounds = true
+shader_parameter/outline_thickness = 2.0
+shader_parameter/outline_gap = 3.0
+shader_parameter/outline_color = Color(0.39308554, 0.3930855, 0.39308548, 1)
 
 [node name="Havan" type="Node2D" unique_id=822275379 node_paths=PackedStringArray("area", "sprite")]
 script = ExtResource("1_irgm4")
@@ -15,9 +30,11 @@ sprite = NodePath("Sprite2D")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1491904643]
 visible = false
+material = SubResource("ShaderMaterial_iqn50")
 position = Vector2(-1511, 1105)
 shape = SubResource("RectangleShape2D_4kxuq")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1533452173]
+material = SubResource("ShaderMaterial_dgb13")
 scale = Vector2(3.8572917, 4.709259)
 texture = ExtResource("2_irgm4")

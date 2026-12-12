@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bqujtvxx4a7jm"]
+
+[ext_resource type="Texture2D" uid="uid://cv43ah6shnyyg" path="res://Assets/Garden/damit.png" id="1_6y4m0"]
+[ext_resource type="Shader" uid="uid://l451dy7d75ku" path="res://Scenes/outline_sahed.gdshader" id="1_g3t68"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_edjxi"]
+size = Vector2(1896, 1372)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_an3q5"]
+shader = ExtResource("1_g3t68")
+shader_parameter/allow_out_of_bounds = true
+shader_parameter/outline_thickness = 3.0
+shader_parameter/outline_gap = 3.0
+shader_parameter/outline_color = Color(0.38928655, 0.38928664, 0.38928658, 1)
+
+[node name="damıtma" type="Node2D" unique_id=1651929549]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=173731673]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1023966061]
+visible = false
+position = Vector2(929, 766)
+shape = SubResource("RectangleShape2D_edjxi")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=924237441]
+material = SubResource("ShaderMaterial_an3q5")
+scale = Vector2(3.8583336, 4.8574076)
+texture = ExtResource("1_6y4m0")

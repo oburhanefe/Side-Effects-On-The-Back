@@ -63,7 +63,6 @@ sprite_frames = SubResource("SpriteFrames_4kxuq")
 [node name="cicek" type="AnimatedSprite2D" parent="." unique_id=1389658102]
 scale = Vector2(1.6, 1.6)
 sprite_frames = SubResource("SpriteFrames_mti6b")
-animation = &"no_plant"
 autoplay = "no_plant"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1476247174]
