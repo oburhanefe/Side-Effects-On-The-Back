@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cxd4wabqe016c"]
+
+[ext_resource type="Texture2D" uid="uid://drj50xximpq7a" path="res://Assets/Gears/Behelit.png" id="1_0hj23"]
+[ext_resource type="Script" uid="uid://i7v8ccu6c2vi" path="res://Scripts/col_mat_1.gd" id="1_vwgov"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_edjxi"]
+size = Vector2(556.5, 553)
+
+[node name="col_mat1" type="Node2D" unique_id=1650407591]
+script = ExtResource("1_vwgov")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2024996633 groups=["mat"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=68120480]
+position = Vector2(104.25, -75.5)
+shape = SubResource("RectangleShape2D_edjxi")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1383516397]
+position = Vector2(-26, -21)
+texture = ExtResource("1_0hj23")

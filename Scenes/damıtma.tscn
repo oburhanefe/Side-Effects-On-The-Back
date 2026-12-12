@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bqujtvxx4a7jm"]
 
+[ext_resource type="Script" uid="uid://1nirr1say4ds" path="res://Scripts/damıtma.gd" id="1_5olh0"]
 [ext_resource type="Texture2D" uid="uid://cv43ah6shnyyg" path="res://Assets/Garden/damit.png" id="1_6y4m0"]
 [ext_resource type="Shader" uid="uid://l451dy7d75ku" path="res://Scenes/outline_sahed.gdshader" id="1_g3t68"]
 
@@ -14,6 +15,7 @@ shader_parameter/outline_gap = 3.0
 shader_parameter/outline_color = Color(0.38928655, 0.38928664, 0.38928658, 1)
 
 [node name="damıtma" type="Node2D" unique_id=1651929549]
+script = ExtResource("1_5olh0")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=173731673]
 

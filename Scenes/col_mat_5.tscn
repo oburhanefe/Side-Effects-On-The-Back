@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c87ulk8j4tvd0"]
+
+[ext_resource type="Texture2D" uid="uid://dwjh7oep0l2jf" path="res://Assets/Gears/Layer 7.png" id="1_driql"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_edjxi"]
+size = Vector2(464, 779)
+
+[node name="col_mat_5" type="Node2D" unique_id=569930060]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=698549852]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=198291181]
+position = Vector2(101, -107)
+shape = SubResource("RectangleShape2D_edjxi")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1289015952]
+texture = ExtResource("1_driql")
