@@ -103,5 +103,5 @@ func _set_hover(on : bool) -> void:
 	if hover_tween:
 		hover_tween.kill()
 	hover_tween = create_tween()
-	var hedef := Vector2(4.1, 5.05) if on else Vector2(3.857, 4.709)
+	var hedef := Vector2(6.2, 7.7) if on else Vector2(6, 7.553)
 	hover_tween.tween_property(sprite, "scale", hedef, 0.25)

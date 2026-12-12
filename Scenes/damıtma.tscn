@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cv43ah6shnyyg" path="res://Assets/Garden/damit.png" id="1_6y4m0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_edjxi"]
-size = Vector2(1896, 1372)
+size = Vector2(2380, 1952)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_an3q5"]
 
@@ -16,10 +16,11 @@ sprite = NodePath("Sprite2D")
 [node name="Area2D" type="Area2D" parent="." unique_id=173731673 groups=["damıt"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1023966061]
-position = Vector2(1129, 1002)
+visible = false
+position = Vector2(1418, 1194)
 shape = SubResource("RectangleShape2D_edjxi")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=924237441]
 material = SubResource("ShaderMaterial_an3q5")
-scale = Vector2(4.8, 6.043)
+scale = Vector2(6, 7.553)
 texture = ExtResource("1_6y4m0")

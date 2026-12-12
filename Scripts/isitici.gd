@@ -1,5 +1,16 @@
 extends Node2D
 
+const MEDICINE_SCENE = preload("res://Scenes/medicine.tscn")
+
+const ISIM_TO_MED := {
+	"Chilly_Phills": Medicines.Meds.CHILLY_PILLS,
+	"Barfing_Syrup": Medicines.Meds.BARFING_SYRUP,
+	"Pain_Makers": Medicines.Meds.PAINMAKERS,
+	"Sneeze_Tablet": Medicines.Meds.SNEEZE_TABLET,
+	"NFAP": Medicines.Meds.NFAP,
+	"Energy_Drink": Medicines.Meds.ENERGY_DRINK,
+}
+
 @export var sprite : Sprite2D
 @export var area : Area2D
 @export var cooldown : float
@@ -48,7 +59,13 @@ func _process(_delta: float) -> void:
 
 	
 	if adet >= 2:
-		check()
+		if valid_comb.has(number_rec):
+			check()
+		else:
+			return
+		number_rec = ""
+		adet = 0
+		
 
 	if !is_cooking and can_pickable and is_on and Input.is_action_just_pressed("click"):
 		#topla()
@@ -74,11 +91,11 @@ func _on_area_exited(area_exited : Area2D):
 
 func hover(sprit : Node2D):
 	var tween = create_tween()
-	tween.tween_property(sprit, "scale", Vector2(4.160,5.21), 0.25)
+	tween.tween_property(sprit, "scale", Vector2(5.05,6.400), 0.25)
 
 func def(sprite : Node2D):
 	var tween = create_tween()
-	tween.tween_property(sprite, "scale", Vector2(3.891,4.967), 0.25)
+	tween.tween_property(sprite, "scale", Vector2(4.8,6.128), 0.25)
 
 
 func isitma_cd(cd : float):
@@ -89,40 +106,16 @@ func isitma_cd(cd : float):
 
 
 func check():
-		match number_rec:
-			"57":
-				print("Chilly")
-				
-			"75":
-				print("Chilly")
-			
-			"111":
-				print("Barf")
-				
-			"49":
-				print("Pain")
-				
-			"94":
-				print("Pain")
-				
-				
-			"612":
-				print("Sneeze")
-				
-			"126":
-				print("Sneeze")
-				
-				
-			"210":
-				print("NFAP")
-				
-			"102":
-				print("NFAP")
-				
-				
-			"38":
-				print("Energy")
-				
-			"83":
-				print("Energy")
-			
+	var isim : String = valid_comb[number_rec]
+	spawn_medicine(isim)
+	
+func spawn_medicine(isim : String):
+	if not ISIM_TO_MED.has(isim):
+		push_warning("bilinmeyen ilaç")
+		return
+	var med := MEDICINE_SCENE.instantiate() as Medicine
+	med.med_type =ISIM_TO_MED[isim]
+	get_parent().add_child(med)
+	med.global_position = global_position + Vector2(0, 600)
+	
+	

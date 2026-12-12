@@ -22,6 +22,6 @@ shape = SubResource("RectangleShape2D_edjxi")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1461554917]
 editor_description = "a"
 position = Vector2(40.999992, 47)
-scale = Vector2(3.5, 2.992)
+scale = Vector2(1.3233334, 1.3516666)
 texture = ExtResource("3_74yul")
 flip_h = true

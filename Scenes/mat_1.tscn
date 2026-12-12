@@ -21,5 +21,5 @@ shape = SubResource("RectangleShape2D_edjxi")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=537914326]
 position = Vector2(359, 134.00003)
-scale = Vector2(3, 3.207)
+scale = Vector2(2.1733334, 2.6399999)
 texture = ExtResource("3_g322e")
