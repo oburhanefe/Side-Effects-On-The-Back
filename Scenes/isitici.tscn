@@ -14,27 +14,19 @@ shader_parameter/outline_color = Color(1, 1, 1, 1)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_edjxi"]
 size = Vector2(1191, 1082)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_jge7k"]
-shader = ExtResource("1_iqn50")
-shader_parameter/allow_out_of_bounds = true
-shader_parameter/outline_thickness = 2.0
-shader_parameter/outline_gap = 3.0
-shader_parameter/outline_color = Color(0.42365062, 0.42365065, 0.42365062, 1)
-
 [node name="isitici" type="Node2D" unique_id=353042272 node_paths=PackedStringArray("sprite", "area")]
 material = SubResource("ShaderMaterial_g8n70")
 script = ExtResource("1_qo6j1")
 sprite = NodePath("Sprite2D")
 area = NodePath("Area2D")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=247847456]
+[node name="Area2D" type="Area2D" parent="." unique_id=247847456 groups=["ısıt"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1278213644]
 position = Vector2(-48, 628)
 shape = SubResource("RectangleShape2D_edjxi")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1113761485]
-material = SubResource("ShaderMaterial_jge7k")
 position = Vector2(379.00003, -483.00006)
 scale = Vector2(4.8, 6.128)
 texture = ExtResource("2_iqn50")

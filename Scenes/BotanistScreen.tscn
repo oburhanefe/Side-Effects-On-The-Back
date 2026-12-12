@@ -108,10 +108,10 @@ item = SubResource("Resource_xolgv")
 position = Vector2(9657, 1132)
 
 [node name="damıtma" parent="." unique_id=1651929549 instance=ExtResource("16_0yth5")]
-position = Vector2(9256, 1157)
+position = Vector2(9808, 1695)
 
 [node name="isitici" parent="." unique_id=353042272 instance=ExtResource("17_xolgv")]
-position = Vector2(8926, 166)
+position = Vector2(9897, 534)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1128771498]
 

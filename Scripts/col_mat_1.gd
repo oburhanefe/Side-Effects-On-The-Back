@@ -5,6 +5,8 @@ extends Node2D
 @export var item_data : ItemData
 @export var amount := 1
 
+
+
 func _ready() -> void:
 	global_position = get_viewport().get_mouse_position()
 

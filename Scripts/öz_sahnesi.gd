@@ -1,7 +1,7 @@
 class_name öz
 extends Node2D
 
-signal birakildi(bos : bool)
+signal birakildi(isiticida : bool)
 
 @onready var sprite : Sprite2D = $Sprite2D
 @export var area : Area2D
@@ -17,17 +17,19 @@ func _ready() -> void:
 func _process(_delta : float) -> void:
 	global_position = get_global_mouse_position()
 	if Input.is_action_just_released("click"):
-		birakildi.emit(not _gecerli_hedefte_mi())
+		var hedefte := false
+		if area:
+			for a in area.get_overlapping_areas():
+				if a.is_in_group("ısıt"):
+					hedefte = true
+		birakildi.emit(hedefte)
 		queue_free()
 
 
-func _gecerli_hedefte_mi() -> bool:
-	for a in area.get_overlapping_areas():
-		if a.is_in_group("ısıt") or a.is_in_group("damıt"):
-			return true
-	return false
-
-
-func kurulum(gelenveri : ItemData) -> void:
+func kurulum(gelenveri : ItemData, grup : String = "") -> void:
 	veri = gelenveri
 	sprite.texture = veri.öz_sprite
+	if area:
+		area.add_to_group("mat")
+		if grup != "":
+			area.add_to_group(grup)

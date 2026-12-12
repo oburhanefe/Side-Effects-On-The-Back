@@ -9,7 +9,7 @@ size = Vector2(697, 420)
 [node name="col_mat_6" type="Node2D" unique_id=735493011]
 script = ExtResource("1_3k502")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=404506593 groups=["mat"]]
+[node name="Area2D" type="Area2D" parent="." unique_id=404506593 groups=["col12", "mat"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=158354913]
 position = Vector2(110.5, 38)

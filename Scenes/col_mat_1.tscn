@@ -17,7 +17,7 @@ size = Vector2(556.5, 553)
 script = ExtResource("1_vwgov")
 item_data = SubResource("Resource_pxks2")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=2024996633 groups=["mat"]]
+[node name="Area2D" type="Area2D" parent="." unique_id=2024996633 groups=["col7", "mat"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=68120480]
 position = Vector2(104.25, -75.5)

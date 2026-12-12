@@ -8,3 +8,5 @@
 script = ExtResource("1_b5k1b")
 icon = ExtResource("1_i0lu6")
 plant_sprite = ExtResource("2_ou17c")
+toz_sprite = ExtResource("2_ou17c")
+"öz_sprite" = ExtResource("2_ou17c")
