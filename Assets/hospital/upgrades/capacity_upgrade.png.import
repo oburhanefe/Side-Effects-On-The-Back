@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cbv24w2x18y5k"
-path="res://.godot/imported/Layer 13 Copy 3.png-323f8bf3b9ae49294b9a635735d6e3de.ctex"
+uid="uid://c44uqqkeloitx"
+path="res://.godot/imported/capacity_upgrade.png-478c1842f4a2a4e86e1e2f28bae50273.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/hospital/Layer 13 Copy 3.png"
-dest_files=["res://.godot/imported/Layer 13 Copy 3.png-323f8bf3b9ae49294b9a635735d6e3de.ctex"]
+source_file="res://Assets/hospital/upgrades/capacity_upgrade.png"
+dest_files=["res://.godot/imported/capacity_upgrade.png-478c1842f4a2a4e86e1e2f28bae50273.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://qh5ndbwkq0ow"
-path="res://.godot/imported/Layer 13.png-2f82fadbb019829f22098f4e08baeea2.ctex"
+uid="uid://u1kght33egon"
+path="res://.godot/imported/6.png-acafdaf1090750d1a1c046588dab17bd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/hospital/Layer 13.png"
-dest_files=["res://.godot/imported/Layer 13.png-2f82fadbb019829f22098f4e08baeea2.ctex"]
+source_file="res://Assets/Sprites/boom/6.png"
+dest_files=["res://.godot/imported/6.png-acafdaf1090750d1a1c046588dab17bd.ctex"]
 
 [params]
 

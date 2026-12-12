@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://o16u12twr4eg"]
 
 [ext_resource type="Script" uid="uid://ccxikkqw2dbkk" path="res://Scripts/Upgrades/cash_upgrade.gd" id="1_ikkvh"]
+[ext_resource type="Texture2D" uid="uid://8nrdx3w8lcm1" path="res://Assets/hospital/upgrades/cash_upgrade.png" id="2_pcrhg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pcrhg"]
+radius = 44.74651
 
 [node name="CashUpgrade" type="Node2D" unique_id=704270514]
 z_index = 1
@@ -9,9 +13,20 @@ cost = 50
 max_bought = 100
 
 [node name="BuyButton" type="Button" parent="." unique_id=1827618572]
-offset_left = 269.0
-offset_top = 163.0
-offset_right = 620.0
-offset_bottom = 328.0
+offset_right = 150.0
+offset_bottom = 200.0
+scale = Vector2(0.6, 0.6)
 theme_override_font_sizes/font_size = 64
-text = "BUY: 50 "
+flat = true
+expand_icon = true
+
+[node name="UpgradeIcon" type="Sprite2D" parent="." unique_id=2055410295]
+position = Vector2(46, 56.999996)
+scale = Vector2(1.5, 1.4999999)
+texture = ExtResource("2_pcrhg")
+
+[node name="HoverArea" type="Area2D" parent="." unique_id=1733728919]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HoverArea" unique_id=2099703006]
+position = Vector2(44.5, 59)
+shape = SubResource("CircleShape2D_pcrhg")

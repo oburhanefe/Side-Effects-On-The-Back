@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cqqboa5mdurrr"
-path="res://.godot/imported/Illustration 20261212 2.png-0b2344cb0cc6f0fc5dfbba8578ab3abd.ctex"
+uid="uid://civc6gaauuldg"
+path="res://.godot/imported/1.png-49d5e8f942a9858cea3d271258d501ff.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/hospital/Illustration 20261212 2.png"
-dest_files=["res://.godot/imported/Illustration 20261212 2.png-0b2344cb0cc6f0fc5dfbba8578ab3abd.ctex"]
+source_file="res://Assets/Sprites/boom/1.png"
+dest_files=["res://.godot/imported/1.png-49d5e8f942a9858cea3d271258d501ff.ctex"]
 
 [params]
 

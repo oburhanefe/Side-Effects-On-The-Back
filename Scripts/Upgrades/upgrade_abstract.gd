@@ -9,6 +9,7 @@ signal UpgradeBought(bought_upgrade)
 var current_lvl: int = 0
 var sold_out: bool
 
+
 func buy_upgrade() -> bool:
 	if current_lvl == max_bought:
 		sold_out = true

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cdjinat5pep40"
-path="res://.godot/imported/Layer 13 Copy.png-af0e13765a9e2667a85fd21cd33ebcab.ctex"
+uid="uid://8nrdx3w8lcm1"
+path="res://.godot/imported/cash_upgrade.png-f7188a7e41dbaba014679c2dc7e1af4a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/hospital/Layer 13 Copy.png"
-dest_files=["res://.godot/imported/Layer 13 Copy.png-af0e13765a9e2667a85fd21cd33ebcab.ctex"]
+source_file="res://Assets/hospital/upgrades/cash_upgrade.png"
+dest_files=["res://.godot/imported/cash_upgrade.png-f7188a7e41dbaba014679c2dc7e1af4a.ctex"]
 
 [params]
 

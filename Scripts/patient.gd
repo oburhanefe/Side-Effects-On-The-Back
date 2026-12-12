@@ -10,6 +10,7 @@ var disease
 var med
 var man_woman_node: Node2D
 var curing: bool
+var can_boom: bool = false
 #Debug için bura
 var patient_info: Dictionary = {
 	0 : "High Fever",
@@ -29,6 +30,7 @@ var patient_med: Dictionary = {
 }
 
 @onready var cure_timer: Timer = $CureTimer
+@onready var boom: AnimatedSprite2D = $Boom
 
 func _ready() -> void:
 	add_to_group("Patient")
@@ -38,14 +40,7 @@ func _ready() -> void:
 	_random_patient()
 
 
-func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("ui_accept"):
-		for i in man_woman_node.get_children():
-			for j in i.get_children():
-				if j.visible:
-					j.visible = false
-		_random_patient()
-		print("new")
+
 
 
 func _on_cured() -> void:
@@ -59,6 +54,9 @@ func _on_cured() -> void:
 
 func _random_patient() -> void:
 	man_woman_node = get_child((randi() % 2) + 1)
+	for i in man_woman_node.get_children():
+			for j in i.get_children():
+					j.visible = false
 	for i in man_woman_node.get_children():
 		var selected_sprite := i.get_child(randi() % 4)
 		while selected_sprite in previous_sprites:
@@ -79,6 +77,6 @@ func _apply_side_effect(chosen_med: Medicines.Meds) -> void:
 		Medicines.Meds.SNEEZE_TABLET:
 			pass
 		Medicines.Meds.NFAP:
-			pass
+			can_boom= true
 		Medicines.Meds.ENERGY_DRINK:
 			pass

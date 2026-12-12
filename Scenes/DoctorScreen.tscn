@@ -13,8 +13,8 @@ slot_scene = ExtResource("2_vudx5")
 
 [node name="BG" type="Sprite2D" parent="." unique_id=1652470968]
 z_index = -1
-position = Vector2(576.5, 323)
-scale = Vector2(0.5942708, 0.5888889)
+position = Vector2(575.5, 324.5)
+scale = Vector2(0.6067708, 0.6046296)
 texture = ExtResource("3_6ehxr")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1119235845]
@@ -36,10 +36,10 @@ anchor_left = 0.99700004
 anchor_top = 0.994
 anchor_right = 0.99700004
 anchor_bottom = 0.994
-offset_left = -170.54407
-offset_top = -81.112
-offset_right = -20.544067
-offset_bottom = -17.112
+offset_left = -296.54407
+offset_top = -636.112
+offset_right = -146.54407
+offset_bottom = -572.112
 grow_horizontal = 0
 grow_vertical = 0
 text = "Patients"
@@ -56,16 +56,14 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="PatientCapacityUpgrade" parent="." unique_id=1663823904 instance=ExtResource("4_1pr2f")]
-position = Vector2(-255, 317)
+position = Vector2(1031, 123)
 
 [node name="CashUpgrade" parent="." unique_id=704270514 instance=ExtResource("3_wkxcy")]
-position = Vector2(-259, 152)
+position = Vector2(1031, 21)
 
 [node name="TimeUpgrade" parent="." unique_id=846322273 instance=ExtResource("5_qhhke")]
 z_index = 1
-position = Vector2(-264, 0)
-cost = 400
-max_bought = 10
+position = Vector2(1030, 225)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1579352201]
 anchor_mode = 0

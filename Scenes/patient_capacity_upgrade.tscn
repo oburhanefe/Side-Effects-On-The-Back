@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://df43abft0jdmy"]
 
 [ext_resource type="Script" uid="uid://bexmegxtsn46o" path="res://Scripts/Upgrades/patient_capacity_upgrade.gd" id="1_mdrto"]
+[ext_resource type="Texture2D" uid="uid://c44uqqkeloitx" path="res://Assets/hospital/upgrades/capacity_upgrade.png" id="2_x70iq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1qvev"]
+radius = 44.74651
 
 [node name="PatientCapacityUpgrade" type="Node2D" unique_id=1663823904]
 z_index = 1
@@ -8,10 +12,23 @@ script = ExtResource("1_mdrto")
 cost = 320
 max_bought = 10
 
+[node name="UpgradeIcon" type="Sprite2D" parent="." unique_id=2046897582]
+position = Vector2(46, 56.999996)
+scale = Vector2(1.5, 1.4999999)
+texture = ExtResource("2_x70iq")
+
 [node name="BuyButton" type="Button" parent="." unique_id=1417719726]
-offset_left = 269.0
-offset_top = 163.0
-offset_right = 620.0
-offset_bottom = 328.0
+custom_minimum_size = Vector2(64, 64)
+offset_right = 150.0
+offset_bottom = 200.0
+scale = Vector2(0.6, 0.6)
+mouse_filter = 2
 theme_override_font_sizes/font_size = 64
-text = "BUY: 320"
+flat = true
+expand_icon = true
+
+[node name="HoverArea" type="Area2D" parent="." unique_id=143887453]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HoverArea" unique_id=641632737]
+position = Vector2(44.5, 59)
+shape = SubResource("CircleShape2D_1qvev")
