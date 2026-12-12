@@ -1,13 +1,16 @@
 [gd_scene format=3 uid="uid://70s6innyem8k"]
 
 [ext_resource type="Texture2D" uid="uid://dxwuqavw6nn71" path="res://Assets/Gears/Layer 1.png" id="1_iflqm"]
+[ext_resource type="Script" uid="uid://dky86q4tqy6po" path="res://Scripts/col_mat_2.gd" id="1_lx1ef"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_edjxi"]
 size = Vector2(432, 509)
 
 [node name="col_mat_2" type="Node2D" unique_id=2080639981]
+script = ExtResource("1_lx1ef")
+amount = null
 
-[node name="Area2D" type="Area2D" parent="." unique_id=136840843]
+[node name="Area2D" type="Area2D" parent="." unique_id=136840843 groups=["mat"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1142730689]
 position = Vector2(97, -76.5)

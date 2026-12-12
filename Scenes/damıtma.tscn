@@ -14,8 +14,10 @@ shader_parameter/outline_thickness = 3.0
 shader_parameter/outline_gap = 3.0
 shader_parameter/outline_color = Color(0.38928655, 0.38928664, 0.38928658, 1)
 
-[node name="damıtma" type="Node2D" unique_id=1651929549]
+[node name="damıtma" type="Node2D" unique_id=1651929549 node_paths=PackedStringArray("area", "sprite")]
 script = ExtResource("1_5olh0")
+area = NodePath("Area2D")
+sprite = NodePath("Sprite2D")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=173731673]
 

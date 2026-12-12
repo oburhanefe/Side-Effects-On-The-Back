@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://wn6o2w0q6nfq"]
+
+[ext_resource type="Script" uid="uid://bk5gth0pmq7x1" path="res://Scripts/mat_4.gd" id="1_g0ygk"]
+[ext_resource type="PackedScene" uid="uid://15652jfknyi0" path="res://Scenes/col_mat_4.tscn" id="2_pjvxo"]
+[ext_resource type="Texture2D" uid="uid://dkr2req7lnub4" path="res://Assets/Gears/gears_stand/Layer 13.png" id="3_058kh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1cgil"]
+size = Vector2(1096, 516)
+
+[node name="mat_4" type="Node2D" unique_id=2022093906 node_paths=PackedStringArray("area", "sprite")]
+script = ExtResource("1_g0ygk")
+area = NodePath("Area2D")
+sprite = NodePath("Sprite2D")
+toplanan_mat = ExtResource("2_pjvxo")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=506298350]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=411735491]
+position = Vector2(281, 185)
+shape = SubResource("RectangleShape2D_1cgil")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=539198832]
+position = Vector2(244, 172.99998)
+scale = Vector2(0.95333344, 0.8666667)
+texture = ExtResource("3_058kh")

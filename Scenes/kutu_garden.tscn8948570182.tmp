@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://b863oeuro261i"]
+
+[ext_resource type="Script" uid="uid://d10kc26d18kw6" path="res://Scripts/kutu_bahçe.gd" id="1_jo61e"]
+[ext_resource type="Texture2D" uid="uid://dkdk2eq7dpm0e" path="res://Assets/Garden/sepet.png" id="2_jo61e"]
+[ext_resource type="Texture2D" uid="uid://dhq6e85w6af52" path="res://Assets/Garden/sepet acik.png" id="3_b6hc7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_edjxi"]
+size = Vector2(2017, 1305)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_txvoa"]
+atlas = ExtResource("2_jo61e")
+region = Rect2(0, 0, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3826k"]
+atlas = ExtResource("3_b6hc7")
+region = Rect2(0, 0, 1920, 1080)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_332nh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_txvoa")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3826k")
+}],
+"loop": 1,
+"name": &"hover",
+"speed": 5.0
+}]
+
+[node name="kutuGarden" type="Node2D" unique_id=619715136 node_paths=PackedStringArray("area", "sprite")]
+script = ExtResource("1_jo61e")
+area = NodePath("Area2D")
+sprite = NodePath("AnimatedSprite2D")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=165416428]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1536276852]
+position = Vector2(2173.5, 2147.5)
+shape = SubResource("RectangleShape2D_edjxi")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=789775361]
+position = Vector2(-245, -144)
+scale = Vector2(4.6656246, 5.3537035)
+sprite_frames = SubResource("SpriteFrames_332nh")
+autoplay = "default"

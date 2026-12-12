@@ -6,23 +6,35 @@
 [ext_resource type="Texture2D" uid="uid://b2j0vmwj1ivi6" path="res://Assets/Sprites/carpi.png" id="4_dqysy"]
 
 [node name="ChestPanel" type="TextureRect" unique_id=1081983844]
-offset_right = 1200.0
-offset_bottom = 1200.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1507.0
+offset_top = -1356.0
+offset_right = 1507.0
+offset_bottom = 1356.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("1_wpaqk")
 script = ExtResource("2_wpaqk")
 slot_texture = ExtResource("3_btyrf")
+columns = 3
+metadata/_edit_use_anchors_ = true
 
 [node name="Grid" type="GridContainer" parent="." unique_id=1197994281]
-layout_mode = 0
-offset_left = 295.0
-offset_top = 286.0
-offset_right = 785.0
-offset_bottom = 744.0
+layout_mode = 1
+offset_left = 763.0
+offset_top = 612.0
+offset_right = 1974.0
+offset_bottom = 1704.0
+columns = 3
 
 [node name="CloseButton" type="Button" parent="." unique_id=855677344]
-layout_mode = 0
-offset_left = -833.0
-offset_top = 275.0
-offset_right = 375.0
-offset_bottom = 1483.0
+layout_mode = 1
+offset_left = -340.0
+offset_top = 672.0
+offset_right = 868.0
+offset_bottom = 1880.0
 icon = ExtResource("4_dqysy")

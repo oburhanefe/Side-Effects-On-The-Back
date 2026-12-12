@@ -14,7 +14,8 @@ signal storage_changed
 		if item:
 			item.node = self
 		if is_node_ready():
-			_update_icon()
+			pass
+			#_update_icon()
 
 var is_on := false
 var count := 0
@@ -25,17 +26,24 @@ var current_plant : Area2D
 func _ready() -> void:
 	area.area_entered.connect(_on_area_entered)
 	area.area_exited.connect(_on_area_exited)
+	area.mouse_entered.connect(on_mouse_enter)
+	area.mouse_exited.connect(on_mouse_exit)
 	area.input_pickable = true
 	area.input_event.connect(_on_area_input)
-	_update_icon()
+	#_update_icon()
+
+#
+#func _update_icon() -> void:
+	#if item:
+		#$Sprite2D.texture = item.icon
 
 
-func _update_icon() -> void:
-	if item:
-		$Sprite2D.texture = item.icon
 
-
-
+func on_mouse_enter():
+	sprite.play("hover")
+	
+func on_mouse_exit():
+	sprite.play("default")
 
 func _on_area_entered(other : Area2D) -> void:
 	if other.is_in_group("plant"):
@@ -53,20 +61,18 @@ func _on_area_exited(other : Area2D) -> void:
 
 func _on_area_input(_viewport : Node, event : InputEvent, _shape_idx : int) -> void:
 	if is_on:
-		return   # üstünde bitki varken tıklama "bırakma" sayılır
+		return   
 	if panel and panel.visible:
-		return   # panel zaten açık
+		return   
 	if event is InputEventMouseButton \
 			and event.button_index == MOUSE_BUTTON_LEFT \
 			and event.pressed:
 		if panel:
 			panel.open(self)
-
-
+	#print("tıklandı | is_on: ", is_on, " | panel: ", panel, " | panel.visible: ", panel.visible if panel else "-")
 
 
 func _process(_delta: float) -> void:
-	sprite.play("hover" if is_on else "default")
 
 	if is_on and Input.is_action_just_released("click") and current_plant != null:
 		_item_count()
