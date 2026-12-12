@@ -48,7 +48,8 @@ position = Vector2(2173.5, 2147.5)
 shape = SubResource("RectangleShape2D_edjxi")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=789775361]
-position = Vector2(-245, -144)
-scale = Vector2(4.6656246, 5.3537035)
+position = Vector2(-173.5004, -22.999897)
+scale = Vector2(4.509896, 5.242593)
 sprite_frames = SubResource("SpriteFrames_332nh")
+animation = &"hover"
 autoplay = "default"

@@ -1,6 +1,6 @@
 class_name Medicines extends Resource
 
-
+signal MedicineGiven(med: Medicines.Meds)
 enum Meds {
 	CHILLY_PILLS,
 	BARFING_SYRUP,

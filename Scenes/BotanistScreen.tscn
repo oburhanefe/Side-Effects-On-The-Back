@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dyiy16usjnw8f"]
 
-[ext_resource type="Texture2D" uid="uid://dysy1ht8aqook" path="res://Assets/Garden/arka.png" id="1_mm7ve"]
+[ext_resource type="Texture2D" uid="uid://f5r60tl6mn71" path="res://Assets/Garden/Garden-final.png" id="1_c6n1w"]
 [ext_resource type="PackedScene" uid="uid://cmg5bim80ejs5" path="res://Scenes/bitki_1.tscn" id="1_yxskq"]
 [ext_resource type="PackedScene" uid="uid://bsohf1y40a3wf" path="res://Scenes/col_bitki_1.tscn" id="2_mbj46"]
 [ext_resource type="PackedScene" uid="uid://3sonkff8gv0k" path="res://Scenes/bitki_2.tscn" id="2_mxexg"]
@@ -44,74 +44,74 @@ position = Vector2(-9833, -773)
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1736043807]
 position = Vector2(9826, 661)
 scale = Vector2(5.9885416, 6.038889)
-texture = ExtResource("1_mm7ve")
+texture = ExtResource("1_c6n1w")
 
 [node name="Bitki1" parent="." unique_id=846379780 instance=ExtResource("1_yxskq")]
 material = SubResource("ShaderMaterial_0yth5")
-position = Vector2(12903, 549)
+position = Vector2(7250, -17)
 toplanan_bitki_scene = ExtResource("2_mbj46")
 
 [node name="Bitki2" parent="." unique_id=385820124 instance=ExtResource("2_mxexg")]
-position = Vector2(13185, -1023)
+position = Vector2(6085, 959)
 toplanan_bitki_scene = ExtResource("4_f50ea")
 
 [node name="Bitki3" parent="." unique_id=706366118 instance=ExtResource("3_mbj46")]
-position = Vector2(13790, 1025)
+position = Vector2(6165, -1072)
 plant_grow_time = 5.0
 toplanan_bitki_scene = ExtResource("6_rcllq")
 
 [node name="Bitki4" parent="." unique_id=1716136759 instance=ExtResource("4_o10wg")]
-position = Vector2(14798, 1652)
+position = Vector2(5275, 2061)
 plant_grow_time = 5.0
 toplanan_bitki_scene = ExtResource("8_mnerb")
 
 [node name="Bitki5" parent="." unique_id=1720634049 instance=ExtResource("5_iaeok")]
-position = Vector2(14995, -254)
+position = Vector2(5052, -442)
 plant_grow_time = 5.0
 toplanan_bitki_scene = ExtResource("10_rh3vp")
 
 [node name="Bitki6" parent="." unique_id=215457052 instance=ExtResource("6_cet04")]
-position = Vector2(13974, -704)
+position = Vector2(8468, -746)
 plant_grow_time = 5.0
 toplanan_bitki_scene = ExtResource("12_mm7ve")
 
 [node name="mat1" parent="." unique_id=857837493 instance=ExtResource("15_c6n1w")]
-position = Vector2(5818, -1090)
+position = Vector2(11430, -1966)
 
 [node name="mat2" parent="." unique_id=1838277837 instance=ExtResource("16_0frhd")]
-position = Vector2(5283, -668)
+position = Vector2(13688, 532)
 
 [node name="mat3" parent="." unique_id=1166377107 instance=ExtResource("17_gnfbw")]
-position = Vector2(4479, 1571)
+position = Vector2(13625, -1366)
 
 [node name="mat_4" parent="." unique_id=2022093906 instance=ExtResource("18_w1ji0")]
-position = Vector2(5765, 562)
+position = Vector2(14071, 2062)
 
 [node name="mat5" parent="." unique_id=535452753 instance=ExtResource("19_huakc")]
-position = Vector2(5315, 1135)
+position = Vector2(12814, -1340)
 
 [node name="mat_6" parent="." unique_id=1832069289 instance=ExtResource("20_wle1h")]
-position = Vector2(4391, -205)
+position = Vector2(14459, -1232)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=635866178]
 position = Vector2(9869, 693)
 zoom = Vector2(0.1, 0.1)
 
 [node name="kutuGarden" parent="." unique_id=619715136 node_paths=PackedStringArray("panel") instance=ExtResource("13_rcllq")]
-position = Vector2(12038, 1184)
+position = Vector2(12421, 1179)
 panel = NodePath("../CanvasLayer/ChestPanel")
 size = 3
 spawn_offset = Vector2(0, 600)
 item = SubResource("Resource_xolgv")
 
 [node name="Havan" parent="." unique_id=822275379 instance=ExtResource("14_mnerb")]
-position = Vector2(9041, 1001)
+position = Vector2(9657, 1132)
 
 [node name="damıtma" parent="." unique_id=1651929549 instance=ExtResource("16_0yth5")]
-position = Vector2(10619, 1166)
+position = Vector2(9256, 1157)
 
 [node name="isitici" parent="." unique_id=353042272 instance=ExtResource("17_xolgv")]
-position = Vector2(9399, 1503)
+position = Vector2(8926, 166)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1128771498]
 

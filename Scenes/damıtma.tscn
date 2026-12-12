@@ -22,11 +22,10 @@ sprite = NodePath("Sprite2D")
 [node name="Area2D" type="Area2D" parent="." unique_id=173731673]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1023966061]
-visible = false
-position = Vector2(929, 766)
+position = Vector2(1129, 1002)
 shape = SubResource("RectangleShape2D_edjxi")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=924237441]
 material = SubResource("ShaderMaterial_an3q5")
-scale = Vector2(3.8583336, 4.8574076)
+scale = Vector2(4.8, 6.043)
 texture = ExtResource("1_6y4m0")

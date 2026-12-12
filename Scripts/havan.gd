@@ -36,7 +36,7 @@ func _process(_delta: float) -> void:
 			ogutmeyi_baslat()
 
 
-	if can_pickable and Input.is_action_just_pressed("click"):
+	if can_pickable and Input.is_action_just_pressed("click") and mouse_ustunde_mi:
 		if saklanan_veri != null:
 			last_toz = saklanan_veri
 			toz_uret(saklanan_veri)

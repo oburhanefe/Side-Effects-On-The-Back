@@ -4,6 +4,7 @@ class_name Patient extends Node2D
 @export var med_r: Medicines
 
 
+
 var previous_sprites: Array[Sprite2D]
 
 var disease
@@ -38,9 +39,6 @@ func _ready() -> void:
 	cure_timer.one_shot = true
 	cure_timer.timeout.connect(_on_cured)
 	_random_patient()
-
-
-
 
 
 func _on_cured() -> void:

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bmg3k3u0avpku"
-path="res://.godot/imported/soguk.png-d234a59ace2dde299db60db19dbffdc4.ctex"
+uid="uid://f5r60tl6mn71"
+path="res://.godot/imported/Garden-final.png-6aa75a0c1d76d680bbdd56a71dfad036.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/hospital/medicine/soguk.png"
-dest_files=["res://.godot/imported/soguk.png-d234a59ace2dde299db60db19dbffdc4.ctex"]
+source_file="res://Assets/Garden/Garden-final.png"
+dest_files=["res://.godot/imported/Garden-final.png-6aa75a0c1d76d680bbdd56a71dfad036.ctex"]
 
 [params]
 

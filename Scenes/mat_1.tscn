@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cxksgsr6c4qj0" path="res://Assets/Gears/gears_stand/Layer 10.png" id="3_g322e"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_edjxi"]
-size = Vector2(584, 766)
+size = Vector2(861, 1451)
 
 [node name="mat1" type="Node2D" unique_id=857837493 node_paths=PackedStringArray("area", "sprite")]
 script = ExtResource("1_23wt5")
@@ -16,10 +16,10 @@ toplanan_mat = ExtResource("2_h0e0e")
 [node name="Area2D" type="Area2D" parent="." unique_id=58074453]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=492552554]
-position = Vector2(279, 229)
+position = Vector2(235.5, 182.5)
 shape = SubResource("RectangleShape2D_edjxi")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=537914326]
-position = Vector2(341, 219.00002)
-scale = Vector2(1.6066666, 1.7183332)
+position = Vector2(359, 134.00003)
+scale = Vector2(3, 3.207)
 texture = ExtResource("3_g322e")

@@ -11,9 +11,6 @@ const MAX_PLAYERS: int = 2
 func _ready() -> void:
 	if play_button:
 		play_button.hide()
-	multiplayer.peer_connected.connect(_on_peer_connected)
-	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
-	multiplayer.connected_to_server.connect(show_status)
 	multiplayer.connection_failed.connect(_on_connection_failed) 
 
 
@@ -28,7 +25,6 @@ func host() -> void:
 	if menu:
 		menu.hide()
 		play_button.show()
-	show_status()
 
 func join() -> void:
 	var peer := ENetMultiplayerPeer.new()
@@ -39,20 +35,7 @@ func join() -> void:
 	multiplayer.multiplayer_peer = peer
 	if menu:
 		menu.hide()
-	status.text = "Joining %s ..." % adress.text
 
-func show_status() -> void:
-	var role := "Host" if multiplayer.is_server() else "Client"
-	var peer_id := multiplayer.get_unique_id()
-	if status:
-		status.text = "%s, peer %d in the room" % [role, peer_id]
-
-
-func _on_peer_connected(_id: int) -> void:
-	show_status()
-
-func _on_peer_disconnected(_id: int) -> void:
-	show_status()
 
 func _on_connection_failed() -> void:
 	multiplayer.multiplayer_peer = null

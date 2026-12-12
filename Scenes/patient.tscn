@@ -179,7 +179,6 @@ animations = [{
 }]
 
 [node name="Patient" type="Node2D" unique_id=1113269429]
-position = Vector2(576, 324)
 script = ExtResource("1_gfvut")
 
 [node name="CureTimer" type="Timer" parent="." unique_id=63830922]
