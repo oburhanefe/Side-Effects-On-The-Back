@@ -1,5 +1,7 @@
 class_name Patient extends Node2D
 
+signal StartCure()
+
 @export var disease_r: DiseaseResource
 @export var med_r: Medicines
 
@@ -32,12 +34,15 @@ var patient_med: Dictionary = {
 
 @onready var cure_timer: Timer = $CureTimer
 @onready var boom: AnimatedSprite2D = $Boom
+@onready var patient_area: Area2D = $PatientArea
 
 func _ready() -> void:
 	add_to_group("Patient")
 	cure_timer.autostart = false
 	cure_timer.one_shot = true
 	cure_timer.timeout.connect(_on_cured)
+	
+	patient_area.area_entered.connect(_on_med_given)
 	_random_patient()
 
 
@@ -78,3 +83,11 @@ func _apply_side_effect(chosen_med: Medicines.Meds) -> void:
 			can_boom= true
 		Medicines.Meds.ENERGY_DRINK:
 			pass
+
+func _on_med_given(area: Area2D) -> void:
+	if area.owner.is_in_group("Medicine"):
+		var dropped_med: Medicine = area.owner
+		if med_r.given_med == dropped_med.med_type:
+			StartCure.emit()
+			print("CUre Started")
+			dropped_med.queue_free()

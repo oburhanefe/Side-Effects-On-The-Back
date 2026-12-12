@@ -42,8 +42,9 @@ func _ready() -> void:
 	play.pressed.connect(_on_play_pressed)
 	GameState.patient_send_timer.timeout.connect(_on_send_new_patient)
 
-
-
+func _process(_delta: float) -> void:
+	if GameState.current_patient and !GameState.current_patient.StartCure.is_connected(_on_start_curing_patient):
+		GameState.current_patient.StartCure.connect(_on_start_curing_patient)
 
 func _on_host_pressed() -> void:
 	print("Kuruldu")
@@ -86,6 +87,10 @@ func _on_send_new_patient() -> void:
 	request_new_patient()
 	print("Hasta gönderildi")
 
+func _on_start_curing_patient() -> void:
+	GameState.PatientAdded.emit(GameState.current_patient)
+	GameState.patient_counter += 1
+
 func request_new_patient() -> void:
 	if GameState.patients_array.size() >= GameState.max_patients:
 		print("Max Hasta")
@@ -112,8 +117,6 @@ func request_new_patient() -> void:
 	patient.cure_timer.wait_time = needed_med.cure_time * GameState.time_mult
 	GameState.patients_array.append(patient)
 	GameState.current_patient = patient
-	GameState.PatientAdded.emit(patient)
-	GameState.patient_counter += 1
 	print("Hasta oluşturuldu")
 
 

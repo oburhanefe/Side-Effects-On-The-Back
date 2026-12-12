@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://o16u12twr4eg" path="res://Scenes/cash_upgrade.tscn" id="3_wkxcy"]
 [ext_resource type="PackedScene" uid="uid://df43abft0jdmy" path="res://Scenes/patient_capacity_upgrade.tscn" id="4_1pr2f"]
 [ext_resource type="PackedScene" uid="uid://dkiotlo8nfp3e" path="res://Scenes/time_upgrade.tscn" id="5_qhhke"]
-[ext_resource type="Texture2D" uid="uid://c4w3kfwl3t5xt" path="res://Assets/hospital/medicine/Layer 2.png" id="7_ugbrf"]
+[ext_resource type="Texture2D" uid="uid://dbx34ckep3eay" path="res://Assets/hospital/medicine/chilly.png" id="7_ugbrf"]
 [ext_resource type="Script" uid="uid://dofqtjpbb6eli" path="res://Scenes/med_button.gd" id="8_5gt4v"]
 
 [node name="DoctorScreen" type="Node2D" unique_id=1484669652]
@@ -71,11 +71,13 @@ position = Vector2(1030, 225)
 anchor_mode = 0
 
 [node name="MedButton" type="Button" parent="." unique_id=1752650878]
-offset_left = 3.0
-offset_top = 9.0
-offset_right = 118.0
-offset_bottom = 122.0
+offset_left = 2.0
+offset_top = 8.0
+offset_right = 127.0
+offset_bottom = 111.0
 icon = ExtResource("7_ugbrf")
 flat = true
+icon_alignment = 1
+vertical_icon_alignment = 0
 expand_icon = true
 script = ExtResource("8_5gt4v")

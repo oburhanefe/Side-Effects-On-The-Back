@@ -178,6 +178,9 @@ animations = [{
 "speed": 9.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_moenx"]
+size = Vector2(156, 432)
+
 [node name="Patient" type="Node2D" unique_id=1113269429]
 script = ExtResource("1_gfvut")
 
@@ -378,3 +381,9 @@ visible = false
 sprite_frames = SubResource("SpriteFrames_moenx")
 animation = &"boom"
 frame_progress = 0.8262317
+
+[node name="PatientArea" type="Area2D" parent="." unique_id=689728421]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PatientArea" unique_id=838079458]
+position = Vector2(-1, 30)
+shape = SubResource("RectangleShape2D_moenx")

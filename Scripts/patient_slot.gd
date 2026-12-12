@@ -15,6 +15,7 @@ func _ready() -> void:
 		print("Hasta yok aw")
 		return
 	patient.cure_timer.timeout.connect(_on_cured)
+	patient.StartCure.connect(_on_cure_start)
 	patient_name.text = "Patient" + str(GameState.patient_counter)
 	patient_disease.text = patient.patient_med[patient.patient_info[patient.disease]]
 

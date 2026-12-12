@@ -3,6 +3,7 @@ extends Node
 signal PatientAdded(patient)
 signal CashUpdated(new_amount)
 
+
 var cash: int = 0
 var cash_mult: float = 1.0
 var time_mult: float = 1.0

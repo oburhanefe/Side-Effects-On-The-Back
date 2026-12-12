@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://daqgwp1x6yucw"]
+
+[ext_resource type="Texture2D" uid="uid://dbx34ckep3eay" path="res://Assets/hospital/medicine/chilly.png" id="1_m72u3"]
+[ext_resource type="Script" uid="uid://cht2yqj2af8lh" path="res://Scripts/medicine.gd" id="1_w0iue"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_moenx"]
+
+[node name="Medicine" type="Node2D" unique_id=1077622831]
+z_index = 1000
+position = Vector2(576, 324)
+script = ExtResource("1_w0iue")
+med_type = 4
+
+[node name="MedSprite" type="Sprite2D" parent="." unique_id=188581008]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_m72u3")
+
+[node name="DragArea" type="Area2D" parent="." unique_id=164712115]
+scale = Vector2(1.1, 1.1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DragArea" unique_id=1789840114]
+shape = SubResource("RectangleShape2D_moenx")
