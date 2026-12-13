@@ -6,6 +6,7 @@ const OZ_SAHNESI = preload("res://Scenes/öz_sahnesi.tscn")
 @export var area : Area2D
 @export var sprite : Sprite2D
 @export var cd : float = 2.0
+@export var ünlem : Sprite2D
 
 var is_on := false
 var is_damiting := false
@@ -21,6 +22,7 @@ var hover_tween : Tween
 
 
 func _ready() -> void:
+	ünlem.hide()
 	area.area_entered.connect(_on_area_entered)
 	area.area_exited.connect(_on_area_exited)
 	area.mouse_entered.connect(func(): mouse_ustunde_mi = true; _set_hover(true))
@@ -39,6 +41,7 @@ func _process(_delta : float) -> void:
 			aktif_mat = null
 			is_on = false
 			start_damiting(cd)
+			
 
 
 	if can_pickable and mouse_ustunde_mi and Input.is_action_just_pressed("click") \
@@ -49,6 +52,7 @@ func _process(_delta : float) -> void:
 		saklanan_grup = ""
 		can_pickable = false
 		create_oz(tutulan_veri, tutulan_grup)
+		ünlem.hide()
 
 
 func start_damiting(cooldown : float) -> void:
@@ -58,6 +62,7 @@ func start_damiting(cooldown : float) -> void:
 		return
 	is_damiting = false
 	can_pickable = true
+	ünlem.show()
 
 
 func _col_grubu_bul(a : Area2D) -> String:
@@ -85,6 +90,7 @@ func _on_oz_birakildi(isiticida : bool) -> void:
 		tutulan_veri = null
 		tutulan_grup = ""
 		can_pickable = true
+		ünlem.show()
 
 
 func _on_area_entered(other : Area2D) -> void:
