@@ -1,6 +1,10 @@
 @abstract
 class_name Upgrade extends Node2D
 
+@export var upgrade_name: String
+@export_multiline var description: String
+@export var icon: Texture2D
+
 signal UpgradeBought(bought_upgrade)
 
 @export var cost: int
