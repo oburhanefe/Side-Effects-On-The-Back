@@ -80,16 +80,16 @@ toplanan_bitki_scene = ExtResource("12_mm7ve")
 position = Vector2(4338, -875)
 
 [node name="mat2" parent="." unique_id=1838277837 instance=ExtResource("16_0frhd")]
-position = Vector2(5935, -953)
+position = Vector2(6117, 677)
 
 [node name="mat3" parent="." unique_id=1166377107 instance=ExtResource("17_gnfbw")]
-position = Vector2(5274, -605)
+position = Vector2(6045, -657)
 
 [node name="mat_4" parent="." unique_id=2022093906 instance=ExtResource("18_w1ji0")]
-position = Vector2(4938, 1084)
+position = Vector2(5042, 997)
 
 [node name="mat5" parent="." unique_id=535452753 instance=ExtResource("19_huakc")]
-position = Vector2(6194, 767)
+position = Vector2(5448, -463)
 
 [node name="mat_6" parent="." unique_id=1832069289 instance=ExtResource("20_wle1h")]
 position = Vector2(4418, 1812)
