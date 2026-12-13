@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dkiotlo8nfp3e" path="res://Scenes/time_upgrade.tscn" id="5_qhhke"]
 [ext_resource type="Texture2D" uid="uid://dbx34ckep3eay" path="res://Assets/hospital/medicine/chilly.png" id="7_ugbrf"]
 [ext_resource type="Script" uid="uid://dofqtjpbb6eli" path="res://Scenes/med_button.gd" id="8_5gt4v"]
+[ext_resource type="AudioStream" uid="uid://dcsr6iwj6dgka" path="res://music/Bahce_Muzik.mp3" id="9_hut8p"]
 
 [node name="DoctorScreen" type="Node2D" unique_id=1484669652]
 script = ExtResource("1_y3wuf")
@@ -94,3 +95,8 @@ vertical_icon_alignment = 0
 expand_icon = true
 script = ExtResource("8_5gt4v")
 med_shown = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2012687820]
+stream = ExtResource("9_hut8p")
+volume_db = -6.0
+autoplay = true
