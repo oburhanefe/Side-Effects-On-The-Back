@@ -1,4 +1,4 @@
-class_name TimeUpgrade extends Upgrade
+class_name GardenTimeUpgrade extends Upgrade
 
 @onready var buy_button: Button = $BuyButton
 @onready var hover_area: Area2D = $HoverArea
@@ -22,9 +22,9 @@ func _process(_delta: float) -> void:
 
 func _on_capacity_bought(bought_upgrade: Upgrade) -> void:
 	if bought_upgrade == self:
-		GameState.time_mult -= 0.05
+		GameState.garden_time_mult -= 0.03
 		@warning_ignore("integer_division", "narrowing_conversion")
-		cost += cost * 0.2
+		cost += cost * 0.25
 
 func _on_bought_pressed() -> void:
 	buy_upgrade()

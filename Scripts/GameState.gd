@@ -9,6 +9,7 @@ signal ChestSizeIncreased(new_size: int)
 var cash: int = 0
 var cash_mult: float = 1.0
 var time_mult: float = 1.0
+var garden_time_mult: float = 1.0
 var patient_time_in_between: float = 1.0
 var patient_send_timer: Timer = Timer.new()
 

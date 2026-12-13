@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://u0i666fuw0cl"]
 
 [ext_resource type="Script" uid="uid://bss5frfj6g0g1" path="res://Scripts/chest_upgrade.gd" id="1_mmfmc"]
-[ext_resource type="Texture2D" uid="uid://cbfttk5lk2exu" path="res://Assets/hospital/upgrades/time_upgrade.png" id="2_fxgrl"]
+[ext_resource type="Texture2D" uid="uid://c44uqqkeloitx" path="res://Assets/hospital/upgrades/capacity_upgrade.png" id="2_fxgrl"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_n7hkw"]
 radius = 44.74651
