@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://ba7uc7iph4tmr"]
+
+[ext_resource type="Script" uid="uid://bgp76rt2tdve3" path="res://Scripts/panel_container_garden.gd" id="1_o8782"]
+
+[node name="PanelContainerGarden" type="PanelContainer" unique_id=1013300410]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_o8782")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2068240196]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="MarginContainer" unique_id=906268196]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBox" unique_id=1228690677]
+layout_mode = 2
+
+[node name="CashButton" type="Button" parent="MarginContainer/VBox" unique_id=922502398]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CapacityButton" type="Button" parent="MarginContainer/VBox" unique_id=1289443072]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TimeButton" type="Button" parent="MarginContainer/VBox" unique_id=862567830]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Close_button" type="Button" parent="MarginContainer/VBox" unique_id=724532716]
+unique_name_in_owner = true
+layout_mode = 2

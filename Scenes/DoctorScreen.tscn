@@ -3,12 +3,14 @@
 [ext_resource type="Script" uid="uid://bbbrg1cuag3fh" path="res://Scripts/doctor_screen.gd" id="1_y3wuf"]
 [ext_resource type="PackedScene" uid="uid://o0k0dgua4bev" path="res://Scenes/patient_slot.tscn" id="2_vudx5"]
 [ext_resource type="Texture2D" uid="uid://da5vwgabiqd3n" path="res://Assets/hospital/hastane arkaplan2.png" id="3_hut8p"]
-[ext_resource type="PackedScene" uid="uid://o16u12twr4eg" path="res://Scenes/cash_upgrade.tscn" id="3_wkxcy"]
-[ext_resource type="PackedScene" uid="uid://df43abft0jdmy" path="res://Scenes/patient_capacity_upgrade.tscn" id="4_1pr2f"]
-[ext_resource type="PackedScene" uid="uid://dkiotlo8nfp3e" path="res://Scenes/time_upgrade.tscn" id="5_qhhke"]
+[ext_resource type="PackedScene" uid="uid://31eu12ntcawd" path="res://Scenes/upgrade_shop.tscn" id="4_auuxw"]
+[ext_resource type="Texture2D" uid="uid://plf6or4pgu2k" path="res://Assets/Sprites/satiş.png" id="5_k42uf"]
 [ext_resource type="Texture2D" uid="uid://dbx34ckep3eay" path="res://Assets/hospital/medicine/chilly.png" id="7_ugbrf"]
 [ext_resource type="Script" uid="uid://dofqtjpbb6eli" path="res://Scripts/med_button.gd" id="8_5gt4v"]
 [ext_resource type="AudioStream" uid="uid://dcsr6iwj6dgka" path="res://music/Bahce_Muzik.mp3" id="9_hut8p"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4t1oi"]
+texture = ExtResource("5_k42uf")
 
 [node name="DoctorScreen" type="Node2D" unique_id=1484669652 node_paths=PackedStringArray("spawn_noktasi")]
 script = ExtResource("1_y3wuf")
@@ -48,15 +50,11 @@ grow_horizontal = 0
 grow_vertical = 0
 text = "Patients"
 
-[node name="PatientCapacityUpgrade" parent="." unique_id=1663823904 instance=ExtResource("4_1pr2f")]
-position = Vector2(654, 413)
-
-[node name="CashUpgrade" parent="." unique_id=704270514 instance=ExtResource("3_wkxcy")]
-position = Vector2(575, 164)
-
-[node name="TimeUpgrade" parent="." unique_id=846322273 instance=ExtResource("5_qhhke")]
-z_index = 1
-position = Vector2(615, 283)
+[node name="PanelContainer" parent="CanvasLayer" unique_id=1297827966 node_paths=PackedStringArray("cash_upgrade", "capacity_upgrade", "time_upgrade") instance=ExtResource("4_auuxw")]
+theme_override_styles/panel = SubResource("StyleBoxTexture_4t1oi")
+cash_upgrade = NodePath("")
+capacity_upgrade = NodePath("")
+time_upgrade = NodePath("")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1579352201]
 anchor_mode = 0

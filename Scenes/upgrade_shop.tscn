@@ -1,32 +1,39 @@
 [gd_scene format=3 uid="uid://31eu12ntcawd"]
 
 [ext_resource type="Texture2D" uid="uid://plf6or4pgu2k" path="res://Assets/Sprites/satiş.png" id="1_xshi7"]
-[ext_resource type="Script" uid="uid://caixww5225xku" path="res://Scripts/upgrade_shop.gd" id="2_4t1oi"]
-[ext_resource type="Texture2D" uid="uid://bv4q217j10gwu" path="res://Assets/Garden/carpi2.png" id="3_k2ppr"]
+[ext_resource type="Script" uid="uid://bqlnkfrk5hbt8" path="res://Scripts/Upgrades/panel_script.gd" id="2_8s3x1"]
 
-[node name="TextureRect" type="TextureRect" unique_id=941532059]
-offset_right = 957.0
-offset_bottom = 815.0
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8s3x1"]
 texture = ExtResource("1_xshi7")
-expand_mode = 1
-script = ExtResource("2_4t1oi")
 
-[node name="Button" type="Button" parent="." unique_id=1898678180]
-layout_mode = 1
-offset_left = 881.0
-offset_top = 3.0
-offset_right = 953.0
-offset_bottom = 75.0
-icon = ExtResource("3_k2ppr")
+[node name="PanelContainer" type="PanelContainer" unique_id=1297827966]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_8s3x1")
+script = ExtResource("2_8s3x1")
 
-[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1231246747]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=1705772526]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=383368030]
 layout_mode = 2
-theme_override_constants/separation = 12
+
+[node name="VBox" type="VBoxContainer" parent="MarginContainer" unique_id=1105547242]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MarginContainer/VBox" unique_id=945038788]
+layout_mode = 2
+text = "SHOP"
+
+[node name="CashButton" type="Button" parent="MarginContainer/VBox" unique_id=2101937654]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CapacityButton" type="Button" parent="MarginContainer/VBox" unique_id=502468622]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TimeButton" type="Button" parent="MarginContainer/VBox" unique_id=1332255959]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CloseButton" type="Button" parent="MarginContainer/VBox" unique_id=820708597]
+unique_name_in_owner = true
+layout_mode = 2

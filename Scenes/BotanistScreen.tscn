@@ -26,10 +26,8 @@
 [ext_resource type="PackedScene" uid="uid://wn6o2w0q6nfq" path="res://Scenes/mat_4.tscn" id="18_w1ji0"]
 [ext_resource type="PackedScene" uid="uid://cgd11md4p0ah4" path="res://Scenes/mat_5.tscn" id="19_huakc"]
 [ext_resource type="PackedScene" uid="uid://d4lbbrygueuib" path="res://Scenes/mat_6.tscn" id="20_wle1h"]
-[ext_resource type="PackedScene" uid="uid://u0i666fuw0cl" path="res://Scenes/chest_upgrade.tscn" id="21_w1ji0"]
 [ext_resource type="PackedScene" uid="uid://0hp2px7ipd83" path="res://Scenes/portal_turuncu.tscn" id="26_0frhd"]
 [ext_resource type="AudioStream" uid="uid://dcsr6iwj6dgka" path="res://music/Bahce_Muzik.mp3" id="27_0frhd"]
-[ext_resource type="PackedScene" uid="uid://iu3qwb2wa75o" path="res://Scenes/garden_time_upgrade.tscn" id="30_huakc"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0yth5"]
 shader = ExtResource("3_xolgv")
@@ -53,6 +51,7 @@ texture = ExtResource("1_c6n1w")
 [node name="Bitki1" parent="." unique_id=846379780 instance=ExtResource("1_yxskq")]
 material = SubResource("ShaderMaterial_0yth5")
 position = Vector2(14849, -996)
+plant_grow_time = 10.0
 toplanan_bitki_scene = ExtResource("2_mbj46")
 
 [node name="Timer" type="Timer" parent="Bitki1" unique_id=826435012]
@@ -60,6 +59,7 @@ one_shot = true
 
 [node name="Bitki2" parent="." unique_id=385820124 instance=ExtResource("2_mxexg")]
 position = Vector2(12887, 398)
+plant_grow_time = 10.0
 toplanan_bitki_scene = ExtResource("4_f50ea")
 
 [node name="Timer" type="Timer" parent="Bitki2" unique_id=1319640018]
@@ -67,7 +67,7 @@ one_shot = true
 
 [node name="Bitki3" parent="." unique_id=706366118 instance=ExtResource("3_mbj46")]
 position = Vector2(13880, -1285)
-plant_grow_time = 5.0
+plant_grow_time = 10.0
 toplanan_bitki_scene = ExtResource("6_rcllq")
 
 [node name="Timer" type="Timer" parent="Bitki3" unique_id=1074475988]
@@ -75,7 +75,7 @@ one_shot = true
 
 [node name="Bitki4" parent="." unique_id=1716136759 instance=ExtResource("4_o10wg")]
 position = Vector2(14660, 1185)
-plant_grow_time = 5.0
+plant_grow_time = 10.0
 toplanan_bitki_scene = ExtResource("8_mnerb")
 
 [node name="Timer" type="Timer" parent="Bitki4" unique_id=376106116]
@@ -83,7 +83,7 @@ one_shot = true
 
 [node name="Bitki5" parent="." unique_id=1720634049 instance=ExtResource("5_iaeok")]
 position = Vector2(12987, -1571)
-plant_grow_time = 5.0
+plant_grow_time = 10.0
 toplanan_bitki_scene = ExtResource("10_rh3vp")
 
 [node name="Timer" type="Timer" parent="Bitki5" unique_id=1607862513]
@@ -91,7 +91,7 @@ one_shot = true
 
 [node name="Bitki6" parent="." unique_id=215457052 instance=ExtResource("6_cet04")]
 position = Vector2(13657, 755)
-plant_grow_time = 5.0
+plant_grow_time = 10.0
 toplanan_bitki_scene = ExtResource("12_mm7ve")
 
 [node name="Timer" type="Timer" parent="Bitki6" unique_id=1251238185]
@@ -118,10 +118,6 @@ position = Vector2(4473, 1714)
 [node name="Camera2D" type="Camera2D" parent="." unique_id=635866178]
 position = Vector2(9869, 693)
 zoom = Vector2(0.1, 0.1)
-
-[node name="ChestUpgrade" parent="." unique_id=108222393 instance=ExtResource("21_w1ji0")]
-position = Vector2(10218.999, -1802.9998)
-scale = Vector2(5, 5)
 
 [node name="kutuGarden" parent="." unique_id=619715136 node_paths=PackedStringArray("panel") instance=ExtResource("13_rcllq")]
 position = Vector2(12324, 1126)
@@ -157,7 +153,3 @@ offset_bottom = 15248.0
 stream = ExtResource("27_0frhd")
 volume_db = -6.0
 autoplay = true
-
-[node name="GardenTimeUpgrade" parent="." unique_id=846322273 instance=ExtResource("30_huakc")]
-position = Vector2(9137.999, -1874.9999)
-scale = Vector2(5, 5)
