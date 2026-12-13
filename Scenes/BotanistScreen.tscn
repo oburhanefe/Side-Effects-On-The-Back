@@ -26,11 +26,8 @@
 [ext_resource type="PackedScene" uid="uid://wn6o2w0q6nfq" path="res://Scenes/mat_4.tscn" id="18_w1ji0"]
 [ext_resource type="PackedScene" uid="uid://cgd11md4p0ah4" path="res://Scenes/mat_5.tscn" id="19_huakc"]
 [ext_resource type="PackedScene" uid="uid://d4lbbrygueuib" path="res://Scenes/mat_6.tscn" id="20_wle1h"]
-<<<<<<< Updated upstream
-[ext_resource type="AudioStream" uid="uid://dcsr6iwj6dgka" path="res://music/Bahce_Muzik.mp3" id="27_0frhd"]
-=======
 [ext_resource type="PackedScene" uid="uid://0hp2px7ipd83" path="res://Scenes/portal_turuncu.tscn" id="26_0frhd"]
->>>>>>> Stashed changes
+[ext_resource type="AudioStream" uid="uid://dcsr6iwj6dgka" path="res://music/Bahce_Muzik.mp3" id="27_0frhd"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0yth5"]
 shader = ExtResource("3_xolgv")

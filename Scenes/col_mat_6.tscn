@@ -2,12 +2,20 @@
 
 [ext_resource type="Script" uid="uid://67m71f63pdrx" path="res://Scripts/col_mat_6.gd" id="1_3k502"]
 [ext_resource type="Texture2D" uid="uid://doaw31nwltv7e" path="res://Assets/Gears/ok.png" id="1_wl5h8"]
+[ext_resource type="Script" uid="uid://dvhebmahxefdg" path="res://Scripts/item_data.gd" id="2_jivma"]
+[ext_resource type="Texture2D" uid="uid://bhtn7tkj7yfp4" path="res://Assets/Garden/damıtma/3.png" id="3_qvpdj"]
+
+[sub_resource type="Resource" id="Resource_x86we"]
+script = ExtResource("2_jivma")
+"öz_sprite" = ExtResource("3_qvpdj")
+metadata/_custom_type_script = "uid://dvhebmahxefdg"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_edjxi"]
 size = Vector2(697, 420)
 
 [node name="col_mat_6" type="Node2D" unique_id=735493011]
 script = ExtResource("1_3k502")
+item_data = SubResource("Resource_x86we")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=404506593 groups=["col12", "mat"]]
 
@@ -16,4 +24,5 @@ position = Vector2(110.5, 38)
 shape = SubResource("RectangleShape2D_edjxi")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1942191594]
+z_index = 2
 texture = ExtResource("1_wl5h8")
