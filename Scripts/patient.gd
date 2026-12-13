@@ -37,6 +37,8 @@ var patient_med: Dictionary = {
 @onready var cure_timer: Timer = $CureTimer
 @onready var boom: AnimatedSprite2D = $Boom
 @onready var patient_area: Area2D = $PatientArea
+#@onready var blöğ: AnimatedSprite2D = $blöğ
+
 
 func _ready() -> void:
 	add_to_group("Patient")

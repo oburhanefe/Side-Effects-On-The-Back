@@ -2,17 +2,19 @@
 
 [ext_resource type="Script" uid="uid://1nirr1say4ds" path="res://Scripts/damıtma.gd" id="1_5olh0"]
 [ext_resource type="Texture2D" uid="uid://cv43ah6shnyyg" path="res://Assets/Garden/damit.png" id="1_6y4m0"]
+[ext_resource type="Texture2D" uid="uid://clt6651b4lpv6" path="res://Assets/Sprites/unlem.png" id="3_5olh0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_edjxi"]
 size = Vector2(2368, 1813)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_an3q5"]
 
-[node name="damıtma" type="Node2D" unique_id=1651929549 node_paths=PackedStringArray("area", "sprite")]
+[node name="damıtma" type="Node2D" unique_id=1651929549 node_paths=PackedStringArray("area", "sprite", "ünlem")]
 script = ExtResource("1_5olh0")
 area = NodePath("Area2D")
 sprite = NodePath("Sprite2D")
 cd = 7.0
+"ünlem" = NodePath("ünlem")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=173731673 groups=["damıt"]]
 
@@ -26,3 +28,9 @@ z_index = 1
 material = SubResource("ShaderMaterial_an3q5")
 scale = Vector2(6, 7.553)
 texture = ExtResource("1_6y4m0")
+
+[node name="ünlem" type="Sprite2D" parent="." unique_id=666089392]
+z_index = 6
+position = Vector2(970.0001, -234)
+scale = Vector2(3.297753, 3.7786882)
+texture = ExtResource("3_5olh0")

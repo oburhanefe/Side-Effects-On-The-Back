@@ -6,6 +6,7 @@ const TOZ_SAHNESI = preload("res://Scenes/bitki_toz.tscn")
 @export var area : Area2D
 @export var sprite : Sprite2D
 @export var time : float = 1.0
+@export var ünlem : Sprite2D
 
 var is_plant_on := false
 var is_grinding := false
@@ -21,6 +22,7 @@ var hover_tween : Tween
 
 
 func _ready() -> void:
+	ünlem.hide()
 	area.area_entered.connect(_on_area_entered)
 	area.area_exited.connect(_on_area_exited)
 	area.mouse_entered.connect(func(): mouse_ustunde_mi = true; _set_hover(true))
@@ -57,6 +59,7 @@ func ogutmeyi_baslat() -> void:
 		return
 	is_grinding = false
 	can_pickable = true
+	ünlem.show()
 
 
 func _col_grubu_bul(a : Area2D) -> String:
@@ -72,6 +75,7 @@ func toz_uret(veri : ItemData, grup : String) -> void:
 	yeni.global_position = get_global_mouse_position()
 	yeni.kurulum(veri, grup)
 	yeni.birakildi.connect(_on_toz_birakildi)
+	ünlem.hide()
 
 
 func _on_toz_birakildi(isiticida : bool) -> void:
@@ -84,6 +88,7 @@ func _on_toz_birakildi(isiticida : bool) -> void:
 		tutulan_veri = null
 		tutulan_grup = ""
 		can_pickable = true
+		ünlem.show()
 
 
 func _on_area_entered(other : Area2D) -> void:

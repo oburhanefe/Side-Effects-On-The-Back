@@ -57,6 +57,11 @@
 [ext_resource type="Texture2D" uid="uid://bqscyggkgeagb" path="res://Assets/Sprites/boom/10.png" id="55_r632j"]
 [ext_resource type="Texture2D" uid="uid://dkds3ipf5hcpe" path="res://Assets/Sprites/boom/11.png" id="56_q8dwi"]
 [ext_resource type="Texture2D" uid="uid://isqmxkc5iogx" path="res://Assets/Sprites/boom/12.png" id="57_unypc"]
+[ext_resource type="Texture2D" uid="uid://bmplr1dkpk5c0" path="res://Assets/kusma/Timeline 1_0000.png" id="58_kucob"]
+[ext_resource type="Texture2D" uid="uid://bqhh3qm88257g" path="res://Assets/kusma/Timeline 1_0001.png" id="59_xy4dp"]
+[ext_resource type="Texture2D" uid="uid://br0v1uoo3scas" path="res://Assets/kusma/Timeline 1_0002.png" id="60_ycobc"]
+[ext_resource type="Texture2D" uid="uid://df52aafafe8dj" path="res://Assets/kusma/Timeline 1_0003.png" id="61_2ryxs"]
+[ext_resource type="Texture2D" uid="uid://dco62x52gisgk" path="res://Assets/kusma/Timeline 1_0004.png" id="62_0h3df"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sdk8l"]
 atlas = ExtResource("42_yjvwd")
@@ -176,6 +181,49 @@ animations = [{
 "loop": 1,
 "name": &"boom",
 "speed": 9.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xr3iv"]
+atlas = ExtResource("58_kucob")
+region = Rect2(0, 0, 1280, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gsk25"]
+atlas = ExtResource("59_xy4dp")
+region = Rect2(0, 0, 1280, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kvnui"]
+atlas = ExtResource("60_ycobc")
+region = Rect2(0, 0, 1280, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r632j"]
+atlas = ExtResource("61_2ryxs")
+region = Rect2(0, 0, 1280, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q8dwi"]
+atlas = ExtResource("62_0h3df")
+region = Rect2(0, 0, 1280, 720)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_edjxi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xr3iv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gsk25")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kvnui")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r632j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q8dwi")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_moenx"]
@@ -381,6 +429,9 @@ visible = false
 sprite_frames = SubResource("SpriteFrames_moenx")
 animation = &"boom"
 frame_progress = 0.8262317
+
+[node name="blöğ" type="AnimatedSprite2D" parent="." unique_id=1443302344]
+sprite_frames = SubResource("SpriteFrames_edjxi")
 
 [node name="PatientArea" type="Area2D" parent="." unique_id=689728421]
 
