@@ -5,6 +5,13 @@ signal CashUpdated(new_amount)
 
 signal ChestSizeIncreased(new_size: int)
 
+var chilly_pills_count : int = 0
+var barfing_syrup_count : int = 0
+var pain_maker_count : int = 0
+var sneeze_tablet_count : int = 0
+var nfap_count : int = 0
+var energy_drink_count : int = 0
+
 
 var cash: int = 0
 var cash_mult: float = 1.0
@@ -44,7 +51,7 @@ func _ready():
 	add_child(scream_debuff_added_time)
 	
 	patient_send_timer.autostart = false
-	patient_send_timer.one_shot = true
+	patient_send_timer.one_shot = false
 	patient_send_timer.wait_time = patient_time_in_between
 	add_child(patient_send_timer)
 

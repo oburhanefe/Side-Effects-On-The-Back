@@ -15,6 +15,7 @@ var man_woman_node: Node2D
 var curing: bool
 var can_boom: bool = false
 var hovering_med: Medicine
+var has_med: bool = false
 #Debug için bura
 var patient_info: Dictionary = {
 	0 : "High Fever",
@@ -45,9 +46,6 @@ func _ready() -> void:
 	
 	patient_area.area_entered.connect(_on_med_given)
 	_random_patient()
-
-func _process(_delta: float) -> void:
-	print(round(cure_timer.time_left))
 
 func _on_cured() -> void:
 	curing = false
@@ -93,7 +91,8 @@ func _on_med_given(area: Area2D) -> void:
 		if dropped_med.med_type == med_r.given_med:
 			dropped_med.queue_free()
 			await GameState._tween_patient(self, Vector2(920, 350))
-			GameState.current_patient.get_child(1).visible = false
-			GameState.current_patient.get_child(2).visible = false
+			self.hide()
+			patient_area.monitoring = false
 			cure_timer.start()
+			GameState.current_patient = null
 			print("Cure Started")

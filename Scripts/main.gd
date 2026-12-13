@@ -84,8 +84,9 @@ func _spawn_scene(scene: PackedScene) -> void:
 
 
 func _on_send_new_patient() -> void:
-	request_new_patient()
-	print("Hasta gönderildi")
+	if !GameState.current_patient:
+		request_new_patient()
+		print("Hasta gönderildi")
 
 func _on_start_curing_patient() -> void:
 	GameState.PatientAdded.emit(GameState.current_patient)
@@ -112,8 +113,8 @@ func request_new_patient() -> void:
 	patient.med = needed_med.given_med
 	add_child(patient)
 	patient.position = Vector2(-140, 350)
-	GameState._tween_patient(patient, Vector2(576, 350))
 	_set_disease(patient, chosen_disease)
+	GameState._tween_patient(patient, Vector2(576, 350))
 	patient.cure_timer.wait_time = needed_med.cure_time * GameState.time_mult
 	GameState.patients_array.append(patient)
 	GameState.current_patient = patient

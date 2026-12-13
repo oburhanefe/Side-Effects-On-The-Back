@@ -11,6 +11,7 @@ const MEDICINE_SCENE = preload("res://Scenes/medicine.tscn")
 @onready var hf_container: HFlowContainer = $CanvasLayer/HFLowContainer
 
 
+var med_number
 var inst_slot
 var patients_screen_open: bool
 func _ready() -> void:
@@ -43,11 +44,15 @@ func _on_cash_changed(new_amount) -> void:
 	pass
 
 
+
 func on_ilaç_geldi(hedef : int, med_type : int):
 	print("ALICI sinyal aldı | hedef: ", hedef, " | benim no: ", oyuncu_no)
 	if hedef != oyuncu_no:
 		return
-	_spawn(med_type)
+	print(med_type)
+	med_number = med_type
+	count()
+	#_spawn(med_type)
 	
 
 
@@ -57,3 +62,25 @@ func _spawn(tip : int) -> void:
 	add_child(med)
 	med.global_position = spawn_noktasi.global_position + Vector2(randf_range(-300, 300), 0)
 	print("medicine spawned")
+
+func count():
+	match med_number:
+		0:
+			GameState.chilly_pills_count += 1
+			print("c")
+		1:
+			GameState.barfing_syrup_count += 1
+			print("c")
+		2:
+			GameState.pain_maker_count += 1
+			print("c")
+		3:
+			GameState.sneeze_tablet_count += 1
+			print("c")
+		4:
+			GameState.nfap_count += 1
+			print("c")
+		5:
+			GameState.energy_drink_count += 1
+			print("c")
+		
