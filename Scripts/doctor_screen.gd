@@ -1,10 +1,16 @@
 extends Node2D
 
+const MEDICINE_SCENE = preload("res://Scenes/medicine.tscn")
+
 @export var slot_scene: PackedScene
+@export var oyuncu_no : int = 2
+@export var spawn_noktasi : Marker2D
+
 
 @onready var patients_screen_button: Button = $CanvasLayer/Patients
 @onready var hf_container: HFlowContainer = $CanvasLayer/HFLowContainer
 @onready var cash_text: Label = $CanvasLayer/Cash
+
 
 var inst_slot
 var patients_screen_open: bool
@@ -13,6 +19,9 @@ func _ready() -> void:
 	patients_screen_button.pressed.connect(_on_patients_screen_opned)
 	GameState.PatientAdded.connect(_on_new_patient)
 	GameState.CashUpdated.connect(_on_cash_changed)
+	print("ALICI hazır, oyuncu_no: ", oyuncu_no)
+	MedicineTransfer.ilaç_geldi.connect(on_ilaç_geldi)
+
 
 
 
@@ -33,3 +42,20 @@ func _on_new_patient(patient: Patient) -> void:
 
 func _on_cash_changed(new_amount) -> void:
 	cash_text.text = "Cash:" + str(new_amount)
+	
+
+
+func on_ilaç_geldi(hedef : int, med_type : int):
+	print("ALICI sinyal aldı | hedef: ", hedef, " | benim no: ", oyuncu_no)
+	if hedef != oyuncu_no:
+		return
+	_spawn(med_type)
+	
+
+
+func _spawn(tip : int) -> void:
+	var med := MEDICINE_SCENE.instantiate() as Medicine
+	med.med_type = tip                 
+	add_child(med)
+	med.global_position = spawn_noktasi.global_position + Vector2(randf_range(-300, 300), 0)
+	print("medicine spawned")

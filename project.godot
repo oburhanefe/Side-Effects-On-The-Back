@@ -19,12 +19,17 @@ config/icon="res://icon.svg"
 
 NetworkHandler="*uid://8jb70wy224j0"
 GameState="*uid://cacodhai0ehei"
+MedicineTransfer="*uid://d4fir5280nvh1"
 
 [display]
 
 window/size/mode=3
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[editor]
+
+version_control/autoload_on_startup=true
 
 [global_group]
 

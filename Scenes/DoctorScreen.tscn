@@ -10,9 +10,10 @@
 [ext_resource type="Script" uid="uid://dofqtjpbb6eli" path="res://Scenes/med_button.gd" id="8_5gt4v"]
 [ext_resource type="AudioStream" uid="uid://dcsr6iwj6dgka" path="res://music/Bahce_Muzik.mp3" id="9_hut8p"]
 
-[node name="DoctorScreen" type="Node2D" unique_id=1484669652]
+[node name="DoctorScreen" type="Node2D" unique_id=1484669652 node_paths=PackedStringArray("spawn_noktasi")]
 script = ExtResource("1_y3wuf")
 slot_scene = ExtResource("2_vudx5")
+spawn_noktasi = NodePath("Marker2D")
 
 [node name="BG" type="Sprite2D" parent="." unique_id=1652470968]
 z_index = -1
@@ -96,7 +97,12 @@ expand_icon = true
 script = ExtResource("8_5gt4v")
 med_shown = 1
 
+<<<<<<< Updated upstream
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2012687820]
 stream = ExtResource("9_hut8p")
 volume_db = -6.0
 autoplay = true
+=======
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1201977721]
+position = Vector2(197, 32)
+>>>>>>> Stashed changes

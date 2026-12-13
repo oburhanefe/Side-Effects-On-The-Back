@@ -117,5 +117,5 @@ func spawn_medicine(isim : String):
 	med.med_type =ISIM_TO_MED[isim]
 	get_parent().add_child(med)
 	med.global_position = global_position + Vector2(0, 600)
-	
+	med.scale = Vector2(10,10)
 	

@@ -26,7 +26,11 @@
 [ext_resource type="PackedScene" uid="uid://wn6o2w0q6nfq" path="res://Scenes/mat_4.tscn" id="18_w1ji0"]
 [ext_resource type="PackedScene" uid="uid://cgd11md4p0ah4" path="res://Scenes/mat_5.tscn" id="19_huakc"]
 [ext_resource type="PackedScene" uid="uid://d4lbbrygueuib" path="res://Scenes/mat_6.tscn" id="20_wle1h"]
+<<<<<<< Updated upstream
 [ext_resource type="AudioStream" uid="uid://dcsr6iwj6dgka" path="res://music/Bahce_Muzik.mp3" id="27_0frhd"]
+=======
+[ext_resource type="PackedScene" uid="uid://0hp2px7ipd83" path="res://Scenes/portal_turuncu.tscn" id="26_0frhd"]
+>>>>>>> Stashed changes
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0yth5"]
 shader = ExtResource("3_xolgv")
@@ -99,7 +103,7 @@ position = Vector2(9869, 693)
 zoom = Vector2(0.1, 0.1)
 
 [node name="kutuGarden" parent="." unique_id=619715136 node_paths=PackedStringArray("panel") instance=ExtResource("13_rcllq")]
-position = Vector2(12441, 1137)
+position = Vector2(12324, 1126)
 panel = NodePath("../CanvasLayer/ChestPanel")
 size = 3
 spawn_offset = Vector2(0, 600)
@@ -109,10 +113,13 @@ item = SubResource("Resource_xolgv")
 position = Vector2(9344, 887)
 
 [node name="damıtma" parent="." unique_id=1651929549 instance=ExtResource("16_0yth5")]
-position = Vector2(9827, 172)
+position = Vector2(9897, 345)
 
 [node name="isitici" parent="." unique_id=353042272 instance=ExtResource("17_xolgv")]
 position = Vector2(9373, 1142)
+
+[node name="Portal_turuncu" parent="." unique_id=426474052 instance=ExtResource("26_0frhd")]
+position = Vector2(9571, 144)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1128771498]
 

@@ -1,19 +1,26 @@
 [gd_scene format=3 uid="uid://0hp2px7ipd83"]
 
+[ext_resource type="Script" uid="uid://d0cpyrk8tiytj" path="res://Scripts/portal_turuncu.gd" id="1_720lx"]
 [ext_resource type="Texture2D" uid="uid://d1g42ihps4dfl" path="res://Assets/Garden/turuncu.png" id="1_gha1i"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1qvev"]
-radius = 50.0
-height = 176.0
+radius = 468.93405
+height = 1593.328
 
-[node name="Portal_turuncu" type="Node2D" unique_id=426474052]
+[node name="Portal_turuncu" type="Node2D" unique_id=426474052 node_paths=PackedStringArray("area")]
+script = ExtResource("1_720lx")
+area = NodePath("Area2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=457725857]
-position = Vector2(23, 26)
+position = Vector2(752.9312, 317.58847)
+rotation = 1.4486233
+scale = Vector2(8.893042, 9.19157)
 texture = ExtResource("1_gha1i")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1303877578]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=490088492]
-position = Vector2(11, 18)
+position = Vector2(792.99994, 210.00002)
+rotation = 1.4486233
 shape = SubResource("CapsuleShape2D_1qvev")
