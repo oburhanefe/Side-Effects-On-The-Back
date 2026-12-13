@@ -78,22 +78,22 @@ plant_grow_time = 5.0
 toplanan_bitki_scene = ExtResource("12_mm7ve")
 
 [node name="mat1" parent="." unique_id=857837493 instance=ExtResource("15_c6n1w")]
-position = Vector2(4338, -875)
+position = Vector2(4289, -673)
 
 [node name="mat2" parent="." unique_id=1838277837 instance=ExtResource("16_0frhd")]
-position = Vector2(5935, -953)
+position = Vector2(5287, -629)
 
 [node name="mat3" parent="." unique_id=1166377107 instance=ExtResource("17_gnfbw")]
-position = Vector2(5274, -605)
+position = Vector2(6038, -617)
 
 [node name="mat_4" parent="." unique_id=2022093906 instance=ExtResource("18_w1ji0")]
-position = Vector2(4938, 1084)
+position = Vector2(5054, 980)
 
 [node name="mat5" parent="." unique_id=535452753 instance=ExtResource("19_huakc")]
-position = Vector2(6194, 767)
+position = Vector2(6267, 712)
 
 [node name="mat_6" parent="." unique_id=1832069289 instance=ExtResource("20_wle1h")]
-position = Vector2(4418, 1812)
+position = Vector2(4473, 1714)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=635866178]
 position = Vector2(9869, 693)
