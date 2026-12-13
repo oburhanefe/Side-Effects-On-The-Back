@@ -112,7 +112,7 @@ func request_new_patient() -> void:
 	patient.med = needed_med.given_med
 	add_child(patient)
 	patient.position = Vector2(-140, 225)
-	_tween_patient(patient, Vector2(576, 225))
+	GameState._tween_patient(patient, Vector2(576, 225))
 	_set_disease(patient, chosen_disease)
 	patient.cure_timer.wait_time = needed_med.cure_time * GameState.time_mult
 	GameState.patients_array.append(patient)
@@ -137,9 +137,3 @@ func _set_disease(patient: Patient, disease: DiseaseResource.Diseases) -> void:
 		DiseaseResource.Diseases.FATIGUE:
 			disease_t = FATIGUE
 	patient.disease_r = disease_t
-
-func _tween_patient(patient: Patient, pos: Vector2) -> void:
-	var tween: Tween = create_tween()
-	tween.tween_property(patient, "position", pos, 1.0)
-	await  tween.finished
-	tween.kill()

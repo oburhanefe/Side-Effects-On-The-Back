@@ -1,6 +1,7 @@
 extends Button
 
 @export var med_shown: Medicines.Meds
+@export var offset: Vector2
 
 const MED: PackedScene = preload("res://Scenes/medicine.tscn")
 
@@ -21,4 +22,4 @@ func _on_med() -> void:
 	inst_med = MED.instantiate() as Medicine
 	inst_med.med_type = med_shown
 	add_child(inst_med)
-	inst_med.global_position = get_global_mouse_position() + Vector2(100.0, 100.0)
+	inst_med.global_position = get_global_mouse_position() + offset

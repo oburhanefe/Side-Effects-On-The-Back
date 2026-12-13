@@ -2,12 +2,12 @@
 
 [ext_resource type="Script" uid="uid://bbbrg1cuag3fh" path="res://Scripts/doctor_screen.gd" id="1_y3wuf"]
 [ext_resource type="PackedScene" uid="uid://o0k0dgua4bev" path="res://Scenes/patient_slot.tscn" id="2_vudx5"]
-[ext_resource type="Texture2D" uid="uid://c6ntv1q8sactv" path="res://Assets/hospital/hastane arkaplan.png" id="3_6ehxr"]
+[ext_resource type="Texture2D" uid="uid://da5vwgabiqd3n" path="res://Assets/hospital/hastane arkaplan2.png" id="3_hut8p"]
 [ext_resource type="PackedScene" uid="uid://o16u12twr4eg" path="res://Scenes/cash_upgrade.tscn" id="3_wkxcy"]
 [ext_resource type="PackedScene" uid="uid://df43abft0jdmy" path="res://Scenes/patient_capacity_upgrade.tscn" id="4_1pr2f"]
 [ext_resource type="PackedScene" uid="uid://dkiotlo8nfp3e" path="res://Scenes/time_upgrade.tscn" id="5_qhhke"]
 [ext_resource type="Texture2D" uid="uid://dbx34ckep3eay" path="res://Assets/hospital/medicine/chilly.png" id="7_ugbrf"]
-[ext_resource type="Script" uid="uid://dofqtjpbb6eli" path="res://Scenes/med_button.gd" id="8_5gt4v"]
+[ext_resource type="Script" uid="uid://dofqtjpbb6eli" path="res://Scripts/med_button.gd" id="8_5gt4v"]
 [ext_resource type="AudioStream" uid="uid://dcsr6iwj6dgka" path="res://music/Bahce_Muzik.mp3" id="9_hut8p"]
 
 [node name="DoctorScreen" type="Node2D" unique_id=1484669652 node_paths=PackedStringArray("spawn_noktasi")]
@@ -19,7 +19,7 @@ spawn_noktasi = NodePath("Marker2D")
 z_index = -1
 position = Vector2(575.5, 324.5)
 scale = Vector2(0.6067708, 0.6046296)
-texture = ExtResource("3_6ehxr")
+texture = ExtResource("3_hut8p")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1119235845]
 
@@ -48,22 +48,11 @@ grow_horizontal = 0
 grow_vertical = 0
 text = "Patients"
 
-[node name="Cash" type="Label" parent="CanvasLayer" unique_id=908974205]
-z_index = 1
-offset_left = 522.0
-offset_top = 493.0
-offset_right = 650.0
-offset_bottom = 560.0
-theme_override_font_sizes/font_size = 48
-text = "Cash:"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="PatientCapacityUpgrade" parent="." unique_id=1663823904 instance=ExtResource("4_1pr2f")]
 position = Vector2(1031, 123)
 
 [node name="CashUpgrade" parent="." unique_id=704270514 instance=ExtResource("3_wkxcy")]
-position = Vector2(1031, 21)
+position = Vector2(1075, 19)
 
 [node name="TimeUpgrade" parent="." unique_id=846322273 instance=ExtResource("5_qhhke")]
 z_index = 1

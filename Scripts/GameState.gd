@@ -59,3 +59,10 @@ func _apply_scream() -> void:
 	if applied:
 		scream_on_cd = true
 		scream_cd_timer.start()
+
+
+func _tween_patient(patient: Patient, pos: Vector2) -> void:
+	var tween: Tween = create_tween()
+	tween.tween_property(patient, "position", pos, 1.0)
+	await tween.finished
+	tween.kill()

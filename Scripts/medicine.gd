@@ -20,7 +20,6 @@ func _ready() -> void:
 	add_to_group("Medicine")
 	drag_area.mouse_entered.connect(_on_med_picked)
 	med_sprite.scale = Vector2(0.5, 0.5)
-	med_sprite.rotation = 275.0
 	match med_type:
 		Medicines.Meds.CHILLY_PILLS:
 			med_sprite.texture = CHILLY
