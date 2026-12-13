@@ -91,7 +91,7 @@ func _on_area_exited(area_exited : Area2D):
 
 func hover(sprit : Node2D):
 	var tween = create_tween()
-	tween.tween_property(sprit, "scale", Vector2(5.05,6.400), 0.25)
+	tween.tween_property(sprite, "scale", Vector2(5.05,6.400), 0.25)
 
 func def(sprite : Node2D):
 	var tween = create_tween()

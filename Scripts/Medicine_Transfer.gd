@@ -8,7 +8,7 @@ func gonder(hedef : int, med_type : int) -> void:
 	ilac_al.rpc(hedef, med_type)
 
 
-@rpc("any_peer", "call_remote", "reliable")
+@rpc("any_peer", "call_local", "reliable")
 func ilac_al(hedef : int, med_type : int) -> void:
 	print("RPC geldi: ", hedef, " ", med_type)
 	ilaç_geldi.emit(hedef, med_type)

@@ -13,6 +13,7 @@ const BARFING = preload("uid://cnqe6lf0dopq6")
 
 var mouse_pos: Vector2
 var inst_med: Medicine
+var med_idx: int
 func _ready() -> void:
 	pressed.connect(_on_med)
 	match med_shown:
@@ -28,6 +29,14 @@ func _ready() -> void:
 			icon = NFAP
 		Medicines.Meds.ENERGY_DRINK:
 			icon = ENERGY
+	
+	match med_shown:
+		Medicines.Meds.CHILLY_PILLS : med_idx = 0
+		Medicines.Meds.BARFING_SYRUP : med_idx = 1
+		Medicines.Meds.PAINMAKERS : med_idx = 2
+		Medicines.Meds.SNEEZE_TABLET : med_idx = 3
+		Medicines.Meds.NFAP : med_idx = 4
+		Medicines.Meds.ENERGY_DRINK : med_idx = 5
 
 func _process(_delta: float) -> void:
 	mouse_pos = get_viewport().get_mouse_position()
@@ -38,7 +47,9 @@ func _process(_delta: float) -> void:
 
 
 func _on_med() -> void:
+	print("med_shown: ", med_shown, " | sözlük: ", GameState.med_to_count)
 	inst_med = MED.instantiate() as Medicine
 	inst_med.med_type = med_shown
 	add_child(inst_med)
 	inst_med.global_position = get_global_mouse_position() + offset
+	inst_med.spawn_pos = self.global_position - Vector2(100, 100)

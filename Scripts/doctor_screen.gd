@@ -45,15 +45,6 @@ func _on_cash_changed(new_amount) -> void:
 
 
 
-func on_ilaç_geldi(hedef : int, med_type : int):
-	print("ALICI sinyal aldı | hedef: ", hedef, " | benim no: ", oyuncu_no)
-	if hedef != oyuncu_no:
-		return
-	print(med_type)
-	med_number = med_type
-	count()
-	#_spawn(med_type)
-	
 
 
 func _spawn(tip : int) -> void:
@@ -63,24 +54,12 @@ func _spawn(tip : int) -> void:
 	med.global_position = spawn_noktasi.global_position + Vector2(randf_range(-300, 300), 0)
 	print("medicine spawned")
 
-func count():
-	match med_number:
-		0:
-			GameState.chilly_pills_count += 1
-			print("c")
-		1:
-			GameState.barfing_syrup_count += 1
-			print("c")
-		2:
-			GameState.pain_maker_count += 1
-			print("c")
-		3:
-			GameState.sneeze_tablet_count += 1
-			print("c")
-		4:
-			GameState.nfap_count += 1
-			print("c")
-		5:
-			GameState.energy_drink_count += 1
-			print("c")
-		
+func on_ilaç_geldi(hedef: int, med_type: int) -> void:
+	print("ALICI sinyal aldı | hedef: ", hedef, " | benim no: ", oyuncu_no)
+	if hedef != oyuncu_no:
+		return
+	_count(med_type)
+
+func _count(med_type: int) -> void:
+	GameState.med_to_count[med_type] += 1
+	print("count güncellendi, tip: ", med_type, " | chilly: ", GameState.chilly_pills_count)

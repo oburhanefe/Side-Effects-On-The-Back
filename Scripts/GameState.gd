@@ -38,6 +38,10 @@ var scream_on_cd: bool = false
 
 var garden_chest_size: int = 3
 
+var med_to_count: Dictionary = {
+	0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0
+}
+
 func _ready():
 	scream_cd_timer.autostart = false
 	scream_cd_timer.one_shot = true
