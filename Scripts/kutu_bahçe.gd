@@ -6,7 +6,7 @@ signal storage_changed
 @export var panel : ChestPanel
 @export var area : Area2D
 @export var sprite : AnimatedSprite2D
-@export var size : int = 10
+@export var size : int
 @export var spawn_offset := Vector2(0, 600)   
 @export var item : ItemData:
 	set(value):
@@ -27,6 +27,14 @@ func _ready() -> void:
 	area.mouse_exited.connect(func(): sprite.play("default"))
 	area.input_pickable = true
 	area.input_event.connect(_on_area_input)
+	
+	GameState.ChestSizeIncreased.connect(_on_new_size)
+
+
+func _on_new_size(new_size: int) -> void:
+	size = new_size
+	storage_changed.emit()
+
 
 
 func _on_area_entered(other : Area2D) -> void:

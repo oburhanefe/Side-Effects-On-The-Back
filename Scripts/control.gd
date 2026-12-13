@@ -34,6 +34,7 @@ func _ready() -> void:
 	hide()
 
 
+
 func open(target_chest : Chest) -> void:
 	position = (get_viewport_rect().size - size) / 2.0
 

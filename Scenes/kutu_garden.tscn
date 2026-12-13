@@ -38,8 +38,6 @@ animations = [{
 script = ExtResource("1_jo61e")
 area = NodePath("Area2D")
 sprite = NodePath("AnimatedSprite2D")
-size = null
-spawn_offset = null
 
 [node name="Area2D" type="Area2D" parent="." unique_id=165416428]
 

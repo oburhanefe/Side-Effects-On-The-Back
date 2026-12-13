@@ -3,6 +3,8 @@ extends Node
 signal PatientAdded(patient)
 signal CashUpdated(new_amount)
 
+signal ChestSizeIncreased(new_size: int)
+
 
 var cash: int = 0
 var cash_mult: float = 1.0
@@ -24,6 +26,9 @@ var scream_debuff_added_time: Timer = Timer.new()
 var scream_cd_timer: Timer = Timer.new()
 var scream_cd = 6.0
 var scream_on_cd: bool = false
+
+
+var garden_chest_size: int = 3
 
 func _ready():
 	scream_cd_timer.autostart = false
