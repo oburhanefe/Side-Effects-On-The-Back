@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bbbrg1cuag3fh" path="res://Scripts/doctor_screen.gd" id="1_y3wuf"]
 [ext_resource type="PackedScene" uid="uid://o0k0dgua4bev" path="res://Scenes/patient_slot.tscn" id="2_vudx5"]
+[ext_resource type="PackedScene" uid="uid://iuhiwifuooc2" path="res://Scenes/kitap.tscn" id="3_auuxw"]
 [ext_resource type="Texture2D" uid="uid://da5vwgabiqd3n" path="res://Assets/hospital/hastane arkaplan2.png" id="3_hut8p"]
 [ext_resource type="PackedScene" uid="uid://31eu12ntcawd" path="res://Scenes/upgrade_shop.tscn" id="4_auuxw"]
 [ext_resource type="Texture2D" uid="uid://plf6or4pgu2k" path="res://Assets/Sprites/satiş.png" id="5_k42uf"]
@@ -16,6 +17,10 @@ texture = ExtResource("5_k42uf")
 script = ExtResource("1_y3wuf")
 slot_scene = ExtResource("2_vudx5")
 spawn_noktasi = NodePath("Marker2D")
+
+[node name="Kitap" parent="." unique_id=2044119476 instance=ExtResource("3_auuxw")]
+position = Vector2(18.999992, 691.99994)
+scale = Vector2(0.1, 0.1)
 
 [node name="BG" type="Sprite2D" parent="." unique_id=1652470968]
 z_index = -1
@@ -50,11 +55,8 @@ grow_horizontal = 0
 grow_vertical = 0
 text = "Patients"
 
-[node name="PanelContainer" parent="CanvasLayer" unique_id=1297827966 node_paths=PackedStringArray("cash_upgrade", "capacity_upgrade", "time_upgrade") instance=ExtResource("4_auuxw")]
+[node name="PanelContainer" parent="CanvasLayer" unique_id=1297827966 instance=ExtResource("4_auuxw")]
 theme_override_styles/panel = SubResource("StyleBoxTexture_4t1oi")
-cash_upgrade = NodePath("")
-capacity_upgrade = NodePath("")
-time_upgrade = NodePath("")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1579352201]
 anchor_mode = 0

@@ -19,6 +19,7 @@ material = SubResource("ShaderMaterial_g8n70")
 script = ExtResource("1_qo6j1")
 sprite = NodePath("Sprite2D")
 area = NodePath("Area2D")
+cooldown = 7.0
 
 [node name="Area2D" type="Area2D" parent="." unique_id=247847456 groups=["ısıt"]]
 

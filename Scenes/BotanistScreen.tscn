@@ -28,6 +28,7 @@
 [ext_resource type="PackedScene" uid="uid://d4lbbrygueuib" path="res://Scenes/mat_6.tscn" id="20_wle1h"]
 [ext_resource type="PackedScene" uid="uid://0hp2px7ipd83" path="res://Scenes/portal_turuncu.tscn" id="26_0frhd"]
 [ext_resource type="AudioStream" uid="uid://dcsr6iwj6dgka" path="res://music/Bahce_Muzik.mp3" id="27_0frhd"]
+[ext_resource type="PackedScene" uid="uid://iuhiwifuooc2" path="res://Scenes/kitap.tscn" id="27_w1ji0"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0yth5"]
 shader = ExtResource("3_xolgv")
@@ -136,6 +137,9 @@ position = Vector2(9373, 1142)
 
 [node name="Portal_turuncu" parent="." unique_id=426474052 instance=ExtResource("26_0frhd")]
 position = Vector2(9571, 144)
+
+[node name="Kitap" parent="." unique_id=2044119476 instance=ExtResource("27_w1ji0")]
+position = Vector2(4305, 4204)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1128771498]
 

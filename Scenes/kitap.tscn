@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://iuhiwifuooc2"]
+
+[ext_resource type="Script" uid="uid://bv5nm6uxr0gid" path="res://Scripts/kitap.gd" id="1_ikukj"]
+[ext_resource type="Texture2D" uid="uid://lt3hnvjohvq2" path="res://Assets/book/kpk.png" id="2_tj58p"]
+[ext_resource type="Texture2D" uid="uid://dglrjc07qv1n7" path="res://Assets/book/sy1.png" id="3_cbm6u"]
+[ext_resource type="Texture2D" uid="uid://dygpyteue73av" path="res://Assets/book/sy2.png" id="4_yqajf"]
+[ext_resource type="Texture2D" uid="uid://10luilcyxt00" path="res://Assets/book/sy3.png" id="5_pn4ra"]
+[ext_resource type="Texture2D" uid="uid://c0iwm3yx2kbgo" path="res://Assets/book/sys4.png" id="6_yp72f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wcndw"]
+atlas = ExtResource("2_tj58p")
+region = Rect2(0, 0, 444, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7tq5h"]
+atlas = ExtResource("3_cbm6u")
+region = Rect2(0, 0, 444, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_346rq"]
+atlas = ExtResource("4_yqajf")
+region = Rect2(0, 0, 444, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x6lad"]
+atlas = ExtResource("5_pn4ra")
+region = Rect2(0, 0, 444, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1whqi"]
+atlas = ExtResource("6_yp72f")
+region = Rect2(0, 0, 444, 400)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_edjxi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wcndw")
+}],
+"loop": 1,
+"name": &"kapak",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7tq5h")
+}],
+"loop": 1,
+"name": &"sayfa1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_346rq")
+}],
+"loop": 1,
+"name": &"sayfa2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x6lad")
+}],
+"loop": 1,
+"name": &"sayfa3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1whqi")
+}],
+"loop": 1,
+"name": &"sayfa4",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_edjxi"]
+size = Vector2(1492, 2766)
+
+[node name="Kitap" type="Node2D" unique_id=2044119476 node_paths=PackedStringArray("area", "sprite")]
+z_index = 4
+script = ExtResource("1_ikukj")
+area = NodePath("AnimatedSprite2D/Area2D")
+sprite = NodePath("AnimatedSprite2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=794768641]
+scale = Vector2(6.31982, 7.525)
+sprite_frames = SubResource("SpriteFrames_edjxi")
+animation = &"kapak"
+autoplay = "kapak"
+
+[node name="Area2D" type="Area2D" parent="AnimatedSprite2D" unique_id=376846536]
+scale = Vector2(0.15823236, 0.13289036)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatedSprite2D/Area2D" unique_id=773424181]
+position = Vector2(534, 0)
+shape = SubResource("RectangleShape2D_edjxi")

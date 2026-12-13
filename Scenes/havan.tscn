@@ -10,6 +10,7 @@ size = Vector2(1447, 1348)
 script = ExtResource("1_irgm4")
 area = NodePath("Area2D")
 sprite = NodePath("Sprite2D")
+time = 7.0
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1991858838]
 
