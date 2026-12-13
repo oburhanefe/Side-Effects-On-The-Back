@@ -9,7 +9,6 @@ const MEDICINE_SCENE = preload("res://Scenes/medicine.tscn")
 
 @onready var patients_screen_button: Button = $CanvasLayer/Patients
 @onready var hf_container: HFlowContainer = $CanvasLayer/HFLowContainer
-@onready var cash_text: Label = $CanvasLayer/Cash
 
 
 var inst_slot
@@ -41,8 +40,7 @@ func _on_new_patient(patient: Patient) -> void:
 
 
 func _on_cash_changed(new_amount) -> void:
-	cash_text.text = "Cash:" + str(new_amount)
-	
+	pass
 
 
 func on_ilaç_geldi(hedef : int, med_type : int):

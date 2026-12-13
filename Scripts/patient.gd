@@ -92,7 +92,7 @@ func _on_med_given(area: Area2D) -> void:
 		var dropped_med: Medicine = area.owner
 		if dropped_med.med_type == med_r.given_med:
 			dropped_med.queue_free()
-			await GameState._tween_patient(self, Vector2(820, 225))
+			await GameState._tween_patient(self, Vector2(920, 350))
 			GameState.current_patient.get_child(1).visible = false
 			GameState.current_patient.get_child(2).visible = false
 			cure_timer.start()

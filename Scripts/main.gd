@@ -111,8 +111,8 @@ func request_new_patient() -> void:
 	patient.med_r = needed_med
 	patient.med = needed_med.given_med
 	add_child(patient)
-	patient.position = Vector2(-140, 225)
-	GameState._tween_patient(patient, Vector2(576, 225))
+	patient.position = Vector2(-140, 350)
+	GameState._tween_patient(patient, Vector2(576, 350))
 	_set_disease(patient, chosen_disease)
 	patient.cure_timer.wait_time = needed_med.cure_time * GameState.time_mult
 	GameState.patients_array.append(patient)

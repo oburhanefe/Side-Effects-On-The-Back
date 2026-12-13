@@ -5,12 +5,13 @@ class_name Medicine extends Node2D
 
 @export var med_type: Medicines.Meds
 
-const BARFING = preload("uid://cnqe6lf0dopq6")
 const CHILLY = preload("uid://dbx34ckep3eay")
 const ENERGY = preload("uid://dw16yab7q2h0l")
 const NFAP = preload("uid://qo4y0foqdlh3")
 const PAINMAKER = preload("uid://blvfssvg7fx6o")
 const SNEEZE = preload("uid://readq143i2na")
+const BARFING = preload("uid://cnqe6lf0dopq6")
+
 
 var can_drag: bool = false 
 var mouse_pos: Vector2
@@ -20,6 +21,7 @@ func _ready() -> void:
 	add_to_group("Medicine")
 	drag_area.mouse_entered.connect(_on_med_picked)
 	med_sprite.scale = Vector2(0.5, 0.5)
+	med_sprite.rotation = 275.0
 	match med_type:
 		Medicines.Meds.CHILLY_PILLS:
 			med_sprite.texture = CHILLY
